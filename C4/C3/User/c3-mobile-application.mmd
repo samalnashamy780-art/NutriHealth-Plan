@@ -1,0 +1,67 @@
+C4Component
+    %% Layout is tuned for a screen at least 1800px wide: Mermaid wraps rows by screen width.
+    %% Row order inside each boundary is deliberate (it minimizes line crossings); keep declaration order.
+    title C3 — Components — Mobile Application
+    Boundary(actors, "Users", "external") {
+    Person(user, "End User")
+    }
+    Container_Boundary(mobile, "Mobile Application") {
+        Boundary(p, "Presentation", "screens and state holders") {
+            Component(accUi, "Account Screens &<br/>State", "Flutter · Presentation", "Sign-in screens and the<br/>state holder that drives<br/>them.")
+            Component(plnUi, "Diet Plan Screens &<br/>State", "Flutter · Presentation", "Plan request, plan viewing<br/>and their state holders.")
+            Component(prfUi, "Profile Screens &<br/>State", "Flutter · Presentation", "Forms to capture and edit<br/>the health and dietary<br/>profile.")
+            Component(brwUi, "Food & Recipe Browser<br/>Screens", "Flutter · Presentation", "Search and detail screens<br/>for foods, recipes and<br/>nutritional values.")
+            Component(trkUi, "Plan Tracking Screens<br/>& State", "Flutter · Presentation", "Screens that record and<br/>show plan execution<br/>progress.")
+        }
+        Boundary(d, "Domain", "pure Dart, depends on nothing") {
+            Component(accDom, "Account Use Cases", "Dart · Domain", "Sign-in and session rules,<br/>and the account repository<br/>contract.")
+            Component(plnDom, "Diet Plan Use Cases", "Dart · Domain", "Request, store and read<br/>plans; plan entities and<br/>repository contract.")
+            Component(prfDom, "Profile Use Cases", "Dart · Domain", "Validate and change the<br/>profile; profile entities<br/>and repository contract.")
+            Component(brwDom, "Browse Use Cases", "Dart · Domain", "Search foods and recipes;<br/>food entities and<br/>repository contract.")
+            Component(trkDom, "Tracking Use Cases", "Dart · Domain", "Record and summarize<br/>progress; tracking entities<br/>and repository contract.")
+        }
+        Boundary(r, "Data", "repositories implement domain contracts") {
+            Component(accData, "Account Repository", "Dart · Data", "Implements the account<br/>contract using the API<br/>client and secure storage.")
+            Component(plnData, "Diet Plan Repository", "Dart · Data", "Implements the plan<br/>contract: requests plans<br/>from the server, keeps them<br/>locally.")
+            Component(prfData, "Profile Repository", "Dart · Data", "Implements the profile<br/>contract on the local<br/>database, marking changes<br/>pending.")
+            Component(brwData, "Food & Recipe<br/>Repository", "Dart · Data", "Implements the browse<br/>contract on the released<br/>data held locally.")
+            Component(trkData, "Tracking Repository", "Dart · Data", "Implements the tracking<br/>contract on the local<br/>database, marking changes<br/>pending.")
+        }
+        Boundary(c, "Core", "shared infrastructure") {
+            Component(secure, "Session & Secure<br/>Storage", "Flutter · Core", "Keeps the access token and<br/>session state safely on the<br/>device.")
+            Component(api, "Server API Client", "Flutter · Core", "Calls the server REST API,<br/>attaches credentials and<br/>maps errors.")
+            Component(sync, "Synchronization Engine", "Flutter · Core", "Pushes pending changes and<br/>pulls released data,<br/>including after<br/>connectivity returns.")
+            Component(local, "Local Database Access", "Flutter · Core", "Reads and writes the on-<br/>device database through<br/>typed data-access objects.")
+        }
+    }
+    Boundary(ext, "Supporting containers", "external") {
+    Container(server, "Central Server API", "Laravel")
+    ContainerDb(sqlite, "Local Mobile Database", "SQLite")
+    }
+    Rel(user, accUi, "Signs in using")
+    Rel(user, plnUi, "Requests plans using")
+    Rel(user, prfUi, "Edits profile using")
+    Rel(user, brwUi, "Browses data using")
+    Rel(user, trkUi, "Tracks progress using")
+    Rel(accUi, accDom, "Runs sign-in rules of")
+    Rel(plnUi, plnDom, "Runs plan use cases of")
+    Rel(prfUi, prfDom, "Runs profile use cases of")
+    Rel(brwUi, brwDom, "Runs browse use cases of")
+    Rel(trkUi, trkDom, "Runs tracking use cases of")
+    Rel(accData, accDom, "Implements contracts of")
+    Rel(plnData, plnDom, "Implements contracts of")
+    Rel(prfData, prfDom, "Implements contracts of")
+    Rel(brwData, brwDom, "Implements contracts of")
+    Rel(trkData, trkDom, "Implements contracts of")
+    Rel(accData, api, "Authenticates through")
+    Rel(accData, secure, "Stores session in")
+    Rel(plnData, api, "Requests plans through")
+    Rel(plnData, local, "Stores plans in")
+    Rel(prfData, local, "Reads and writes profile in")
+    Rel(brwData, local, "Reads released data from")
+    Rel(trkData, local, "Records progress in")
+    Rel(sync, api, "Exchanges via")
+    Rel(sync, local, "Reads queue in")
+    Rel(api, server, "Calls", "REST/JSON (OpenAPI)")
+    Rel(local, sqlite, "Reads and writes", "SQL")
+    UpdateLayoutConfig($c4ShapeInRow="5", $c4BoundaryInRow="1")

@@ -1,0 +1,259 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2334" height="1487" viewBox="0 0 2334 1487" role="img" aria-labelledby="title desc" xmlns:c2pa="http://c2pa.org/manifest">
+<title id="title">C3 — Components — Mobile Application</title><desc id="desc">C4 architecture view generated from a canonical model.</desc>
+<defs>
+      <filter id="softShadow" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#1f2937" flood-opacity=".10"/></filter>
+    </defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="44" y="42" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1.3" fill="#145DA0">C3 · COMPONENT</text>
+<text x="44" y="76" font-family="Inter,Arial,sans-serif" font-size="25" font-weight="700" fill="#14212B">C3 — Components — Mobile Application</text>
+<text x="44" y="101" font-family="Inter,Arial,sans-serif" font-size="12" fill="#536574">Scope: Mobile Application</text>
+<line x1="44" y1="117" x2="2290.327625" y2="117" stroke="#E3E9EE" stroke-width="1"/>
+<g class="boundary" data-boundary="mobile">
+<rect x="660.3" y="145.0" width="1080.0" height="1190.0" rx="12" fill="#F8FAFC" fill-opacity=".58" stroke="#6B8295" stroke-width="1.6" stroke-dasharray="8 5"/>
+<rect x="678.3" y="130.0" width="256.9" height="30" rx="6" fill="#FFFFFF" stroke="#6B8295" stroke-width="1.2"/>
+<text x="690.3" y="150.0" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#14212B">Mobile Application  [Container]</text>
+</g>
+<g class="element" data-element="localData" data-type="component" data-shape="component" data-parent="mobile">
+<g class="shape" data-shape="component" transform="translate(1320.33 685) scale(0.45000)"><path d="M37.5 112.55 V301.3 A9.8 9.8 0 0 0 47.3 311.1 H767.98 A9.8 9.8 0 0 0 777.78 301.3 V9.8 A9.8 9.8 0 0 0 767.98 0 H47.3 A9.8 9.8 0 0 0 37.5 9.8 V22.6 M37.5 60 V75.15" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="22.6" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="75.15" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/></g>
+<text x="1503.8" y="728.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#1168bd">Local Data Access</text>
+<text x="1503.8" y="746.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">[Component: Flutter]</text>
+<text x="1503.8" y="764.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">Reads and writes the permitted offline data and the</text>
+<text x="1503.8" y="778.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">synchronization operation queue in the on-device</text>
+<text x="1503.8" y="792.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">database.</text>
+</g>
+<g class="element" data-element="profile" data-type="component" data-shape="component" data-parent="mobile">
+<g class="shape" data-shape="component" transform="translate(730.33 685) scale(0.45000)"><path d="M37.5 112.55 V301.3 A9.8 9.8 0 0 0 47.3 311.1 H767.98 A9.8 9.8 0 0 0 777.78 301.3 V9.8 A9.8 9.8 0 0 0 767.98 0 H47.3 A9.8 9.8 0 0 0 37.5 9.8 V22.6 M37.5 60 V75.15" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="22.6" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="75.15" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/></g>
+<text x="913.8" y="728.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#1168bd">Health &amp; Dietary Profile</text>
+<text x="913.8" y="746.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">[Component: Flutter]</text>
+<text x="913.8" y="764.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">Captures and edits personal data, measurements,</text>
+<text x="913.8" y="778.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">health conditions, allergies, restrictions and dietary</text>
+<text x="913.8" y="792.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">preferences.</text>
+</g>
+<g class="element" data-element="account" data-type="component" data-shape="component" data-parent="mobile">
+<g class="shape" data-shape="component" transform="translate(730.33 245) scale(0.45000)"><path d="M37.5 112.55 V301.3 A9.8 9.8 0 0 0 47.3 311.1 H767.98 A9.8 9.8 0 0 0 777.78 301.3 V9.8 A9.8 9.8 0 0 0 767.98 0 H47.3 A9.8 9.8 0 0 0 37.5 9.8 V22.6 M37.5 60 V75.15" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="22.6" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="75.15" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/></g>
+<text x="913.8" y="288.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#1168bd">Account &amp; Session</text>
+<text x="913.8" y="306.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">[Component: Flutter]</text>
+<text x="913.8" y="324.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">Registers and verifies the member, signs in and out,</text>
+<text x="913.8" y="338.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">restores or changes credentials, and manages the</text>
+<text x="913.8" y="352.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">access session.</text>
+</g>
+<g class="element" data-element="localDb" data-type="container" data-shape="cylinder" data-parent="platform">
+<g class="shape" data-shape="cylinder" transform="translate(1940.33 685) scale(0.45000)"><path d="M0 22.5 V 288.61 A 388.89 22.5 0 0 0 777.78 288.61 V 22.5" fill="none" stroke="#ed8609" stroke-width="7"/><ellipse cx="388.89" cy="22.5" rx="388.89" ry="22.5" fill="none" stroke="#ed8609" stroke-width="7"/></g>
+<text x="2115.3" y="744.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#ed8609">Local Mobile Database</text>
+<text x="2115.3" y="762.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#ed8609">[Container: SQLite]</text>
+<text x="2115.3" y="780.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#ed8609">Published reference data, permitted profile data, plans,</text>
+<text x="2115.3" y="794.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#ed8609">pending operations and offline progress.</text>
+</g>
+<g class="element" data-element="enduser" data-type="person" data-shape="person" data-parent="">
+<g class="shape" data-shape="person" transform="translate(240.33 566) scale(0.60000)"><path d="M0 270 A90 90 0 0 1 90 180 H165 A100 100 0 1 1 285 180 H360 A90 90 0 0 1 450 270 V360 A90 90 0 0 1 360 450 H90 A90 90 0 0 1 0 360 Z" fill="none" stroke="#297e06" stroke-width="7" stroke-linejoin="round"/><line x1="90" y1="300" x2="90" y2="450" stroke="#297e06" stroke-width="1"/><line x1="360" y1="300" x2="360" y2="450" stroke="#297e06" stroke-width="1"/></g>
+<text x="375.3" y="721.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#297e06">Member / End User</text>
+<text x="375.3" y="739.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#297e06">[Person]</text>
+<text x="375.3" y="757.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#297e06">Owns a personal health</text>
+<text x="375.3" y="771.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#297e06">and dietary profile and</text>
+<text x="375.3" y="785.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#297e06">uses the mobile</text>
+<text x="375.3" y="799.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#297e06">application.</text>
+</g>
+<g class="element" data-element="planPrep" data-type="component" data-shape="component" data-parent="mobile">
+<g class="shape" data-shape="component" transform="translate(730.33 465) scale(0.45000)"><path d="M37.5 112.55 V301.3 A9.8 9.8 0 0 0 47.3 311.1 H767.98 A9.8 9.8 0 0 0 777.78 301.3 V9.8 A9.8 9.8 0 0 0 767.98 0 H47.3 A9.8 9.8 0 0 0 37.5 9.8 V22.6 M37.5 60 V75.15" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="22.6" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="75.15" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/></g>
+<text x="913.8" y="508.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#1168bd">Diet Plan Preparation</text>
+<text x="913.8" y="526.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">[Component: Flutter]</text>
+<text x="913.8" y="544.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">Collects plan goals and presents generated plans;</text>
+<text x="913.8" y="558.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">supports manual meal edits, substitutions and</text>
+<text x="913.8" y="572.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">recalculation requests.</text>
+</g>
+<g class="element" data-element="browser" data-type="component" data-shape="component" data-parent="mobile">
+<g class="shape" data-shape="component" transform="translate(730.33 905) scale(0.45000)"><path d="M37.5 112.55 V301.3 A9.8 9.8 0 0 0 47.3 311.1 H767.98 A9.8 9.8 0 0 0 777.78 301.3 V9.8 A9.8 9.8 0 0 0 767.98 0 H47.3 A9.8 9.8 0 0 0 37.5 9.8 V22.6 M37.5 60 V75.15" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="22.6" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="75.15" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/></g>
+<text x="913.8" y="948.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#1168bd">Food &amp; Recipe Browser</text>
+<text x="913.8" y="966.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">[Component: Flutter]</text>
+<text x="913.8" y="984.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">Searches and displays published foods, nutrients,</text>
+<text x="913.8" y="998.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">household measures, allergens, dishes and active</text>
+<text x="913.8" y="1012.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">recipe versions.</text>
+</g>
+<g class="element" data-element="sync" data-type="component" data-shape="component" data-parent="mobile">
+<g class="shape" data-shape="component" transform="translate(1320.33 465) scale(0.45000)"><path d="M37.5 112.55 V301.3 A9.8 9.8 0 0 0 47.3 311.1 H767.98 A9.8 9.8 0 0 0 777.78 301.3 V9.8 A9.8 9.8 0 0 0 767.98 0 H47.3 A9.8 9.8 0 0 0 37.5 9.8 V22.6 M37.5 60 V75.15" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="22.6" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="75.15" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/></g>
+<text x="1503.8" y="508.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#1168bd">Offline &amp; Synchronization Manager</text>
+<text x="1503.8" y="526.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">[Component: Flutter]</text>
+<text x="1503.8" y="544.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">Coordinates offline reads and writes, pending</text>
+<text x="1503.8" y="558.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">operations, retry and idempotency, conflict handling</text>
+<text x="1503.8" y="572.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">and synchronization when connectivity returns.</text>
+</g>
+<g class="element" data-element="api" data-type="container" data-shape="box" data-parent="platform">
+<g class="shape" data-shape="box" transform="translate(1940.33 245) scale(0.45000)"><rect width="777.78" height="311.11" rx="20" fill="none" stroke="#ed8609" stroke-width="7"/></g>
+<text x="2115.3" y="295.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#ed8609">Central Server API</text>
+<text x="2115.3" y="313.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#ed8609">[Container: Laravel]</text>
+<text x="2115.3" y="331.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#ed8609">Validates requests, calculates nutrition, applies criteria</text>
+<text x="2115.3" y="345.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#ed8609">and rules, manages plans and synchronization.</text>
+</g>
+<g class="element" data-element="tracking" data-type="component" data-shape="component" data-parent="mobile">
+<g class="shape" data-shape="component" transform="translate(730.33 1125) scale(0.45000)"><path d="M37.5 112.55 V301.3 A9.8 9.8 0 0 0 47.3 311.1 H767.98 A9.8 9.8 0 0 0 777.78 301.3 V9.8 A9.8 9.8 0 0 0 767.98 0 H47.3 A9.8 9.8 0 0 0 37.5 9.8 V22.6 M37.5 60 V75.15" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="22.6" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="75.15" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/></g>
+<text x="913.8" y="1168.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#1168bd">Meal Execution &amp; Progress</text>
+<text x="913.8" y="1186.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">[Component: Flutter]</text>
+<text x="913.8" y="1204.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">Displays scheduled meals, records actual intake and</text>
+<text x="913.8" y="1218.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">quantities, tracks adherence and shows</text>
+<text x="913.8" y="1232.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">measurements and indicators over time.</text>
+</g>
+<g class="element" data-element="apiClient" data-type="component" data-shape="component" data-parent="mobile">
+<g class="shape" data-shape="component" transform="translate(1320.33 245) scale(0.45000)"><path d="M37.5 112.55 V301.3 A9.8 9.8 0 0 0 47.3 311.1 H767.98 A9.8 9.8 0 0 0 777.78 301.3 V9.8 A9.8 9.8 0 0 0 767.98 0 H47.3 A9.8 9.8 0 0 0 37.5 9.8 V22.6 M37.5 60 V75.15" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="22.6" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="75.15" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/></g>
+<text x="1503.8" y="295.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#1168bd">Server API Client</text>
+<text x="1503.8" y="313.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">[Component: Flutter]</text>
+<text x="1503.8" y="331.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">Calls the server REST API and maps authenticated</text>
+<text x="1503.8" y="345.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">requests and responses for the mobile components.</text>
+</g>
+<g class="relationship" data-relationship="r01" data-source="enduser" data-target="account">
+<path d="M 256.14 689.82 L 246.21 679.89 Q 239.14 672.82 239.14 662.82 L 239.14 325.00 Q 239.14 315.00 249.14 315.00 L 740.20 315.00" fill="none" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+<polygon points="747.20,315.00 740.20,318.50 740.20,311.50" fill="#444444" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+</g>
+<g class="relationship" data-relationship="r02" data-source="enduser" data-target="profile">
+<path d="M 510.33 755.00 L 740.20 755.00" fill="none" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+<polygon points="747.20,755.00 740.20,758.50 740.20,751.50" fill="#444444" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+</g>
+<g class="relationship" data-relationship="r03" data-source="enduser" data-target="browser">
+<path d="M 437.03 836.00 L 437.03 965.00 Q 437.03 975.00 447.03 975.00 L 740.20 975.00" fill="none" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+<polygon points="747.20,975.00 740.20,978.50 740.20,971.50" fill="#444444" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+</g>
+<g class="relationship" data-relationship="r04" data-source="enduser" data-target="planPrep">
+<path d="M 494.51 689.82 L 504.44 679.89 Q 511.51 672.82 511.51 662.82 L 511.51 545.00 Q 511.51 535.00 521.51 535.00 L 740.20 535.00" fill="none" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+<polygon points="747.20,535.00 740.20,538.50 740.20,531.50" fill="#444444" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+</g>
+<g class="relationship" data-relationship="r05" data-source="enduser" data-target="tracking">
+<path d="M 313.63 836.00 L 313.63 1185.00 Q 313.63 1195.00 323.63 1195.00 L 740.20 1195.00" fill="none" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+<polygon points="747.20,1195.00 740.20,1198.50 740.20,1191.50" fill="#444444" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+</g>
+<g class="relationship" data-relationship="r06" data-source="account" data-target="apiClient">
+<path d="M 1080.33 315.00 L 1330.20 315.00" fill="none" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+<polygon points="1337.20,315.00 1330.20,318.50 1330.20,311.50" fill="#444444" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+</g>
+<g class="relationship" data-relationship="r07" data-source="profile" data-target="localData">
+<path d="M 1080.33 755.00 L 1330.20 755.00" fill="none" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+<polygon points="1337.20,755.00 1330.20,758.50 1330.20,751.50" fill="#444444" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+</g>
+<g class="relationship" data-relationship="r08" data-source="browser" data-target="localData">
+<path d="M 1080.33 975.00 L 1410.96 975.00 Q 1420.96 975.00 1420.96 965.00 L 1420.96 832.00" fill="none" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+<polygon points="1420.96,825.00 1424.46,832.00 1417.46,832.00" fill="#444444" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+</g>
+<g class="relationship" data-relationship="r09" data-source="planPrep" data-target="localData">
+<path d="M 1080.33 569.52 L 1190.33 569.52 Q 1200.33 569.52 1200.33 579.52 L 1200.33 710.47 Q 1200.33 720.47 1210.33 720.47 L 1313.33 720.47" fill="none" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+<polygon points="1320.33,720.47 1313.33,723.97 1313.33,716.97" fill="#444444" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+</g>
+<g class="relationship" data-relationship="r10" data-source="tracking" data-target="localData">
+<path d="M 1080.33 1195.00 L 1576.57 1195.00 Q 1586.57 1195.00 1586.57 1185.00 L 1586.57 832.00" fill="none" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+<polygon points="1586.57,825.00 1590.07,832.00 1583.07,832.00" fill="#444444" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+</g>
+<g class="relationship" data-relationship="r11" data-source="sync" data-target="localData">
+<path d="M 1503.76 605.00 L 1503.76 678.00" fill="none" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+<polygon points="1503.76,685.00 1500.26,678.00 1507.26,678.00" fill="#444444" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+</g>
+<g class="relationship" data-relationship="r12" data-source="planPrep" data-target="apiClient">
+<path d="M 1080.33 500.47 L 1190.33 500.47 Q 1200.33 500.47 1200.33 490.47 L 1200.33 359.52 Q 1200.33 349.52 1210.33 349.52 L 1330.20 349.52" fill="none" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+<polygon points="1337.20,349.52 1330.20,353.02 1330.20,346.02" fill="#444444" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+</g>
+<g class="relationship" data-relationship="r13" data-source="sync" data-target="apiClient">
+<path d="M 1503.76 465.00 L 1503.76 392.00" fill="none" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+<polygon points="1503.76,385.00 1507.26,392.00 1500.26,392.00" fill="#444444" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+</g>
+<g class="relationship" data-relationship="r14" data-source="apiClient" data-target="api">
+<path d="M 1670.33 315.00 L 1933.33 315.00" fill="none" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+<polygon points="1940.33,315.00 1933.33,318.50 1933.33,311.50" fill="#444444" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+</g>
+<g class="relationship" data-relationship="r15" data-source="localData" data-target="localDb">
+<path d="M 1670.33 755.00 L 1933.33 755.00" fill="none" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+<polygon points="1940.33,755.00 1933.33,758.50 1933.33,751.50" fill="#444444" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+</g>
+<g class="relationship-label" data-label-for="r01">
+<rect x="44.0" y="480.4" width="189.1" height="27.0" fill="#FFFFFF"/>
+<text x="138.6" y="490.9" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">Registers, verifies and signs in</text>
+<text x="138.6" y="502.9" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">using</text>
+</g>
+<g class="relationship-label" data-label-for="r02">
+<rect x="540.0" y="761.0" width="106.5" height="39.0" fill="#FFFFFF"/>
+<text x="593.2" y="771.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">Maintains health</text>
+<text x="593.2" y="783.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">and dietary data</text>
+<text x="593.2" y="795.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">using</text>
+</g>
+<g class="relationship-label" data-label-for="r03">
+<rect x="443.0" y="892.0" width="185.4" height="27.0" fill="#FFFFFF"/>
+<text x="535.7" y="902.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">Searches and views foods and</text>
+<text x="535.7" y="914.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">recipes using</text>
+</g>
+<g class="relationship-label" data-label-for="r04">
+<rect x="452.8" y="502.0" width="188.1" height="27.0" fill="#FFFFFF"/>
+<text x="546.9" y="512.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">Requests, edits and views diet</text>
+<text x="546.9" y="524.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">plans using</text>
+</g>
+<g class="relationship-label" data-label-for="r05">
+<rect x="147.0" y="1002.0" width="160.7" height="27.0" fill="#FFFFFF"/>
+<text x="227.3" y="1012.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">Records actual intake and</text>
+<text x="227.3" y="1024.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">follows plans using</text>
+</g>
+<g class="relationship-label" data-label-for="r06">
+<rect x="1114.6" y="282.0" width="188.3" height="27.0" fill="#FFFFFF"/>
+<text x="1208.8" y="292.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">Authenticates and uses the</text>
+<text x="1208.8" y="304.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">authenticated session through</text>
+</g>
+<g class="relationship-label" data-label-for="r07">
+<rect x="1118.2" y="761.0" width="181.1" height="27.0" fill="#FFFFFF"/>
+<text x="1208.8" y="771.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">Reads and writes profile data</text>
+<text x="1208.8" y="783.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">through</text>
+</g>
+<g class="relationship-label" data-label-for="r08">
+<rect x="1163.0" y="942.0" width="175.3" height="27.0" fill="#FFFFFF"/>
+<text x="1250.6" y="952.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">Reads published offline data</text>
+<text x="1250.6" y="964.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">through</text>
+</g>
+<g class="relationship-label" data-label-for="r09">
+<rect x="1025.7" y="631.5" width="168.6" height="27.0" fill="#FFFFFF"/>
+<text x="1110.0" y="642.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">Reads and stores plan data</text>
+<text x="1110.0" y="654.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">through</text>
+</g>
+<g class="relationship-label" data-label-for="r10">
+<rect x="1261.1" y="1162.0" width="144.7" height="27.0" fill="#FFFFFF"/>
+<text x="1333.4" y="1172.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">Reads plans and stores</text>
+<text x="1333.4" y="1184.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">progress through</text>
+</g>
+<g class="relationship-label" data-label-for="r11">
+<rect x="1509.8" y="631.5" width="171.7" height="27.0" fill="#FFFFFF"/>
+<text x="1595.6" y="642.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">Reads and updates pending</text>
+<text x="1595.6" y="654.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">operations through</text>
+</g>
+<g class="relationship-label" data-label-for="r12">
+<rect x="1004.5" y="411.5" width="189.8" height="27.0" fill="#FFFFFF"/>
+<text x="1099.4" y="422.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">Requests plan preparation and</text>
+<text x="1099.4" y="434.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">recalculation through</text>
+</g>
+<g class="relationship-label" data-label-for="r13">
+<rect x="1509.8" y="411.5" width="141.3" height="27.0" fill="#FFFFFF"/>
+<text x="1580.4" y="422.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">Synchronizes data and</text>
+<text x="1580.4" y="434.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">operations through</text>
+</g>
+<g class="relationship-label" data-label-for="r14">
+<rect x="1788.3" y="282.0" width="115.0" height="27.0" fill="#FFFFFF"/>
+<text x="1845.8" y="292.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">Calls</text>
+<text x="1845.8" y="304.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9.3" font-weight="400" font-style="italic" fill="#444444">[REST/JSON (OpenAPI)]</text>
+</g>
+<g class="relationship-label" data-label-for="r15">
+<rect x="1774.7" y="710.0" width="142.2" height="39.0" fill="#FFFFFF"/>
+<text x="1845.8" y="720.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">Reads and writes</text>
+<text x="1845.8" y="732.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9.3" font-weight="400" font-style="italic" fill="#444444">[SQL; offline and idempotent</text>
+<text x="1845.8" y="744.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9.3" font-weight="400" font-style="italic" fill="#444444">operation records]</text>
+</g>
+<line x1="44" y1="1373.0" x2="2290.327625" y2="1373.0" stroke="#E3E9EE" stroke-width="1"/>
+<text x="44" y="1387.0" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1" fill="#536574">LEGEND</text>
+<g class="legend-item" data-shape="component"><g transform="translate(44.0,1402.6) scale(0.42)">
+<g class="shape" data-shape="component" transform="translate(0 0) scale(0.45000)"><path d="M37.5 112.55 V132.42 A9.8 9.8 0 0 0 47.3 142.22 H203.53 A9.8 9.8 0 0 0 213.33 132.42 V9.8 A9.8 9.8 0 0 0 203.53 0 H47.3 A9.8 9.8 0 0 0 37.5 9.8 V22.6 M37.5 60 V75.15" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="22.6" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="75.15" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/></g>
+</g>
+<text x="94.3" y="1417.0" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#14212B">Component (tabbed component shape)</text></g>
+<g class="legend-item" data-shape="cylinder"><g transform="translate(335.6,1401.3) scale(0.42)">
+<g class="shape" data-shape="cylinder" transform="translate(0 0) scale(0.45000)"><path d="M0 22.5 V 133.06 A 106.67 22.5 0 0 0 213.33 133.06 V 22.5" fill="none" stroke="#ed8609" stroke-width="7"/><ellipse cx="106.67" cy="22.5" rx="106.67" ry="22.5" fill="none" stroke="#ed8609" stroke-width="7"/></g>
+</g>
+<text x="385.9" y="1417.0" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#14212B">External Container · database</text></g>
+<g class="legend-item" data-shape="person"><g transform="translate(576.8,1397.1) scale(0.42)">
+<g class="shape" data-shape="person" transform="translate(0 0) scale(0.20000)"><path d="M0 270 A90 90 0 0 1 90 180 H165 A100 100 0 1 1 285 180 H360 A90 90 0 0 1 450 270 V360 A90 90 0 0 1 360 450 H90 A90 90 0 0 1 0 360 Z" fill="none" stroke="#297e06" stroke-width="7" stroke-linejoin="round"/><line x1="90" y1="300" x2="90" y2="450" stroke="#297e06" stroke-width="1"/><line x1="360" y1="300" x2="360" y2="450" stroke="#297e06" stroke-width="1"/></g>
+</g>
+<text x="624.6" y="1417.0" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#14212B">Person</text></g>
+<g class="legend-item" data-shape="box"><g transform="translate(693.9,1402.6) scale(0.42)">
+<g class="shape" data-shape="box" transform="translate(0 0) scale(0.45000)"><rect width="213.33" height="142.22" rx="20" fill="none" stroke="#ed8609" stroke-width="7"/></g>
+</g>
+<text x="744.2" y="1417.0" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#14212B">External Container</text></g>
+<text x="44" y="1450.9968" font-family="Inter,Arial,sans-serif" font-size="10" fill="#536574">Solid arrow = directed relationship (action, then protocol) · C4 element type is written on every node</text>
+<text x="44" y="1470.9968" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="#82909B">mobile_components · Mobile Application</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo1ZjQ4MGJkMi0zM2EzLTQwNDctOTMzZC0yMGY1ZWEyNzlhZDcAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaKuBx9QDFtcSnXpXfAqTIt8AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo1NzgxODNiNy0yMzc4LTRmODUtODE2NS0yZjZkM2Q4Mjg2Y2RscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoF/vp/Z88tTwzWp7svH7nhwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggd755VwHQsdCDczUZ5aJtVYdwiDB+TDGiuJdx8uzSJVikZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaCGE1CVTIzWgGiDIzQvKLusAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYILZZos2SMfVjuNQBiswB9U18D41mUb3vHJn+i2yr6dxfZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GX5iZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjVmNDgwYmQyLTMzYTMtNDA0Ny05MzNkLTIwZjVlYTI3OWFkNy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmRjMWNjZTZjLWNjYjItNDdhYy1iNTIyLThlODU2MWRhNTE3M3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCB3vnlXAdCx0INzNRnlom1Vh3CIMH5MMaK4l3Hy7NIlWKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggvYaP1BY4j23+OEW3ivlOZOsIo6f4KcBorLTm7SySImiiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg/XE1k6mhgrMLKK/aKYq11YOXplhucq64oSxur59jbCF0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQG6bKknryh971Mz8kBKxMgveR5lhmy106J0v1mTbkQG2OB5uRocId9vPSH6qBknsSqZCjHO2DW7pl0drjic5nYs=</c2pa:manifest></metadata></svg>

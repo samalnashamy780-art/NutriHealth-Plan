@@ -1,0 +1,269 @@
+{
+ "workspace": {
+  "name": "Admin & Review Dashboard",
+  "description": "Converted from c3_admin_review_dashboard_semantic_repaired.mmd"
+ },
+ "model": {
+  "elements": [
+   {
+    "id": "platform",
+    "type": "softwareSystem",
+    "name": "Platform",
+    "description": "Software system that contains the containers shown in this view.",
+    "source": "inferred: grouping element required by the C4 hierarchy; name not stated in the .mmd"
+   },
+   {
+    "id": "dashboard",
+    "type": "container",
+    "parent": "platform",
+    "name": "Admin & Review Dashboard",
+    "description": "Flutter desktop application used by authorized staff for administrative and review operations.",
+    "source": "inferred from the boundary name and component technology in the .mmd"
+   },
+   {
+    "id": "adminUser",
+    "type": "person",
+    "name": "Administrative User",
+    "description": "Authorized staff member who uses the dashboard according to the permissions assigned to the account.",
+    "shape": "person",
+    "source": "c3_admin_review_dashboard_semantic_repaired.mmd"
+   },
+   {
+    "id": "api",
+    "type": "container",
+    "parent": "platform",
+    "name": "Central Server API",
+    "technology": "Laravel",
+    "description": "Enforces roles, validation, review workflow, publication, audit and administrative operations.",
+    "source": "c3_admin_review_dashboard_semantic_repaired.mmd",
+    "shape": "box"
+   },
+   {
+    "id": "account",
+    "type": "component",
+    "parent": "dashboard",
+    "name": "Staff Account & Role Access",
+    "technology": "Flutter (desktop)",
+    "description": "Signs staff users in, displays role-appropriate capabilities and manages the administrative session.",
+    "shape": "component",
+    "source": "c3_admin_review_dashboard_semantic_repaired.mmd"
+   },
+   {
+    "id": "reference",
+    "type": "component",
+    "parent": "dashboard",
+    "name": "Reference Data Management",
+    "technology": "Flutter (desktop)",
+    "description": "Manages units, nutrients, food groups, allergens, health conditions and health indicators without breaking historical links.",
+    "shape": "component",
+    "source": "c3_admin_review_dashboard_semantic_repaired.mmd"
+   },
+   {
+    "id": "food",
+    "type": "component",
+    "parent": "dashboard",
+    "name": "Food & Nutrient Data Management",
+    "technology": "Flutter (desktop)",
+    "description": "Creates and maintains foods, food states, nutrient values, household measures, edible portions and traceable source links.",
+    "shape": "component",
+    "source": "c3_admin_review_dashboard_semantic_repaired.mmd"
+   },
+   {
+    "id": "recipes",
+    "type": "component",
+    "parent": "dashboard",
+    "name": "Dish & Recipe Management",
+    "technology": "Flutter (desktop)",
+    "description": "Maintains dishes, recipe versions, ingredients, quantities, preparation states, yield, servings and calculated values.",
+    "shape": "component",
+    "source": "c3_admin_review_dashboard_semantic_repaired.mmd"
+   },
+   {
+    "id": "criteria",
+    "type": "component",
+    "parent": "dashboard",
+    "name": "Nutrition Standards & Criteria",
+    "technology": "Flutter (desktop)",
+    "description": "Maintains standard references, nutrient targets, disease guidance, indicator thresholds and applicability conditions using all/any logic.",
+    "shape": "component",
+    "source": "c3_admin_review_dashboard_semantic_repaired.mmd"
+   },
+   {
+    "id": "releases",
+    "type": "component",
+    "parent": "dashboard",
+    "name": "Data Sources & Release Management",
+    "technology": "Flutter (desktop)",
+    "description": "Registers sources, imports draft batches, validates them, creates releases and manages draft, review, approved, published, rejected and archived states.",
+    "shape": "component",
+    "source": "c3_admin_review_dashboard_semantic_repaired.mmd"
+   },
+   {
+    "id": "review",
+    "type": "component",
+    "parent": "dashboard",
+    "name": "Review & Approval Workflow",
+    "technology": "Flutter (desktop)",
+    "description": "Presents validated submissions, records one decision and comment, prevents self-approval and publishes only approved releases atomically.",
+    "shape": "component",
+    "source": "c3_admin_review_dashboard_semantic_repaired.mmd"
+   },
+   {
+    "id": "quality",
+    "type": "component",
+    "parent": "dashboard",
+    "name": "Data Quality & Audit",
+    "technology": "Flutter (desktop)",
+    "description": "Shows validation errors, warnings, completeness indicators, calculation checks, change history and append-only audit records.",
+    "shape": "component",
+    "source": "c3_admin_review_dashboard_semantic_repaired.mmd"
+   },
+   {
+    "id": "admin",
+    "type": "component",
+    "parent": "dashboard",
+    "name": "User, Roles & Platform Administration",
+    "technology": "Flutter (desktop)",
+    "description": "Creates and disables staff accounts, assigns one approved role, manages settings and accesses archival and administrative indicators.",
+    "shape": "component",
+    "source": "c3_admin_review_dashboard_semantic_repaired.mmd"
+   },
+   {
+    "id": "apiClient",
+    "type": "component",
+    "parent": "dashboard",
+    "name": "Server API Client",
+    "technology": "Flutter (desktop)",
+    "description": "Calls the server REST API for authenticated administrative operations and maps responses to dashboard workflows.",
+    "shape": "component",
+    "source": "c3_admin_review_dashboard_semantic_repaired.mmd"
+   }
+  ],
+  "relationships": [
+   {
+    "id": "r01",
+    "source": "adminUser",
+    "target": "account",
+    "description": "Signs in using"
+   },
+   {
+    "id": "r02",
+    "source": "adminUser",
+    "target": "reference",
+    "description": "Maintains reference data according to permissions"
+   },
+   {
+    "id": "r03",
+    "source": "adminUser",
+    "target": "food",
+    "description": "Creates and corrects food data according to permissions"
+   },
+   {
+    "id": "r04",
+    "source": "adminUser",
+    "target": "recipes",
+    "description": "Creates and corrects recipe drafts according to permissions"
+   },
+   {
+    "id": "r05",
+    "source": "adminUser",
+    "target": "criteria",
+    "description": "Maintains draft standards and criteria according to permissions"
+   },
+   {
+    "id": "r06",
+    "source": "adminUser",
+    "target": "releases",
+    "description": "Imports and submits releases according to permissions"
+   },
+   {
+    "id": "r07",
+    "source": "adminUser",
+    "target": "review",
+    "description": "Reviews and decides submissions according to permissions"
+   },
+   {
+    "id": "r08",
+    "source": "adminUser",
+    "target": "quality",
+    "description": "Inspects validation, sources and audit history according to permissions"
+   },
+   {
+    "id": "r09",
+    "source": "adminUser",
+    "target": "admin",
+    "description": "Manages staff accounts, roles and settings according to permissions"
+   },
+   {
+    "id": "r10",
+    "source": "account",
+    "target": "apiClient",
+    "description": "Authenticates through"
+   },
+   {
+    "id": "r11",
+    "source": "reference",
+    "target": "apiClient",
+    "description": "Submits reference data changes through"
+   },
+   {
+    "id": "r12",
+    "source": "food",
+    "target": "apiClient",
+    "description": "Submits food and nutrient changes through"
+   },
+   {
+    "id": "r13",
+    "source": "recipes",
+    "target": "apiClient",
+    "description": "Submits recipe versions through"
+   },
+   {
+    "id": "r14",
+    "source": "criteria",
+    "target": "apiClient",
+    "description": "Submits standards and criteria through"
+   },
+   {
+    "id": "r15",
+    "source": "releases",
+    "target": "apiClient",
+    "description": "Imports, validates and manages releases through"
+   },
+   {
+    "id": "r16",
+    "source": "review",
+    "target": "apiClient",
+    "description": "Retrieves and decides submissions through"
+   },
+   {
+    "id": "r17",
+    "source": "quality",
+    "target": "apiClient",
+    "description": "Retrieves quality and audit information through"
+   },
+   {
+    "id": "r18",
+    "source": "admin",
+    "target": "apiClient",
+    "description": "Manages staff and platform administration through"
+   },
+   {
+    "id": "r19",
+    "source": "apiClient",
+    "target": "api",
+    "description": "Calls",
+    "technology": "REST/JSON (OpenAPI)"
+   }
+  ]
+ },
+ "views": [
+  {
+   "key": "admin_components",
+   "type": "component",
+   "scope": "dashboard",
+   "title": "C3 — Components — Admin & Review Dashboard",
+   "direction": "lr"
+  }
+ ]
+}

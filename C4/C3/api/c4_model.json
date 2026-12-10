@@ -1,0 +1,268 @@
+{
+  "workspace": {
+    "name": "Nutrition Platform",
+    "description": "Medical nutrition and diet planning platform (system name is a placeholder; not given in the source)."
+  },
+  "model": {
+    "elements": [
+      {
+        "id": "platform",
+        "type": "softwareSystem",
+        "name": "Nutrition Platform",
+        "description": "Provides a food library, dietary profiles, diet plans and adherence tracking."
+      },
+      {
+        "id": "mobile",
+        "type": "container",
+        "parent": "platform",
+        "name": "Mobile Application",
+        "technology": "Flutter",
+        "shape": "mobileLandscape",
+        "description": "End-user application for accessing the food library, managing dietary profiles, plans and adherence."
+      },
+      {
+        "id": "admin",
+        "type": "container",
+        "parent": "platform",
+        "name": "Administration Dashboard",
+        "technology": "Flutter Desktop",
+        "shape": "window",
+        "description": "Administrative application used by content contributors, reviewers and administrators."
+      },
+      {
+        "id": "db",
+        "type": "container",
+        "parent": "platform",
+        "name": "Central Application Database",
+        "technology": "MySQL",
+        "shape": "cylinder",
+        "description": "Stores identities, health profiles, medical nutrition content, food catalog, publication versions, plans and adherence records."
+      },
+      {
+        "id": "api",
+        "type": "container",
+        "parent": "platform",
+        "name": "Central Server API",
+        "technology": "Laravel",
+        "description": "Server-side API exposing all platform services to the client applications."
+      },
+      {
+        "id": "apiInterface",
+        "type": "component",
+        "parent": "api",
+        "name": "REST API Interface",
+        "technology": "Laravel",
+        "description": "Exposes application endpoints, validates incoming requests, applies authentication and authorization, and dispatches use cases.",
+        "shape": "component"
+      },
+      {
+        "id": "identity",
+        "type": "component",
+        "parent": "api",
+        "name": "Identity & Access Management",
+        "technology": "Laravel",
+        "description": "Manages user and administrator identities, authentication, roles, permissions and access policies.",
+        "shape": "component"
+      },
+      {
+        "id": "profile",
+        "type": "component",
+        "parent": "api",
+        "name": "Health & Dietary Profile Management",
+        "technology": "Laravel",
+        "description": "Manages user health information, dietary preferences, restrictions and nutritional requirements.",
+        "shape": "component"
+      },
+      {
+        "id": "medical",
+        "type": "component",
+        "parent": "api",
+        "name": "Medical Nutrition Content Management",
+        "technology": "Laravel",
+        "description": "Manages diseases, health conditions, medical nutrition recommendations, dietary restrictions and evidence-based relationships. Includes content review and approval.",
+        "shape": "component"
+      },
+      {
+        "id": "foodCatalog",
+        "type": "component",
+        "parent": "api",
+        "name": "Food & Meal Catalog Management",
+        "technology": "Laravel",
+        "description": "Manages food products, ingredients, nutrient composition, meals, recipes, portions and serving definitions. Includes content review and approval.",
+        "shape": "component"
+      },
+      {
+        "id": "library",
+        "type": "component",
+        "parent": "api",
+        "name": "Published Nutrition Library Access & Discovery",
+        "technology": "Laravel",
+        "description": "Provides access to published medical and food datasets, search, filtering, image-based product discovery and personalized recommendations.",
+        "shape": "component"
+      },
+      {
+        "id": "planning",
+        "type": "component",
+        "parent": "api",
+        "name": "Diet Plan Management",
+        "technology": "Laravel",
+        "description": "Analyzes dietary requirements, selects suitable foods and meals, calculates nutrition, evaluates constraints, generates, assigns and revises diet plans.",
+        "shape": "component"
+      },
+      {
+        "id": "adherence",
+        "type": "component",
+        "parent": "api",
+        "name": "Plan Adherence & Progress Management",
+        "technology": "Laravel",
+        "description": "Records meal execution, deviations and progress against assigned plan versions and produces adherence indicators.",
+        "shape": "component"
+      }
+    ],
+    "relationships": [
+      {
+        "id": "r01",
+        "source": "mobile",
+        "target": "apiInterface",
+        "description": "Uses end-user services through",
+        "technology": "HTTPS / REST / JSON"
+      },
+      {
+        "id": "r02",
+        "source": "admin",
+        "target": "apiInterface",
+        "description": "Uses content management and review services through",
+        "technology": "HTTPS / REST / JSON"
+      },
+      {
+        "id": "r03",
+        "source": "apiInterface",
+        "target": "identity",
+        "description": "Authenticates requests and checks access permissions through"
+      },
+      {
+        "id": "r04",
+        "source": "apiInterface",
+        "target": "profile",
+        "description": "Dispatches profile operations to"
+      },
+      {
+        "id": "r05",
+        "source": "apiInterface",
+        "target": "medical",
+        "description": "Dispatches medical content operations to"
+      },
+      {
+        "id": "r06",
+        "source": "apiInterface",
+        "target": "foodCatalog",
+        "description": "Dispatches food and meal catalog operations to"
+      },
+      {
+        "id": "r07",
+        "source": "apiInterface",
+        "target": "library",
+        "description": "Dispatches library search and discovery operations to"
+      },
+      {
+        "id": "r08",
+        "source": "apiInterface",
+        "target": "planning",
+        "description": "Dispatches diet planning operations to"
+      },
+      {
+        "id": "r09",
+        "source": "apiInterface",
+        "target": "adherence",
+        "description": "Dispatches adherence operations to"
+      },
+      {
+        "id": "r10",
+        "source": "profile",
+        "target": "planning",
+        "description": "Provides health requirements and dietary preferences to"
+      },
+      {
+        "id": "r11",
+        "source": "profile",
+        "target": "library",
+        "description": "Provides personalization context to"
+      },
+      {
+        "id": "r12",
+        "source": "medical",
+        "target": "library",
+        "description": "Publishes approved medical nutrition content for"
+      },
+      {
+        "id": "r13",
+        "source": "foodCatalog",
+        "target": "library",
+        "description": "Publishes approved food and meal content for"
+      },
+      {
+        "id": "r14",
+        "source": "library",
+        "target": "planning",
+        "description": "Provides published nutrition reference data to"
+      },
+      {
+        "id": "r15",
+        "source": "planning",
+        "target": "adherence",
+        "description": "Provides assigned plans and plan versions to"
+      },
+      {
+        "id": "r16",
+        "source": "identity",
+        "target": "db",
+        "description": "Reads and writes identity and access records in"
+      },
+      {
+        "id": "r17",
+        "source": "profile",
+        "target": "db",
+        "description": "Reads and writes health and dietary profiles in"
+      },
+      {
+        "id": "r18",
+        "source": "medical",
+        "target": "db",
+        "description": "Reads and writes medical nutrition content and review records in"
+      },
+      {
+        "id": "r19",
+        "source": "foodCatalog",
+        "target": "db",
+        "description": "Reads and writes food, meal and recipe content and review records in"
+      },
+      {
+        "id": "r20",
+        "source": "library",
+        "target": "db",
+        "description": "Reads published datasets and active release metadata from"
+      },
+      {
+        "id": "r21",
+        "source": "planning",
+        "target": "db",
+        "description": "Reads and writes diet plans, assignments and plan versions in"
+      },
+      {
+        "id": "r22",
+        "source": "adherence",
+        "target": "db",
+        "description": "Reads and writes adherence and progress records in"
+      }
+    ]
+  },
+  "views": [
+    {
+      "key": "api-components",
+      "type": "component",
+      "scope": "api",
+      "title": "C3 — Central Server API Components",
+      "direction": "tb"
+    }
+  ]
+}

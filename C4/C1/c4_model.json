@@ -1,0 +1,154 @@
+{
+  "workspace": {
+    "name": "Nutrition Planning Platform",
+    "description": "C1 and C2 derived from the supplied Mermaid C4 files."
+  },
+  "model": {
+    "elements": [
+      {
+        "id": "enduser",
+        "type": "person",
+        "name": "End User",
+        "description": "Individual organizing their diet; keeps a health and dietary profile"
+      },
+      {
+        "id": "dataAdmin",
+        "type": "person",
+        "name": "Data Administrator / Reviewer",
+        "description": "Maintains, reviews and approves food data and rules"
+      },
+      {
+        "id": "platform",
+        "type": "softwareSystem",
+        "name": "Nutrition Planning Platform",
+        "description": "Prepares and manages diet plans from food data, balance rules and the user's health profile",
+        "external": false
+      },
+      {
+        "id": "mobileApp",
+        "type": "container",
+        "parent": "platform",
+        "name": "Mobile Application",
+        "technology": "Flutter",
+        "description": "Profile, foods and recipes, plan preparation and tracking; works with limited connectivity",
+        "tags": [
+          "Mobile App"
+        ]
+      },
+      {
+        "id": "localDb",
+        "type": "container",
+        "parent": "platform",
+        "name": "Local Mobile Database",
+        "technology": "SQLite",
+        "description": "Published data and permitted user data for offline use",
+        "shape": "cylinder",
+        "tags": [
+          "Database"
+        ]
+      },
+      {
+        "id": "dashboard",
+        "type": "container",
+        "parent": "platform",
+        "name": "Admin & Review Dashboard",
+        "technology": "Flutter (desktop)",
+        "description": "Manages foods, recipes, nutritional values and rules; reviews and approves updates",
+        "shape": "window",
+        "tags": [
+          "Desktop App"
+        ]
+      },
+      {
+        "id": "api",
+        "type": "container",
+        "parent": "platform",
+        "name": "Central Server API",
+        "technology": "Laravel",
+        "description": "Users and permissions, validation, nutrition calculation, balance and health-rule checks, plans, versioning, background jobs"
+      },
+      {
+        "id": "serverDb",
+        "type": "container",
+        "parent": "platform",
+        "name": "Server Database",
+        "technology": "PostgreSQL",
+        "description": "Food and reference data, users, plans, rules, sources, version history",
+        "shape": "cylinder",
+        "tags": [
+          "Database"
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "id": "r1",
+        "source": "enduser",
+        "target": "platform",
+        "description": "Manages profile, prepares and follows diet plans"
+      },
+      {
+        "id": "r3",
+        "source": "dataAdmin",
+        "target": "platform",
+        "description": "Reviews, approves and maintains food data and rules"
+      },
+      {
+        "id": "c1",
+        "source": "enduser",
+        "target": "mobileApp",
+        "description": "Manages profile, prepares and follows plans"
+      },
+      {
+        "id": "c2",
+        "source": "mobileApp",
+        "target": "api",
+        "description": "Requests plans and published data, synchronizes user data",
+        "technology": "REST/JSON (OpenAPI)"
+      },
+      {
+        "id": "c3",
+        "source": "mobileApp",
+        "target": "localDb",
+        "description": "Caches published data, stores permitted user data",
+        "technology": "SQL"
+      },
+      {
+        "id": "c4",
+        "source": "dataAdmin",
+        "target": "dashboard",
+        "description": "Reviews, approves and maintains data and rules"
+      },
+      {
+        "id": "c5",
+        "source": "dashboard",
+        "target": "api",
+        "description": "Submits changes, retrieves content for review",
+        "technology": "REST/JSON (OpenAPI)"
+      },
+      {
+        "id": "c6",
+        "source": "api",
+        "target": "serverDb",
+        "description": "Reads and writes foods, plans, users, rules, versions",
+        "technology": "SQL"
+      }
+    ]
+  },
+  "views": [
+    {
+      "key": "c1-system-context",
+      "type": "systemContext",
+      "scope": "platform",
+      "title": "C1 — System Context — Nutrition Planning Platform",
+      "direction": "lr"
+    },
+    {
+      "key": "c2-containers",
+      "type": "container",
+      "scope": "platform",
+      "title": "C2 — Containers — Nutrition Planning Platform",
+      "direction": "lr"
+    }
+  ]
+}

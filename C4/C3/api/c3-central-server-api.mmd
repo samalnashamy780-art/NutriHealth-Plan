@@ -1,0 +1,58 @@
+C4Component
+    %% Layout is tuned for a screen at least 1800px wide: Mermaid wraps rows by screen width.
+    %% Row order inside each boundary is deliberate (it minimizes line crossings); keep declaration order.
+    title C3 — Components — Central Server API
+    Container(mobile, "Mobile Application", "Flutter")
+    Container_Boundary(server, "Central Server API") {
+        Boundary(b0, "User-facing modules", "called by the mobile app") {
+            Component(userAuth, "End-User Account<br/>Access", "Laravel · Access", "Registers and signs in end<br/>users and issues their<br/>session tokens.")
+            Component(planPrep, "Diet Plan Preparation", "Laravel · Planning", "Prepares a plan from the<br/>user needs and released<br/>data, coordinating<br/>calculation and rule<br/>checks.")
+            Component(profile, "Health & Dietary<br/>Profile", "Laravel · Profile", "Owns each user health<br/>record, habits, preferences<br/>and restrictions.")
+            Component(sync, "Synchronization<br/>Service", "Laravel · Sync", "Serves approved data by<br/>version and exchanges user-<br/>owned data with the device.")
+            Component(tracking, "Plan Execution<br/>Tracking", "Laravel · Planning", "Records and summarizes how<br/>far each user followed the<br/>plan.")
+        }
+        Boundary(b1, "Shared domain services and approved data", "used by both sides") {
+            Component(calc, "Nutrition Calculation<br/>Engine", "Laravel · Calculation", "Pure, testable calculation<br/>of energy, nutrients and<br/>their distribution over<br/>meals and portions.")
+            Component(rulesEval, "Dietary Rules<br/>Evaluator", "Laravel · Rules", "Checks plan compatibility<br/>with the active rules and<br/>user restrictions.")
+            Component(released, "Released Data Store", "Laravel · Governance", "Holds the approved,<br/>versioned snapshot that<br/>planning and sync read<br/>from.")
+            Component(jobs, "Release Build Jobs", "Laravel · Platform", "Builds approved data into a<br/>versioned snapshot off the<br/>request path.")
+            Component(planStore, "Diet Plan Records", "Laravel · Planning", "Owns prepared plans and<br/>their versions.")
+        }
+        Boundary(b2, "Reference-data and administration modules", "called by the dashboard") {
+            Component(recipes, "Recipe Catalog", "Laravel · Reference data", "Owns draft recipes, their<br/>ingredients and quantities.")
+            Component(foods, "Food & Nutrient<br/>Catalog", "Laravel · Reference data", "Owns draft foods,<br/>ingredients, nutrients,<br/>values, measurement units<br/>and conversion factors.")
+            Component(governance, "Data Review & Version<br/>Control", "Laravel · Governance", "Tracks change status,<br/>approvals, sources, version<br/>history and review dates.")
+            Component(rulesCatalog, "Dietary Rules Catalog", "Laravel · Rules", "Owns the configurable,<br/>documented balance and<br/>health rules.")
+            Component(adminAuth, "Administration Access<br/>& Roles", "Laravel · Access", "Signs in administrators and<br/>reviewers; manages their<br/>accounts, roles and<br/>permissions.")
+        }
+    }
+    Boundary(clients2, "Administration client", "external") {
+    Container(dashboard, "Admin & Review<br/>Dashboard", "Flutter (desktop)")
+    }
+    Rel(mobile, userAuth, "Signs in through", "REST/JSON")
+    Rel(mobile, planPrep, "Requests diet plans from", "REST/JSON")
+    Rel(mobile, sync, "Synchronizes data with", "REST/JSON")
+    Rel(dashboard, adminAuth, "Signs in through", "REST/JSON")
+    Rel(dashboard, foods, "Maintains foods through", "REST/JSON")
+    Rel(dashboard, recipes, "Maintains recipes through", "REST/JSON")
+    Rel(dashboard, rulesCatalog, "Maintains rules through", "REST/JSON")
+    Rel(dashboard, governance, "Reviews and audits through", "REST/JSON")
+    Rel(foods, governance, "Submits changes to")
+    Rel(recipes, governance, "Submits changes to")
+    Rel(rulesCatalog, governance, "Submits changes to")
+    Rel(recipes, foods, "Reads values from")
+    Rel(recipes, calc, "Calculates recipe nutrition with")
+    Rel(governance, jobs, "Requests release builds from")
+    Rel(jobs, released, "Publishes to")
+    Rel(planPrep, released, "Reads approved data from")
+    Rel(planPrep, profile, "Reads needs from")
+    Rel(planPrep, planStore, "Stores prepared plans in")
+    Rel(planPrep, calc, "Calculates nutrients with")
+    Rel(planPrep, rulesEval, "Checks plans with")
+    Rel(rulesEval, released, "Reads rules from")
+    Rel(sync, released, "Reads approved data from")
+    Rel(sync, profile, "Syncs profiles via")
+    Rel(sync, planStore, "Reads and writes plans via")
+    Rel(sync, tracking, "Syncs progress via")
+    Rel(tracking, planStore, "Records progress against")
+    UpdateLayoutConfig($c4ShapeInRow="5", $c4BoundaryInRow="1")

@@ -1,0 +1,239 @@
+{
+ "workspace": {
+  "name": "Mobile Application",
+  "description": "Converted from c3_mobile_application_semantic_repaired.mmd"
+ },
+ "model": {
+  "elements": [
+   {
+    "id": "platform",
+    "type": "softwareSystem",
+    "name": "Platform",
+    "description": "Software system that contains the containers shown in this view.",
+    "source": "inferred: grouping element required by the C4 hierarchy; name not stated in the .mmd"
+   },
+   {
+    "id": "mobile",
+    "type": "container",
+    "parent": "platform",
+    "name": "Mobile Application",
+    "description": "Flutter mobile application used by members to manage their profile, plans and progress.",
+    "source": "inferred from the boundary name and component technology in the .mmd"
+   },
+   {
+    "id": "enduser",
+    "type": "person",
+    "name": "Member / End User",
+    "description": "Owns a personal health and dietary profile and uses the mobile application.",
+    "shape": "person",
+    "source": "c3_mobile_application_semantic_repaired.mmd"
+   },
+   {
+    "id": "api",
+    "type": "container",
+    "parent": "platform",
+    "name": "Central Server API",
+    "technology": "Laravel",
+    "description": "Validates requests, calculates nutrition, applies criteria and rules, manages plans and synchronization.",
+    "source": "c3_mobile_application_semantic_repaired.mmd",
+    "shape": "box"
+   },
+   {
+    "id": "localDb",
+    "type": "container",
+    "parent": "platform",
+    "name": "Local Mobile Database",
+    "technology": "SQLite",
+    "description": "Published reference data, permitted profile data, plans, pending operations and offline progress.",
+    "source": "c3_mobile_application_semantic_repaired.mmd",
+    "shape": "cylinder",
+    "tags": [
+     "Database"
+    ]
+   },
+   {
+    "id": "account",
+    "type": "component",
+    "parent": "mobile",
+    "name": "Account & Session",
+    "technology": "Flutter",
+    "description": "Registers and verifies the member, signs in and out, restores or changes credentials, and manages the access session.",
+    "shape": "component",
+    "source": "c3_mobile_application_semantic_repaired.mmd"
+   },
+   {
+    "id": "profile",
+    "type": "component",
+    "parent": "mobile",
+    "name": "Health & Dietary Profile",
+    "technology": "Flutter",
+    "description": "Captures and edits personal data, measurements, health conditions, allergies, restrictions and dietary preferences.",
+    "shape": "component",
+    "source": "c3_mobile_application_semantic_repaired.mmd"
+   },
+   {
+    "id": "browser",
+    "type": "component",
+    "parent": "mobile",
+    "name": "Food & Recipe Browser",
+    "technology": "Flutter",
+    "description": "Searches and displays published foods, nutrients, household measures, allergens, dishes and active recipe versions.",
+    "shape": "component",
+    "source": "c3_mobile_application_semantic_repaired.mmd"
+   },
+   {
+    "id": "planPrep",
+    "type": "component",
+    "parent": "mobile",
+    "name": "Diet Plan Preparation",
+    "technology": "Flutter",
+    "description": "Collects plan goals and presents generated plans; supports manual meal edits, substitutions and recalculation requests.",
+    "shape": "component",
+    "source": "c3_mobile_application_semantic_repaired.mmd"
+   },
+   {
+    "id": "tracking",
+    "type": "component",
+    "parent": "mobile",
+    "name": "Meal Execution & Progress",
+    "technology": "Flutter",
+    "description": "Displays scheduled meals, records actual intake and quantities, tracks adherence and shows measurements and indicators over time.",
+    "shape": "component",
+    "source": "c3_mobile_application_semantic_repaired.mmd"
+   },
+   {
+    "id": "sync",
+    "type": "component",
+    "parent": "mobile",
+    "name": "Offline & Synchronization Manager",
+    "technology": "Flutter",
+    "description": "Coordinates offline reads and writes, pending operations, retry and idempotency, conflict handling and synchronization when connectivity returns.",
+    "shape": "component",
+    "source": "c3_mobile_application_semantic_repaired.mmd"
+   },
+   {
+    "id": "localData",
+    "type": "component",
+    "parent": "mobile",
+    "name": "Local Data Access",
+    "technology": "Flutter",
+    "description": "Reads and writes the permitted offline data and the synchronization operation queue in the on-device database.",
+    "shape": "component",
+    "source": "c3_mobile_application_semantic_repaired.mmd"
+   },
+   {
+    "id": "apiClient",
+    "type": "component",
+    "parent": "mobile",
+    "name": "Server API Client",
+    "technology": "Flutter",
+    "description": "Calls the server REST API and maps authenticated requests and responses for the mobile components.",
+    "shape": "component",
+    "source": "c3_mobile_application_semantic_repaired.mmd"
+   }
+  ],
+  "relationships": [
+   {
+    "id": "r01",
+    "source": "enduser",
+    "target": "account",
+    "description": "Registers, verifies and signs in using"
+   },
+   {
+    "id": "r02",
+    "source": "enduser",
+    "target": "profile",
+    "description": "Maintains health and dietary data using"
+   },
+   {
+    "id": "r03",
+    "source": "enduser",
+    "target": "browser",
+    "description": "Searches and views foods and recipes using"
+   },
+   {
+    "id": "r04",
+    "source": "enduser",
+    "target": "planPrep",
+    "description": "Requests, edits and views diet plans using"
+   },
+   {
+    "id": "r05",
+    "source": "enduser",
+    "target": "tracking",
+    "description": "Records actual intake and follows plans using"
+   },
+   {
+    "id": "r06",
+    "source": "account",
+    "target": "apiClient",
+    "description": "Authenticates and uses the authenticated session through"
+   },
+   {
+    "id": "r07",
+    "source": "profile",
+    "target": "localData",
+    "description": "Reads and writes profile data through"
+   },
+   {
+    "id": "r08",
+    "source": "browser",
+    "target": "localData",
+    "description": "Reads published offline data through"
+   },
+   {
+    "id": "r09",
+    "source": "planPrep",
+    "target": "localData",
+    "description": "Reads and stores plan data through"
+   },
+   {
+    "id": "r10",
+    "source": "tracking",
+    "target": "localData",
+    "description": "Reads plans and stores progress through"
+   },
+   {
+    "id": "r11",
+    "source": "sync",
+    "target": "localData",
+    "description": "Reads and updates pending operations through"
+   },
+   {
+    "id": "r12",
+    "source": "planPrep",
+    "target": "apiClient",
+    "description": "Requests plan preparation and recalculation through"
+   },
+   {
+    "id": "r13",
+    "source": "sync",
+    "target": "apiClient",
+    "description": "Synchronizes data and operations through"
+   },
+   {
+    "id": "r14",
+    "source": "apiClient",
+    "target": "api",
+    "description": "Calls",
+    "technology": "REST/JSON (OpenAPI)"
+   },
+   {
+    "id": "r15",
+    "source": "localData",
+    "target": "localDb",
+    "description": "Reads and writes",
+    "technology": "SQL; offline and idempotent operation records"
+   }
+  ]
+ },
+ "views": [
+  {
+   "key": "mobile_components",
+   "type": "component",
+   "scope": "mobile",
+   "title": "C3 — Components — Mobile Application",
+   "direction": "lr"
+  }
+ ]
+}

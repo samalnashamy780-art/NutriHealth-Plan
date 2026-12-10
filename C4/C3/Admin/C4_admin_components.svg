@@ -1,0 +1,309 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2448" height="1637" viewBox="0 0 2448 1637" role="img" aria-labelledby="title desc" xmlns:c2pa="http://c2pa.org/manifest">
+<title id="title">C3 — Components — Admin &amp; Review Dashboard</title><desc id="desc">C4 architecture view generated from a canonical model.</desc>
+<defs>
+      <filter id="softShadow" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#1f2937" flood-opacity=".10"/></filter>
+    </defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="44" y="42" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1.3" fill="#145DA0">C3 · COMPONENT</text>
+<text x="44" y="76" font-family="Inter,Arial,sans-serif" font-size="25" font-weight="700" fill="#14212B">C3 — Components — Admin &amp; Review Dashboard</text>
+<text x="44" y="101" font-family="Inter,Arial,sans-serif" font-size="12" fill="#536574">Scope: Admin &amp; Review Dashboard</text>
+<line x1="44" y1="117" x2="2403.9992" y2="117" stroke="#E3E9EE" stroke-width="1"/>
+<g class="boundary" data-boundary="dashboard">
+<rect x="44.0" y="465.0" width="2360.0" height="790.0" rx="12" fill="#F8FAFC" fill-opacity=".58" stroke="#6B8295" stroke-width="1.6" stroke-dasharray="8 5"/>
+<rect x="62.0" y="450.0" width="324.0" height="30" rx="6" fill="#FFFFFF" stroke="#6B8295" stroke-width="1.2"/>
+<text x="74.0" y="470.0" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#14212B">Admin &amp; Review Dashboard  [Container]</text>
+</g>
+<g class="element" data-element="adminUser" data-type="person" data-shape="person" data-parent="">
+<g class="shape" data-shape="person" transform="translate(1097.44 145) scale(0.60000)"><path d="M0 270 A90 90 0 0 1 90 180 H165 A100 100 0 1 1 285 180 H360 A90 90 0 0 1 450 270 V360 A90 90 0 0 1 360 450 H90 A90 90 0 0 1 0 360 Z" fill="none" stroke="#297e06" stroke-width="7" stroke-linejoin="round"/><line x1="90" y1="300" x2="90" y2="450" stroke="#297e06" stroke-width="1"/><line x1="360" y1="300" x2="360" y2="450" stroke="#297e06" stroke-width="1"/></g>
+<text x="1232.4" y="293.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#297e06">Administrative User</text>
+<text x="1232.4" y="311.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#297e06">[Person]</text>
+<text x="1232.4" y="329.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#297e06">Authorized staff member</text>
+<text x="1232.4" y="343.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#297e06">who uses the dashboard</text>
+<text x="1232.4" y="357.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#297e06">according to the</text>
+<text x="1232.4" y="371.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#297e06">permissions assigned to</text>
+<text x="1232.4" y="385.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#297e06">the account.</text>
+</g>
+<g class="element" data-element="food" data-type="component" data-shape="component" data-parent="dashboard">
+<g class="shape" data-shape="component" transform="translate(1049 565) scale(0.45000)"><path d="M37.5 112.55 V301.3 A9.8 9.8 0 0 0 47.3 311.1 H767.98 A9.8 9.8 0 0 0 777.78 301.3 V9.8 A9.8 9.8 0 0 0 767.98 0 H47.3 A9.8 9.8 0 0 0 37.5 9.8 V22.6 M37.5 60 V75.15" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="22.6" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="75.15" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/></g>
+<text x="1232.5" y="608.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#1168bd">Food &amp; Nutrient Data Management</text>
+<text x="1232.5" y="626.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">[Component: Flutter (desktop)]</text>
+<text x="1232.5" y="644.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">Creates and maintains foods, food states, nutrient</text>
+<text x="1232.5" y="658.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">values, household measures, edible portions and</text>
+<text x="1232.5" y="672.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">traceable source links.</text>
+</g>
+<g class="element" data-element="reference" data-type="component" data-shape="component" data-parent="dashboard">
+<g class="shape" data-shape="component" transform="translate(629 565) scale(0.45000)"><path d="M37.5 112.55 V301.3 A9.8 9.8 0 0 0 47.3 311.1 H767.98 A9.8 9.8 0 0 0 777.78 301.3 V9.8 A9.8 9.8 0 0 0 767.98 0 H47.3 A9.8 9.8 0 0 0 37.5 9.8 V22.6 M37.5 60 V75.15" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="22.6" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="75.15" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/></g>
+<text x="812.5" y="608.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#1168bd">Reference Data Management</text>
+<text x="812.5" y="626.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">[Component: Flutter (desktop)]</text>
+<text x="812.5" y="644.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">Manages units, nutrients, food groups, allergens,</text>
+<text x="812.5" y="658.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">health conditions and health indicators without</text>
+<text x="812.5" y="672.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">breaking historical links.</text>
+</g>
+<g class="element" data-element="account" data-type="component" data-shape="component" data-parent="dashboard">
+<g class="shape" data-shape="component" transform="translate(209 565) scale(0.45000)"><path d="M37.5 112.55 V301.3 A9.8 9.8 0 0 0 47.3 311.1 H767.98 A9.8 9.8 0 0 0 777.78 301.3 V9.8 A9.8 9.8 0 0 0 767.98 0 H47.3 A9.8 9.8 0 0 0 37.5 9.8 V22.6 M37.5 60 V75.15" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="22.6" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="75.15" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/></g>
+<text x="392.5" y="615.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#1168bd">Staff Account &amp; Role Access</text>
+<text x="392.5" y="633.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">[Component: Flutter (desktop)]</text>
+<text x="392.5" y="651.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">Signs staff users in, displays role-appropriate</text>
+<text x="392.5" y="665.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">capabilities and manages the administrative session.</text>
+</g>
+<g class="element" data-element="releases" data-type="component" data-shape="component" data-parent="dashboard">
+<g class="shape" data-shape="component" transform="translate(419 785) scale(0.45000)"><path d="M37.5 112.55 V301.3 A9.8 9.8 0 0 0 47.3 311.1 H767.98 A9.8 9.8 0 0 0 777.78 301.3 V9.8 A9.8 9.8 0 0 0 767.98 0 H47.3 A9.8 9.8 0 0 0 37.5 9.8 V22.6 M37.5 60 V75.15" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="22.6" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="75.15" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/></g>
+<text x="602.5" y="828.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#1168bd">Data Sources &amp; Release Management</text>
+<text x="602.5" y="846.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">[Component: Flutter (desktop)]</text>
+<text x="602.5" y="864.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">Registers sources, imports draft batches, validates</text>
+<text x="602.5" y="878.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">them, creates releases and manages draft, review,</text>
+<text x="602.5" y="892.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">approved, published, rejected and archived states.</text>
+</g>
+<g class="element" data-element="api" data-type="container" data-shape="box" data-parent="platform">
+<g class="shape" data-shape="box" transform="translate(1057.44 1345) scale(0.45000)"><rect width="777.78" height="311.11" rx="20" fill="none" stroke="#ed8609" stroke-width="7"/></g>
+<text x="1232.4" y="1395.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#ed8609">Central Server API</text>
+<text x="1232.4" y="1413.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#ed8609">[Container: Laravel]</text>
+<text x="1232.4" y="1431.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#ed8609">Enforces roles, validation, review workflow, publication,</text>
+<text x="1232.4" y="1445.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#ed8609">audit and administrative operations.</text>
+</g>
+<g class="element" data-element="admin" data-type="component" data-shape="component" data-parent="dashboard">
+<g class="shape" data-shape="component" transform="translate(1679 785) scale(0.45000)"><path d="M37.5 112.55 V301.3 A9.8 9.8 0 0 0 47.3 311.1 H767.98 A9.8 9.8 0 0 0 777.78 301.3 V9.8 A9.8 9.8 0 0 0 767.98 0 H47.3 A9.8 9.8 0 0 0 37.5 9.8 V22.6 M37.5 60 V75.15" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="22.6" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="75.15" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/></g>
+<text x="1862.5" y="828.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#1168bd">User, Roles &amp; Platform Administration</text>
+<text x="1862.5" y="846.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">[Component: Flutter (desktop)]</text>
+<text x="1862.5" y="864.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">Creates and disables staff accounts, assigns one</text>
+<text x="1862.5" y="878.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">approved role, manages settings and accesses</text>
+<text x="1862.5" y="892.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">archival and administrative indicators.</text>
+</g>
+<g class="element" data-element="apiClient" data-type="component" data-shape="component" data-parent="dashboard">
+<g class="shape" data-shape="component" transform="translate(1049 1045) scale(0.45000)"><path d="M37.5 112.55 V301.3 A9.8 9.8 0 0 0 47.3 311.1 H767.98 A9.8 9.8 0 0 0 777.78 301.3 V9.8 A9.8 9.8 0 0 0 767.98 0 H47.3 A9.8 9.8 0 0 0 37.5 9.8 V22.6 M37.5 60 V75.15" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="22.6" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="75.15" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/></g>
+<text x="1232.5" y="1088.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#1168bd">Server API Client</text>
+<text x="1232.5" y="1106.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">[Component: Flutter (desktop)]</text>
+<text x="1232.5" y="1124.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">Calls the server REST API for authenticated</text>
+<text x="1232.5" y="1138.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">administrative operations and maps responses to</text>
+<text x="1232.5" y="1152.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">dashboard workflows.</text>
+</g>
+<g class="element" data-element="criteria" data-type="component" data-shape="component" data-parent="dashboard">
+<g class="shape" data-shape="component" transform="translate(1889 565) scale(0.45000)"><path d="M37.5 112.55 V301.3 A9.8 9.8 0 0 0 47.3 311.1 H767.98 A9.8 9.8 0 0 0 777.78 301.3 V9.8 A9.8 9.8 0 0 0 767.98 0 H47.3 A9.8 9.8 0 0 0 37.5 9.8 V22.6 M37.5 60 V75.15" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="22.6" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="75.15" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/></g>
+<text x="2072.5" y="608.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#1168bd">Nutrition Standards &amp; Criteria</text>
+<text x="2072.5" y="626.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">[Component: Flutter (desktop)]</text>
+<text x="2072.5" y="644.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">Maintains standard references, nutrient targets,</text>
+<text x="2072.5" y="658.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">disease guidance, indicator thresholds and</text>
+<text x="2072.5" y="672.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">applicability conditions using all/any logic.</text>
+</g>
+<g class="element" data-element="recipes" data-type="component" data-shape="component" data-parent="dashboard">
+<g class="shape" data-shape="component" transform="translate(1469 565) scale(0.45000)"><path d="M37.5 112.55 V301.3 A9.8 9.8 0 0 0 47.3 311.1 H767.98 A9.8 9.8 0 0 0 777.78 301.3 V9.8 A9.8 9.8 0 0 0 767.98 0 H47.3 A9.8 9.8 0 0 0 37.5 9.8 V22.6 M37.5 60 V75.15" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="22.6" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="75.15" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/></g>
+<text x="1652.5" y="608.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#1168bd">Dish &amp; Recipe Management</text>
+<text x="1652.5" y="626.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">[Component: Flutter (desktop)]</text>
+<text x="1652.5" y="644.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">Maintains dishes, recipe versions, ingredients,</text>
+<text x="1652.5" y="658.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">quantities, preparation states, yield, servings and</text>
+<text x="1652.5" y="672.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">calculated values.</text>
+</g>
+<g class="element" data-element="quality" data-type="component" data-shape="component" data-parent="dashboard">
+<g class="shape" data-shape="component" transform="translate(1259 785) scale(0.45000)"><path d="M37.5 112.55 V301.3 A9.8 9.8 0 0 0 47.3 311.1 H767.98 A9.8 9.8 0 0 0 777.78 301.3 V9.8 A9.8 9.8 0 0 0 767.98 0 H47.3 A9.8 9.8 0 0 0 37.5 9.8 V22.6 M37.5 60 V75.15" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="22.6" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="75.15" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/></g>
+<text x="1442.5" y="828.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#1168bd">Data Quality &amp; Audit</text>
+<text x="1442.5" y="846.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">[Component: Flutter (desktop)]</text>
+<text x="1442.5" y="864.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">Shows validation errors, warnings, completeness</text>
+<text x="1442.5" y="878.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">indicators, calculation checks, change history and</text>
+<text x="1442.5" y="892.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">append-only audit records.</text>
+</g>
+<g class="element" data-element="review" data-type="component" data-shape="component" data-parent="dashboard">
+<g class="shape" data-shape="component" transform="translate(839 785) scale(0.45000)"><path d="M37.5 112.55 V301.3 A9.8 9.8 0 0 0 47.3 311.1 H767.98 A9.8 9.8 0 0 0 777.78 301.3 V9.8 A9.8 9.8 0 0 0 767.98 0 H47.3 A9.8 9.8 0 0 0 37.5 9.8 V22.6 M37.5 60 V75.15" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="22.6" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="75.15" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/></g>
+<text x="1022.5" y="828.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#1168bd">Review &amp; Approval Workflow</text>
+<text x="1022.5" y="846.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">[Component: Flutter (desktop)]</text>
+<text x="1022.5" y="864.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">Presents validated submissions, records one decision</text>
+<text x="1022.5" y="878.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">and comment, prevents self-approval and publishes</text>
+<text x="1022.5" y="892.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">only approved releases atomically.</text>
+</g>
+<g class="relationship" data-relationship="r01" data-source="adminUser" data-target="account">
+<path d="M 1098.01 299.33 L 402.44 299.33 Q 392.44 299.33 392.44 309.33 L 392.44 558.00" fill="none" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+<polygon points="392.44,565.00 388.94,558.00 395.94,558.00" fill="#444444" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+</g>
+<g class="relationship" data-relationship="r02" data-source="adminUser" data-target="reference">
+<path d="M 1098.01 368.67 L 822.44 368.67 Q 812.44 368.67 812.44 378.67 L 812.44 558.00" fill="none" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+<polygon points="812.44,565.00 808.94,558.00 815.94,558.00" fill="#444444" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+</g>
+<g class="relationship" data-relationship="r03" data-source="adminUser" data-target="food">
+<path d="M 1232.44 415.00 L 1232.44 558.00" fill="none" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+<polygon points="1232.44,565.00 1228.94,558.00 1235.94,558.00" fill="#444444" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+</g>
+<g class="relationship" data-relationship="r04" data-source="adminUser" data-target="recipes">
+<path d="M 1366.86 368.67 L 1642.44 368.67 Q 1652.44 368.67 1652.44 378.67 L 1652.44 558.00" fill="none" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+<polygon points="1652.44,565.00 1648.94,558.00 1655.94,558.00" fill="#444444" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+</g>
+<g class="relationship" data-relationship="r05" data-source="adminUser" data-target="criteria">
+<path d="M 1366.86 299.33 L 2062.44 299.33 Q 2072.44 299.33 2072.44 309.33 L 2072.44 558.00" fill="none" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+<polygon points="2072.44,565.00 2068.94,558.00 2075.94,558.00" fill="#444444" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+</g>
+<g class="relationship" data-relationship="r06" data-source="adminUser" data-target="releases">
+<path d="M 1097.44 334.00 L 612.44 334.00 Q 602.44 334.00 602.44 344.00 L 602.44 778.00" fill="none" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+<polygon points="602.44,785.00 598.94,778.00 605.94,778.00" fill="#444444" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+</g>
+<g class="relationship" data-relationship="r07" data-source="adminUser" data-target="review">
+<path d="M 1170.74 415.00 L 1170.74 480.00 Q 1170.74 490.00 1160.74 490.00 L 1032.44 490.00 Q 1022.44 490.00 1022.44 500.00 L 1022.44 778.00" fill="none" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+<polygon points="1022.44,785.00 1018.94,778.00 1025.94,778.00" fill="#444444" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+</g>
+<g class="relationship" data-relationship="r08" data-source="adminUser" data-target="quality">
+<path d="M 1294.14 415.00 L 1294.14 480.00 Q 1294.14 490.00 1304.14 490.00 L 1432.44 490.00 Q 1442.44 490.00 1442.44 500.00 L 1442.44 778.00" fill="none" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+<polygon points="1442.44,785.00 1438.94,778.00 1445.94,778.00" fill="#444444" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+</g>
+<g class="relationship" data-relationship="r09" data-source="adminUser" data-target="admin">
+<path d="M 1367.44 334.00 L 1852.44 334.00 Q 1862.44 334.00 1862.44 344.00 L 1862.44 778.00" fill="none" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+<polygon points="1862.44,785.00 1858.94,778.00 1865.94,778.00" fill="#444444" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+</g>
+<g class="relationship" data-relationship="r10" data-source="account" data-target="apiClient">
+<path d="M 392.44 705.00 L 392.44 1139.52 Q 392.44 1149.52 402.44 1149.52 L 1058.88 1149.52" fill="none" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+<polygon points="1065.88,1149.52 1058.88,1153.02 1058.88,1146.02" fill="#444444" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+</g>
+<g class="relationship" data-relationship="r11" data-source="reference" data-target="apiClient">
+<path d="M 812.44 705.00 L 812.44 1070.47 Q 812.44 1080.47 822.44 1080.47 L 1042.00 1080.47" fill="none" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+<polygon points="1049.00,1080.47 1042.00,1083.97 1042.00,1076.97" fill="#444444" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+</g>
+<g class="relationship" data-relationship="r12" data-source="food" data-target="apiClient">
+<path d="M 1232.44 705.00 L 1232.44 1038.00" fill="none" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+<polygon points="1232.44,1045.00 1228.94,1038.00 1235.94,1038.00" fill="#444444" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+</g>
+<g class="relationship" data-relationship="r13" data-source="recipes" data-target="apiClient">
+<path d="M 1652.44 705.00 L 1652.44 1070.47 Q 1652.44 1080.47 1642.44 1080.47 L 1406.00 1080.47" fill="none" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+<polygon points="1399.00,1080.47 1406.00,1076.97 1406.00,1083.97" fill="#444444" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+</g>
+<g class="relationship" data-relationship="r14" data-source="criteria" data-target="apiClient">
+<path d="M 2072.44 705.00 L 2072.44 1139.52 Q 2072.44 1149.52 2062.44 1149.52 L 1406.00 1149.52" fill="none" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+<polygon points="1399.00,1149.52 1406.00,1146.02 1406.00,1153.02" fill="#444444" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+</g>
+<g class="relationship" data-relationship="r15" data-source="releases" data-target="apiClient">
+<path d="M 602.44 925.00 L 602.44 1105.00 Q 602.44 1115.00 612.44 1115.00 L 1058.88 1115.00" fill="none" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+<polygon points="1065.88,1115.00 1058.88,1118.50 1058.88,1111.50" fill="#444444" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+</g>
+<g class="relationship" data-relationship="r16" data-source="review" data-target="apiClient">
+<path d="M 1022.44 925.00 L 1022.44 970.00 Q 1022.44 980.00 1032.44 980.00 L 1139.63 980.00 Q 1149.63 980.00 1149.63 990.00 L 1149.63 1038.00" fill="none" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+<polygon points="1149.63,1045.00 1146.13,1038.00 1153.13,1038.00" fill="#444444" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+</g>
+<g class="relationship" data-relationship="r17" data-source="quality" data-target="apiClient">
+<path d="M 1442.44 925.00 L 1442.44 970.00 Q 1442.44 980.00 1432.44 980.00 L 1325.24 980.00 Q 1315.24 980.00 1315.24 990.00 L 1315.24 1038.00" fill="none" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+<polygon points="1315.24,1045.00 1311.74,1038.00 1318.74,1038.00" fill="#444444" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+</g>
+<g class="relationship" data-relationship="r18" data-source="admin" data-target="apiClient">
+<path d="M 1862.44 925.00 L 1862.44 1105.00 Q 1862.44 1115.00 1852.44 1115.00 L 1406.00 1115.00" fill="none" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+<polygon points="1399.00,1115.00 1406.00,1111.50 1406.00,1118.50" fill="#444444" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+</g>
+<g class="relationship" data-relationship="r19" data-source="apiClient" data-target="api">
+<path d="M 1232.44 1185.00 L 1232.44 1338.00" fill="none" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+<polygon points="1232.44,1345.00 1228.94,1338.00 1235.94,1338.00" fill="#444444" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+</g>
+<g class="relationship-label" data-label-for="r01">
+<rect x="296.1" y="424.7" width="90.3" height="15.0" fill="#FFFFFF"/>
+<text x="341.3" y="435.2" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">Signs in using</text>
+</g>
+<g class="relationship-label" data-label-for="r02">
+<rect x="818.4" y="404.3" width="155.7" height="27.0" fill="#FFFFFF"/>
+<text x="896.3" y="414.8" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">Maintains reference data</text>
+<text x="896.3" y="426.8" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">according to permissions</text>
+</g>
+<g class="relationship-label" data-label-for="r03">
+<rect x="1238.4" y="514.0" width="190.1" height="27.0" fill="#FFFFFF"/>
+<text x="1333.5" y="524.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">Creates and corrects food data</text>
+<text x="1333.5" y="536.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">according to permissions</text>
+</g>
+<g class="relationship-label" data-label-for="r04">
+<rect x="1476.3" y="398.3" width="170.1" height="39.0" fill="#FFFFFF"/>
+<text x="1561.4" y="408.8" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">Creates and corrects recipe</text>
+<text x="1561.4" y="420.8" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">drafts according to</text>
+<text x="1561.4" y="432.8" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">permissions</text>
+</g>
+<g class="relationship-label" data-label-for="r05">
+<rect x="2078.4" y="412.7" width="186.1" height="39.0" fill="#FFFFFF"/>
+<text x="2171.5" y="423.2" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">Maintains draft standards and</text>
+<text x="2171.5" y="435.2" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">criteria according to</text>
+<text x="2171.5" y="447.2" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">permissions</text>
+</g>
+<g class="relationship-label" data-label-for="r06">
+<rect x="462.3" y="382.1" width="134.1" height="39.0" fill="#FFFFFF"/>
+<text x="529.4" y="392.6" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">Imports and submits</text>
+<text x="529.4" y="404.6" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">releases according to</text>
+<text x="529.4" y="416.6" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">permissions</text>
+</g>
+<g class="relationship-label" data-label-for="r07">
+<rect x="859.5" y="514.8" width="157.0" height="39.0" fill="#FFFFFF"/>
+<text x="938.0" y="525.2" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">Reviews and decides</text>
+<text x="938.0" y="537.2" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">submissions according to</text>
+<text x="938.0" y="549.2" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">permissions</text>
+</g>
+<g class="relationship-label" data-label-for="r08">
+<rect x="1310.4" y="715.2" width="126.0" height="51.0" fill="#FFFFFF"/>
+<text x="1373.4" y="725.8" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">Inspects validation,</text>
+<text x="1373.4" y="737.8" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">sources and audit</text>
+<text x="1373.4" y="749.8" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">history according to</text>
+<text x="1373.4" y="761.8" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">permissions</text>
+</g>
+<g class="relationship-label" data-label-for="r09">
+<rect x="1733.8" y="376.1" width="122.6" height="51.0" fill="#FFFFFF"/>
+<text x="1795.1" y="386.6" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">Manages staff</text>
+<text x="1795.1" y="398.6" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">accounts, roles and</text>
+<text x="1795.1" y="410.6" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">settings according</text>
+<text x="1795.1" y="422.6" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">to permissions</text>
+</g>
+<g class="relationship-label" data-label-for="r10">
+<rect x="245.7" y="919.8" width="140.7" height="15.0" fill="#FFFFFF"/>
+<text x="316.1" y="930.3" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">Authenticates through</text>
+</g>
+<g class="relationship-label" data-label-for="r11">
+<rect x="818.4" y="1010.7" width="146.2" height="27.0" fill="#FFFFFF"/>
+<text x="891.5" y="1021.2" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">Submits reference data</text>
+<text x="891.5" y="1033.2" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">changes through</text>
+</g>
+<g class="relationship-label" data-label-for="r12">
+<rect x="1115.2" y="736.5" width="111.3" height="39.0" fill="#FFFFFF"/>
+<text x="1170.8" y="747.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">Submits food and</text>
+<text x="1170.8" y="759.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">nutrient changes</text>
+<text x="1170.8" y="771.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">through</text>
+</g>
+<g class="relationship-label" data-label-for="r13">
+<rect x="1497.4" y="1010.7" width="149.0" height="27.0" fill="#FFFFFF"/>
+<text x="1571.9" y="1021.2" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">Submits recipe versions</text>
+<text x="1571.9" y="1033.2" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">through</text>
+</g>
+<g class="relationship-label" data-label-for="r14">
+<rect x="2078.4" y="913.8" width="190.0" height="27.0" fill="#FFFFFF"/>
+<text x="2173.5" y="924.3" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">Submits standards and criteria</text>
+<text x="2173.5" y="936.3" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">through</text>
+</g>
+<g class="relationship-label" data-label-for="r15">
+<rect x="456.2" y="1000.5" width="140.2" height="39.0" fill="#FFFFFF"/>
+<text x="526.3" y="1011.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">Imports, validates and</text>
+<text x="526.3" y="1023.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">manages releases</text>
+<text x="526.3" y="1035.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">through</text>
+</g>
+<g class="relationship-label" data-label-for="r16">
+<rect x="998.0" y="986.0" width="137.8" height="27.0" fill="#FFFFFF"/>
+<text x="1067.0" y="996.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">Retrieves and decides</text>
+<text x="1067.0" y="1008.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">submissions through</text>
+</g>
+<g class="relationship-label" data-label-for="r17">
+<rect x="1321.2" y="989.2" width="167.7" height="27.0" fill="#FFFFFF"/>
+<text x="1405.1" y="999.8" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">Retrieves quality and audit</text>
+<text x="1405.1" y="1011.8" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">information through</text>
+</g>
+<g class="relationship-label" data-label-for="r18">
+<rect x="1740.2" y="994.5" width="116.2" height="51.0" fill="#FFFFFF"/>
+<text x="1798.3" y="1005.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">Manages staff and</text>
+<text x="1798.3" y="1017.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">platform</text>
+<text x="1798.3" y="1029.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">administration</text>
+<text x="1798.3" y="1041.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">through</text>
+</g>
+<g class="relationship-label" data-label-for="r19">
+<rect x="1111.4" y="1275.5" width="115.0" height="27.0" fill="#FFFFFF"/>
+<text x="1168.9" y="1286.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">Calls</text>
+<text x="1168.9" y="1298.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9.3" font-weight="400" font-style="italic" fill="#444444">[REST/JSON (OpenAPI)]</text>
+</g>
+<line x1="44" y1="1523.0" x2="2403.9992" y2="1523.0" stroke="#E3E9EE" stroke-width="1"/>
+<text x="44" y="1537.0" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1" fill="#536574">LEGEND</text>
+<g class="legend-item" data-shape="person"><g transform="translate(44.0,1547.1) scale(0.42)">
+<g class="shape" data-shape="person" transform="translate(0 0) scale(0.20000)"><path d="M0 270 A90 90 0 0 1 90 180 H165 A100 100 0 1 1 285 180 H360 A90 90 0 0 1 450 270 V360 A90 90 0 0 1 360 450 H90 A90 90 0 0 1 0 360 Z" fill="none" stroke="#297e06" stroke-width="7" stroke-linejoin="round"/><line x1="90" y1="300" x2="90" y2="450" stroke="#297e06" stroke-width="1"/><line x1="360" y1="300" x2="360" y2="450" stroke="#297e06" stroke-width="1"/></g>
+</g>
+<text x="91.8" y="1567.0" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#14212B">Person</text></g>
+<g class="legend-item" data-shape="component"><g transform="translate(161.1,1552.6) scale(0.42)">
+<g class="shape" data-shape="component" transform="translate(0 0) scale(0.45000)"><path d="M37.5 112.55 V132.42 A9.8 9.8 0 0 0 47.3 142.22 H203.53 A9.8 9.8 0 0 0 213.33 132.42 V9.8 A9.8 9.8 0 0 0 203.53 0 H47.3 A9.8 9.8 0 0 0 37.5 9.8 V22.6 M37.5 60 V75.15" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="22.6" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="75.15" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/></g>
+</g>
+<text x="211.4" y="1567.0" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#14212B">Component (tabbed component shape)</text></g>
+<g class="legend-item" data-shape="box"><g transform="translate(452.7,1552.6) scale(0.42)">
+<g class="shape" data-shape="box" transform="translate(0 0) scale(0.45000)"><rect width="213.33" height="142.22" rx="20" fill="none" stroke="#ed8609" stroke-width="7"/></g>
+</g>
+<text x="503.0" y="1567.0" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#14212B">External Container</text></g>
+<text x="44" y="1601.0" font-family="Inter,Arial,sans-serif" font-size="10" fill="#536574">Solid arrow = directed relationship (action, then protocol) · C4 element type is written on every node</text>
+<text x="44" y="1621.0" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="#82909B">admin_components · Admin &amp; Review Dashboard</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTphNmVmYjZjYS1lZDdlLTQ1MTItODE5Ny1hNjhjOTczMzZmMTEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaOmTKvPIEyWXgoA+VXuCPpMAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDoxOThlYTU2OS02YmU3LTQyNzAtYTEyMS0zYTAwMjEwMzI2NjNscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoauMshbc6Ks1O+wLmo5Yn4QAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggR8/Bl8Xg0sAuFn6zzDj06T1C3k3F6SY8GUbZHOQHwsekZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaARk3cmCIUspM7PH6ZruDi0AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIOYvofn0fLLhIQPdZxq3/Wr2OQAJJIZ0OBxphUw0v1XQZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GZf7Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmE2ZWZiNmNhLWVkN2UtNDUxMi04MTk3LWE2OGM5NzMzNmYxMS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjNlZDg1ODRkLTQ4NGYtNGJmMC05NDA4LTg3NzAyZGE0OTY1ZXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBHz8GXxeDSwC4WfrPMOPTpPULeTcXpJjwZRtkc5AfCx6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggBQ7yvsujVy17kgfc3YCiNf3vS8q8xaRTCKuERvRZDjCiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggPB/WRZKfOGQoSFLvhm6TBnzcH+/enCsjUiFKCQ2dfip0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQDE6PqWrB7nkxPKxTVXYGcmQKGJ3OyqRsu1XMbQtF37cgu8IV7jfzckJxiwbSF2Wq/2Kb4bwdlkizYhnDXjN2tQ=</c2pa:manifest></metadata></svg>

@@ -1,0 +1,350 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2044" height="1972" viewBox="0 0 2044 1972" role="img" aria-labelledby="title desc">
+<title id="title">C3 — Central Server API Components</title><desc id="desc">C4 architecture view generated from a canonical model.</desc>
+<defs>
+      <filter id="softShadow" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#1f2937" flood-opacity=".10"/></filter>
+    </defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="44" y="42" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1.3" fill="#145DA0">C3 · COMPONENT</text>
+<text x="44" y="76" font-family="Inter,Arial,sans-serif" font-size="25" font-weight="700" fill="#14212B">C3 — Central Server API Components</text>
+<text x="44" y="101" font-family="Inter,Arial,sans-serif" font-size="12" fill="#536574">Scope: Central Server API</text>
+<line x1="44" y1="117" x2="2000.0" y2="117" stroke="#E3E9EE" stroke-width="1"/>
+<g class="boundary" data-boundary="api">
+<rect x="44.0" y="513.0" width="1956.0" height="1033.0" rx="12" fill="#F8FAFC" fill-opacity=".58" stroke="#6B8295" stroke-width="1.6" stroke-dasharray="8 5"/>
+<rect x="62.0" y="498.0" width="255.8" height="30" rx="6" fill="#FFFFFF" stroke="#6B8295" stroke-width="1.2"/>
+<text x="74.0" y="518.0" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#14212B">Central Server API  [Container]</text>
+</g>
+<g class="element" data-element="admin" data-type="container" data-shape="window" data-parent="platform">
+<rect x="1052" y="145" width="288" height="180" rx="6" fill="none" stroke="#ed8609" stroke-width="3.15" stroke-linejoin="round"/><line x1="1052" y1="171" x2="1340" y2="171" stroke="#ed8609" stroke-width="1.4"/><path d="M 1320,154 l 8,8 M 1328,154 l -8,8" fill="none" stroke="#ed8609" stroke-width="1.6" stroke-linecap="round"/><rect x="1298" y="154" width="8" height="8" fill="none" stroke="#ed8609" stroke-width="1.6" stroke-linecap="round"/><path d="M 1276,162 h 8" fill="none" stroke="#ed8609" stroke-width="1.6" stroke-linecap="round"/>
+<text x="1196.0" y="228.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#ed8609">Administration Dashboard</text>
+<text x="1196.0" y="246.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#ed8609">[Container: Flutter Desktop]</text>
+<text x="1196.0" y="264.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#ed8609">Administrative application used by content</text>
+<text x="1196.0" y="278.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#ed8609">contributors, reviewers and administrators.</text>
+</g>
+<g class="element" data-element="mobile" data-type="container" data-shape="mobileLandscape" data-parent="platform">
+<g class="shape" data-shape="mobileLandscape" transform="translate(704 145) scale(0.45000)"><rect width="640" height="400" rx="24" fill="none" stroke="#ed8609" stroke-width="7"/><rect x="42.1" y="11.2" width="556.3" height="377.6" rx="4.3" fill="none" stroke="#ed8609" stroke-width="3.5"/><circle cx="21.1" cy="200" r="9.7" fill="none" stroke="#ed8609" stroke-width="4"/><line x1="619.2" y1="175.7" x2="619.2" y2="224.3" stroke="#ed8609" stroke-width="5" stroke-linecap="round"/></g>
+<text x="848.0" y="208.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#ed8609">Mobile Application</text>
+<text x="848.0" y="226.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#ed8609">[Container: Flutter]</text>
+<text x="848.0" y="244.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#ed8609">End-user application for accessing the</text>
+<text x="848.0" y="258.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#ed8609">food library, managing dietary profiles,</text>
+<text x="848.0" y="272.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#ed8609">plans and adherence.</text>
+</g>
+<g class="element" data-element="db" data-type="container" data-shape="cylinder" data-parent="platform">
+<g class="shape" data-shape="cylinder" transform="translate(886.44 1640) scale(0.45000)"><path d="M0 22.5 V 377.5 A 320 22.5 0 0 0 640 377.5 V 22.5" fill="none" stroke="#ed8609" stroke-width="7"/><ellipse cx="320" cy="22.5" rx="320" ry="22.5" fill="none" stroke="#ed8609" stroke-width="7"/></g>
+<text x="1030.4" y="1712.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#ed8609">Central Application Database</text>
+<text x="1030.4" y="1730.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#ed8609">[Container: MySQL]</text>
+<text x="1030.4" y="1748.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#ed8609">Stores identities, health profiles, medical</text>
+<text x="1030.4" y="1762.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#ed8609">nutrition content, food catalog, publication</text>
+<text x="1030.4" y="1776.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#ed8609">versions, plans and adherence records.</text>
+</g>
+<g class="element" data-element="foodCatalog" data-type="component" data-shape="component" data-parent="api">
+<g class="shape" data-shape="component" transform="translate(122 960) scale(0.45000)"><path d="M37.5 112.55 V390.2 A9.8 9.8 0 0 0 47.3 400 H630.2 A9.8 9.8 0 0 0 640 390.2 V9.8 A9.8 9.8 0 0 0 630.2 0 H47.3 A9.8 9.8 0 0 0 37.5 9.8 V22.6 M37.5 60 V75.15" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="22.6" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="75.15" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/></g>
+<text x="274.5" y="1007.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#1168bd">Food &amp; Meal Catalog</text>
+<text x="274.5" y="1024.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#1168bd">Management</text>
+<text x="274.5" y="1042.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">[Component: Laravel]</text>
+<text x="274.5" y="1060.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">Manages food products, ingredients,</text>
+<text x="274.5" y="1074.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">nutrient composition, meals, recipes,</text>
+<text x="274.5" y="1088.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">portions and serving definitions. Includes</text>
+<text x="274.5" y="1102.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">content review and approval.</text>
+</g>
+<g class="element" data-element="profile" data-type="component" data-shape="component" data-parent="api">
+<g class="shape" data-shape="component" transform="translate(878 1290) scale(0.45000)"><path d="M37.5 112.55 V390.2 A9.8 9.8 0 0 0 47.3 400 H630.2 A9.8 9.8 0 0 0 640 390.2 V9.8 A9.8 9.8 0 0 0 630.2 0 H47.3 A9.8 9.8 0 0 0 37.5 9.8 V22.6 M37.5 60 V75.15" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="22.6" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="75.15" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/></g>
+<text x="1030.5" y="1344.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#1168bd">Health &amp; Dietary Profile</text>
+<text x="1030.5" y="1361.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#1168bd">Management</text>
+<text x="1030.5" y="1379.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">[Component: Laravel]</text>
+<text x="1030.5" y="1397.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">Manages user health information, dietary</text>
+<text x="1030.5" y="1411.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">preferences, restrictions and nutritional</text>
+<text x="1030.5" y="1425.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">requirements.</text>
+</g>
+<g class="element" data-element="library" data-type="component" data-shape="component" data-parent="api">
+<g class="shape" data-shape="component" transform="translate(626 960) scale(0.45000)"><path d="M37.5 112.55 V390.2 A9.8 9.8 0 0 0 47.3 400 H630.2 A9.8 9.8 0 0 0 640 390.2 V9.8 A9.8 9.8 0 0 0 630.2 0 H47.3 A9.8 9.8 0 0 0 37.5 9.8 V22.6 M37.5 60 V75.15" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="22.6" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="75.15" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/></g>
+<text x="778.5" y="1007.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#1168bd">Published Nutrition Library</text>
+<text x="778.5" y="1024.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#1168bd">Access &amp; Discovery</text>
+<text x="778.5" y="1042.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">[Component: Laravel]</text>
+<text x="778.5" y="1060.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">Provides access to published medical and</text>
+<text x="778.5" y="1074.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">food datasets, search, filtering,</text>
+<text x="778.5" y="1088.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">image-based product discovery and</text>
+<text x="778.5" y="1102.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">personalized recommendations.</text>
+</g>
+<g class="element" data-element="identity" data-type="component" data-shape="component" data-parent="api">
+<g class="shape" data-shape="component" transform="translate(1634 960) scale(0.45000)"><path d="M37.5 112.55 V390.2 A9.8 9.8 0 0 0 47.3 400 H630.2 A9.8 9.8 0 0 0 640 390.2 V9.8 A9.8 9.8 0 0 0 630.2 0 H47.3 A9.8 9.8 0 0 0 37.5 9.8 V22.6 M37.5 60 V75.15" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="22.6" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="75.15" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/></g>
+<text x="1786.5" y="1014.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#1168bd">Identity &amp; Access</text>
+<text x="1786.5" y="1031.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#1168bd">Management</text>
+<text x="1786.5" y="1049.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">[Component: Laravel]</text>
+<text x="1786.5" y="1067.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">Manages user and administrator</text>
+<text x="1786.5" y="1081.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">identities, authentication, roles,</text>
+<text x="1786.5" y="1095.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">permissions and access policies.</text>
+</g>
+<g class="element" data-element="planning" data-type="component" data-shape="component" data-parent="api">
+<g class="shape" data-shape="component" transform="translate(1130 960) scale(0.45000)"><path d="M37.5 112.55 V390.2 A9.8 9.8 0 0 0 47.3 400 H630.2 A9.8 9.8 0 0 0 640 390.2 V9.8 A9.8 9.8 0 0 0 630.2 0 H47.3 A9.8 9.8 0 0 0 37.5 9.8 V22.6 M37.5 60 V75.15" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="22.6" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="75.15" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/></g>
+<text x="1282.5" y="1016.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#1168bd">Diet Plan Management</text>
+<text x="1282.5" y="1034.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">[Component: Laravel]</text>
+<text x="1282.5" y="1052.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">Analyzes dietary requirements, selects</text>
+<text x="1282.5" y="1066.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">suitable foods and meals, calculates</text>
+<text x="1282.5" y="1080.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">nutrition, evaluates constraints,</text>
+<text x="1282.5" y="1094.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">generates, assigns and revises diet plans.</text>
+</g>
+<g class="element" data-element="adherence" data-type="component" data-shape="component" data-parent="api">
+<g class="shape" data-shape="component" transform="translate(1382 1290) scale(0.45000)"><path d="M37.5 112.55 V390.2 A9.8 9.8 0 0 0 47.3 400 H630.2 A9.8 9.8 0 0 0 640 390.2 V9.8 A9.8 9.8 0 0 0 630.2 0 H47.3 A9.8 9.8 0 0 0 37.5 9.8 V22.6 M37.5 60 V75.15" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="22.6" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="75.15" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/></g>
+<text x="1534.5" y="1344.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#1168bd">Plan Adherence &amp; Progress</text>
+<text x="1534.5" y="1361.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#1168bd">Management</text>
+<text x="1534.5" y="1379.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">[Component: Laravel]</text>
+<text x="1534.5" y="1397.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">Records meal execution, deviations and</text>
+<text x="1534.5" y="1411.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">progress against assigned plan versions</text>
+<text x="1534.5" y="1425.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">and produces adherence indicators.</text>
+</g>
+<g class="element" data-element="apiInterface" data-type="component" data-shape="component" data-parent="api">
+<g class="shape" data-shape="component" transform="translate(878 605) scale(0.45000)"><path d="M37.5 112.55 V390.2 A9.8 9.8 0 0 0 47.3 400 H630.2 A9.8 9.8 0 0 0 640 390.2 V9.8 A9.8 9.8 0 0 0 630.2 0 H47.3 A9.8 9.8 0 0 0 37.5 9.8 V22.6 M37.5 60 V75.15" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="22.6" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="75.15" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/></g>
+<text x="1030.5" y="661.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#1168bd">REST API Interface</text>
+<text x="1030.5" y="679.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">[Component: Laravel]</text>
+<text x="1030.5" y="697.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">Exposes application endpoints, validates</text>
+<text x="1030.5" y="711.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">incoming requests, applies authentication</text>
+<text x="1030.5" y="725.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">and authorization, and dispatches use</text>
+<text x="1030.5" y="739.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">cases.</text>
+</g>
+<g class="element" data-element="medical" data-type="component" data-shape="component" data-parent="api">
+<g class="shape" data-shape="component" transform="translate(374 1290) scale(0.45000)"><path d="M37.5 112.55 V390.2 A9.8 9.8 0 0 0 47.3 400 H630.2 A9.8 9.8 0 0 0 640 390.2 V9.8 A9.8 9.8 0 0 0 630.2 0 H47.3 A9.8 9.8 0 0 0 37.5 9.8 V22.6 M37.5 60 V75.15" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="22.6" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="75.15" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/></g>
+<text x="526.5" y="1330.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#1168bd">Medical Nutrition Content</text>
+<text x="526.5" y="1347.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#1168bd">Management</text>
+<text x="526.5" y="1365.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">[Component: Laravel]</text>
+<text x="526.5" y="1383.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">Manages diseases, health conditions,</text>
+<text x="526.5" y="1397.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">medical nutrition recommendations,</text>
+<text x="526.5" y="1411.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">dietary restrictions and evidence-based</text>
+<text x="526.5" y="1425.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">relationships. Includes content review and</text>
+<text x="526.5" y="1439.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">approval.</text>
+</g>
+<g class="relationship" data-relationship="r01" data-source="mobile" data-target="apiInterface">
+<path d="M 918.84 325.00 L 918.84 363.00 Q 918.84 373.00 928.84 373.00 L 953.13 373.00 Q 963.13 373.00 963.13 383.00 L 963.13 598.00" fill="none" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+<polygon points="963.13,605.00 959.63,598.00 966.63,598.00" fill="#444444" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+</g>
+<g class="relationship" data-relationship="r02" data-source="admin" data-target="apiInterface">
+<path d="M 1124.64 325.00 L 1124.64 363.00 Q 1124.64 373.00 1114.64 373.00 L 1107.74 373.00 Q 1097.74 373.00 1097.74 383.00 L 1097.74 598.00" fill="none" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+<polygon points="1097.74,605.00 1094.24,598.00 1101.24,598.00" fill="#444444" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+</g>
+<g class="relationship" data-relationship="r03" data-source="apiInterface" data-target="identity">
+<path d="M 1166.00 650.47 L 1776.44 650.47 Q 1786.44 650.47 1786.44 660.47 L 1786.44 953.00" fill="none" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+<polygon points="1786.44,960.00 1782.94,953.00 1789.94,953.00" fill="#444444" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+</g>
+<g class="relationship" data-relationship="r04" data-source="apiInterface" data-target="profile">
+<path d="M 1030.44 785.00 L 1030.44 1283.00" fill="none" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+<polygon points="1030.44,1290.00 1026.94,1283.00 1033.94,1283.00" fill="#444444" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+</g>
+<g class="relationship" data-relationship="r05" data-source="apiInterface" data-target="medical">
+<path d="M 894.88 739.53 L 536.44 739.53 Q 526.44 739.53 526.44 749.53 L 526.44 1283.00" fill="none" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+<polygon points="526.44,1290.00 522.94,1283.00 529.94,1283.00" fill="#444444" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+</g>
+<g class="relationship" data-relationship="r06" data-source="apiInterface" data-target="foodCatalog">
+<path d="M 878.00 650.47 L 284.44 650.47 Q 274.44 650.47 274.44 660.47 L 274.44 953.00" fill="none" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+<polygon points="274.44,960.00 270.94,953.00 277.94,953.00" fill="#444444" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+</g>
+<g class="relationship" data-relationship="r07" data-source="apiInterface" data-target="library">
+<path d="M 963.13 785.00 L 963.13 862.50 Q 963.13 872.50 953.13 872.50 L 855.75 872.50 Q 845.75 872.50 845.75 882.50 L 845.75 953.00" fill="none" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+<polygon points="845.75,960.00 842.25,953.00 849.25,953.00" fill="#444444" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+</g>
+<g class="relationship" data-relationship="r08" data-source="apiInterface" data-target="planning">
+<path d="M 1097.74 785.00 L 1097.74 862.50 Q 1097.74 872.50 1107.74 872.50 L 1205.13 872.50 Q 1215.13 872.50 1215.13 882.50 L 1215.13 953.00" fill="none" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+<polygon points="1215.13,960.00 1211.63,953.00 1218.63,953.00" fill="#444444" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+</g>
+<g class="relationship" data-relationship="r09" data-source="apiInterface" data-target="adherence">
+<path d="M 1166.00 739.53 L 1524.44 739.53 Q 1534.44 739.53 1534.44 749.53 L 1534.44 1283.00" fill="none" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+<polygon points="1534.44,1290.00 1530.94,1283.00 1537.94,1283.00" fill="#444444" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+</g>
+<g class="relationship" data-relationship="r10" data-source="profile" data-target="planning">
+<path d="M 1097.74 1290.00 L 1097.74 1225.00 Q 1097.74 1215.00 1107.74 1215.00 L 1205.13 1215.00 Q 1215.13 1215.00 1215.13 1205.00 L 1215.13 1147.00" fill="none" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+<polygon points="1215.13,1140.00 1218.63,1147.00 1211.63,1147.00" fill="#444444" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+</g>
+<g class="relationship" data-relationship="r11" data-source="profile" data-target="library">
+<path d="M 963.13 1290.00 L 963.13 1225.00 Q 963.13 1215.00 953.13 1215.00 L 855.75 1215.00 Q 845.75 1215.00 845.75 1205.00 L 845.75 1147.00" fill="none" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+<polygon points="845.75,1140.00 849.25,1147.00 842.25,1147.00" fill="#444444" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+</g>
+<g class="relationship" data-relationship="r12" data-source="medical" data-target="library">
+<path d="M 593.75 1290.00 L 593.75 1225.00 Q 593.75 1215.00 603.75 1215.00 L 701.13 1215.00 Q 711.13 1215.00 711.13 1205.00 L 711.13 1147.00" fill="none" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+<polygon points="711.13,1140.00 714.63,1147.00 707.63,1147.00" fill="#444444" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+</g>
+<g class="relationship" data-relationship="r13" data-source="foodCatalog" data-target="library">
+<path d="M 410.00 1050.00 L 635.88 1050.00" fill="none" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+<polygon points="642.88,1050.00 635.88,1053.50 635.88,1046.50" fill="#444444" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+</g>
+<g class="relationship" data-relationship="r14" data-source="library" data-target="planning">
+<path d="M 914.00 1050.00 L 1139.88 1050.00" fill="none" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+<polygon points="1146.88,1050.00 1139.88,1053.50 1139.88,1046.50" fill="#444444" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+</g>
+<g class="relationship" data-relationship="r15" data-source="planning" data-target="adherence">
+<path d="M 1349.74 1140.00 L 1349.74 1205.00 Q 1349.74 1215.00 1359.74 1215.00 L 1457.13 1215.00 Q 1467.13 1215.00 1467.13 1225.00 L 1467.13 1283.00" fill="none" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+<polygon points="1467.13,1290.00 1463.63,1283.00 1470.63,1283.00" fill="#444444" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+</g>
+<g class="relationship" data-relationship="r16" data-source="identity" data-target="db">
+<path d="M 1786.44 1140.00 L 1786.44 1781.61 Q 1786.44 1791.61 1776.44 1791.61 L 1181.44 1791.61" fill="none" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+<polygon points="1174.44,1791.61 1181.44,1788.11 1181.44,1795.11" fill="#444444" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+</g>
+<g class="relationship" data-relationship="r17" data-source="profile" data-target="db">
+<path d="M 1030.44 1470.00 L 1030.44 1633.01" fill="none" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+<polygon points="1030.44,1640.01 1026.94,1633.01 1033.94,1633.01" fill="#444444" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+</g>
+<g class="relationship" data-relationship="r18" data-source="medical" data-target="db">
+<path d="M 526.44 1470.00 L 526.44 1658.39 Q 526.44 1668.39 536.44 1668.39 L 879.44 1668.39" fill="none" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+<polygon points="886.44,1668.39 879.44,1671.89 879.44,1664.89" fill="#444444" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+</g>
+<g class="relationship" data-relationship="r19" data-source="foodCatalog" data-target="db">
+<path d="M 274.44 1140.00 L 274.44 1781.61 Q 274.44 1791.61 284.44 1791.61 L 879.44 1791.61" fill="none" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+<polygon points="886.44,1791.61 879.44,1795.11 879.44,1788.11" fill="#444444" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+</g>
+<g class="relationship" data-relationship="r20" data-source="library" data-target="db">
+<path d="M 778.44 1140.00 L 778.44 1560.00 Q 778.44 1570.00 788.44 1570.00 L 969.50 1570.00 Q 979.50 1570.00 979.50 1580.00 L 979.50 1633.66" fill="none" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+<polygon points="979.50,1640.66 976.00,1633.66 983.00,1633.66" fill="#444444" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+</g>
+<g class="relationship" data-relationship="r21" data-source="planning" data-target="db">
+<path d="M 1282.44 1140.00 L 1282.44 1560.00 Q 1282.44 1570.00 1272.44 1570.00 L 1091.38 1570.00 Q 1081.38 1570.00 1081.38 1580.00 L 1081.38 1633.66" fill="none" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+<polygon points="1081.38,1640.66 1077.88,1633.66 1084.88,1633.66" fill="#444444" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+</g>
+<g class="relationship" data-relationship="r22" data-source="adherence" data-target="db">
+<path d="M 1534.44 1470.00 L 1534.44 1658.39 Q 1534.44 1668.39 1524.44 1668.39 L 1181.44 1668.39" fill="none" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+<polygon points="1174.44,1668.39 1181.44,1664.89 1181.44,1671.89" fill="#444444" stroke="#444444" stroke-width="1" stroke-miterlimit="10"/>
+</g>
+<g class="relationship-label" data-label-for="r01">
+<rect x="848.2" y="383.0" width="109.9" height="39.0" fill="#FFFFFF"/>
+<text x="903.2" y="393.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">Uses end-user</text>
+<text x="903.2" y="405.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">services through</text>
+<text x="903.2" y="417.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9.3" font-weight="400" font-style="italic" fill="#444444">[HTTPS / REST / JSON]</text>
+</g>
+<g class="relationship-label" data-label-for="r02">
+<rect x="982.2" y="399.5" width="110.5" height="63.0" fill="#FFFFFF"/>
+<text x="1037.5" y="410.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">Uses content</text>
+<text x="1037.5" y="422.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">management and</text>
+<text x="1037.5" y="434.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">review services</text>
+<text x="1037.5" y="446.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">through</text>
+<text x="1037.5" y="458.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9.3" font-weight="400" font-style="italic" fill="#444444">[HTTPS / REST / JSON]</text>
+</g>
+<g class="relationship-label" data-label-for="r03">
+<rect x="1235.7" y="607.5" width="170.8" height="39.0" fill="#FFFFFF"/>
+<text x="1321.1" y="618.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">Authenticates requests and</text>
+<text x="1321.1" y="630.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">checks access permissions</text>
+<text x="1321.1" y="642.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">through</text>
+</g>
+<g class="relationship-label" data-label-for="r04">
+<rect x="938.6" y="1144.2" width="86.8" height="39.0" fill="#FFFFFF"/>
+<text x="982.0" y="1154.8" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">Dispatches</text>
+<text x="982.0" y="1166.8" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">profile</text>
+<text x="982.0" y="1178.8" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">operations to</text>
+</g>
+<g class="relationship-label" data-label-for="r05">
+<rect x="625.3" y="708.5" width="170.6" height="27.0" fill="#FFFFFF"/>
+<text x="710.7" y="719.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">Dispatches medical content</text>
+<text x="710.7" y="731.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">operations to</text>
+</g>
+<g class="relationship-label" data-label-for="r06">
+<rect x="647.1" y="619.5" width="160.1" height="27.0" fill="#FFFFFF"/>
+<text x="727.1" y="630.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">Dispatches food and meal</text>
+<text x="727.1" y="642.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">catalog operations to</text>
+</g>
+<g class="relationship-label" data-label-for="r07">
+<rect x="770.2" y="841.5" width="183.0" height="27.0" fill="#FFFFFF"/>
+<text x="861.7" y="852.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">Dispatches library search and</text>
+<text x="861.7" y="864.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">discovery operations to</text>
+</g>
+<g class="relationship-label" data-label-for="r08">
+<rect x="1050.0" y="876.5" width="154.2" height="27.0" fill="#FFFFFF"/>
+<text x="1127.1" y="887.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">Dispatches diet planning</text>
+<text x="1127.1" y="899.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">operations to</text>
+</g>
+<g class="relationship-label" data-label-for="r09">
+<rect x="1189.1" y="708.5" width="138.0" height="27.0" fill="#FFFFFF"/>
+<text x="1258.1" y="719.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">Dispatches adherence</text>
+<text x="1258.1" y="731.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">operations to</text>
+</g>
+<g class="relationship-label" data-label-for="r10">
+<rect x="1057.3" y="1172.0" width="139.5" height="39.0" fill="#FFFFFF"/>
+<text x="1127.1" y="1182.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">Provides health</text>
+<text x="1127.1" y="1194.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">requirements and</text>
+<text x="1127.1" y="1206.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">dietary preferences to</text>
+</g>
+<g class="relationship-label" data-label-for="r11">
+<rect x="798.5" y="1219.0" width="153.2" height="27.0" fill="#FFFFFF"/>
+<text x="875.1" y="1229.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">Provides personalization</text>
+<text x="875.1" y="1241.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">context to</text>
+</g>
+<g class="relationship-label" data-label-for="r12">
+<rect x="536.7" y="1184.0" width="172.8" height="27.0" fill="#FFFFFF"/>
+<text x="623.1" y="1194.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">Publishes approved medical</text>
+<text x="623.1" y="1206.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">nutrition content for</text>
+</g>
+<g class="relationship-label" data-label-for="r13">
+<rect x="421.6" y="995.0" width="93.3" height="51.0" fill="#FFFFFF"/>
+<text x="468.2" y="1005.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">Publishes</text>
+<text x="468.2" y="1017.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">approved food</text>
+<text x="468.2" y="1029.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">and meal</text>
+<text x="468.2" y="1041.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">content for</text>
+</g>
+<g class="relationship-label" data-label-for="r14">
+<rect x="924.9" y="983.0" width="94.6" height="63.0" fill="#FFFFFF"/>
+<text x="972.2" y="993.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">Provides</text>
+<text x="972.2" y="1005.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">published</text>
+<text x="972.2" y="1017.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">nutrition</text>
+<text x="972.2" y="1029.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">reference data</text>
+<text x="972.2" y="1041.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">to</text>
+</g>
+<g class="relationship-label" data-label-for="r15">
+<rect x="1291.3" y="1219.0" width="175.6" height="27.0" fill="#FFFFFF"/>
+<text x="1379.1" y="1229.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">Provides assigned plans and</text>
+<text x="1379.1" y="1241.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">plan versions to</text>
+</g>
+<g class="relationship-label" data-label-for="r16">
+<rect x="1541.3" y="1760.6" width="184.2" height="27.0" fill="#FFFFFF"/>
+<text x="1633.4" y="1771.1" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">Reads and writes identity and</text>
+<text x="1633.4" y="1783.1" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">access records in</text>
+</g>
+<g class="relationship-label" data-label-for="r17">
+<rect x="939.9" y="1487.0" width="85.6" height="51.0" fill="#FFFFFF"/>
+<text x="982.7" y="1497.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">Reads and</text>
+<text x="982.7" y="1509.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">writes health</text>
+<text x="982.7" y="1521.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">and dietary</text>
+<text x="982.7" y="1533.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">profiles in</text>
+</g>
+<g class="relationship-label" data-label-for="r18">
+<rect x="528.1" y="1625.4" width="176.6" height="39.0" fill="#FFFFFF"/>
+<text x="616.4" y="1635.9" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">Reads and writes medical</text>
+<text x="616.4" y="1647.9" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">nutrition content and review</text>
+<text x="616.4" y="1659.9" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">records in</text>
+</g>
+<g class="relationship-label" data-label-for="r19">
+<rect x="334.0" y="1748.6" width="186.9" height="39.0" fill="#FFFFFF"/>
+<text x="427.4" y="1759.1" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">Reads and writes food, meal</text>
+<text x="427.4" y="1771.1" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">and recipe content and review</text>
+<text x="427.4" y="1783.1" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">records in</text>
+</g>
+<g class="relationship-label" data-label-for="r20">
+<rect x="736.3" y="1574.0" width="184.8" height="27.0" fill="#FFFFFF"/>
+<text x="828.7" y="1584.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">Reads published datasets and</text>
+<text x="828.7" y="1596.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">active release metadata from</text>
+</g>
+<g class="relationship-label" data-label-for="r21">
+<rect x="1137.2" y="1574.0" width="189.9" height="39.0" fill="#FFFFFF"/>
+<text x="1232.2" y="1584.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">Reads and writes diet plans,</text>
+<text x="1232.2" y="1596.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">assignments and plan versions</text>
+<text x="1232.2" y="1608.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">in</text>
+</g>
+<g class="relationship-label" data-label-for="r22">
+<rect x="1357.1" y="1637.4" width="174.7" height="27.0" fill="#FFFFFF"/>
+<text x="1444.4" y="1647.9" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">Reads and writes adherence</text>
+<text x="1444.4" y="1659.9" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.4" font-weight="700" fill="#444444">and progress records in</text>
+</g>
+<line x1="44" y1="1858.0" x2="2000.0" y2="1858.0" stroke="#E3E9EE" stroke-width="1"/>
+<text x="44" y="1872.0" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1" fill="#536574">LEGEND</text>
+<g class="legend-item" data-shape="window"><g transform="translate(44.0,1887.6) scale(0.42)">
+<rect x="0" y="0" width="96" height="64" rx="6" fill="none" stroke="#ed8609" stroke-width="3.15" stroke-linejoin="round"/><line x1="0" y1="26" x2="96" y2="26" stroke="#ed8609" stroke-width="1.4"/><path d="M 76,9 l 8,8 M 84,9 l -8,8" fill="none" stroke="#ed8609" stroke-width="1.6" stroke-linecap="round"/><rect x="54" y="9" width="8" height="8" fill="none" stroke="#ed8609" stroke-width="1.6" stroke-linecap="round"/><path d="M 32,17 h 8" fill="none" stroke="#ed8609" stroke-width="1.6" stroke-linecap="round"/>
+</g>
+<text x="94.3" y="1902.0" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#14212B">External Container · desktop application (extension shape)</text></g>
+<g class="legend-item" data-shape="mobileLandscape"><g transform="translate(437.4,1885.5) scale(0.42)">
+<g class="shape" data-shape="mobileLandscape" transform="translate(0 0) scale(0.45000)"><rect width="244.44" height="164.44" rx="24" fill="none" stroke="#ed8609" stroke-width="7"/><rect x="42.1" y="11.2" width="160.74" height="142.04" rx="4.3" fill="none" stroke="#ed8609" stroke-width="3.5"/><circle cx="21.1" cy="82.22" r="9.7" fill="none" stroke="#ed8609" stroke-width="4"/><line x1="223.64" y1="57.92" x2="223.64" y2="106.52" stroke="#ed8609" stroke-width="5" stroke-linecap="round"/></g>
+</g>
+<text x="493.6" y="1902.0" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#14212B">External Container · mobile app</text></g>
+<g class="legend-item" data-shape="cylinder"><g transform="translate(694.6,1886.3) scale(0.42)">
+<g class="shape" data-shape="cylinder" transform="translate(0 0) scale(0.45000)"><path d="M0 22.5 V 133.06 A 106.67 22.5 0 0 0 213.33 133.06 V 22.5" fill="none" stroke="#ed8609" stroke-width="7"/><ellipse cx="106.67" cy="22.5" rx="106.67" ry="22.5" fill="none" stroke="#ed8609" stroke-width="7"/></g>
+</g>
+<text x="744.9" y="1902.0" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#14212B">External Container · database</text></g>
+<g class="legend-item" data-shape="component"><g transform="translate(935.8,1887.6) scale(0.42)">
+<g class="shape" data-shape="component" transform="translate(0 0) scale(0.45000)"><path d="M37.5 112.55 V132.42 A9.8 9.8 0 0 0 47.3 142.22 H203.53 A9.8 9.8 0 0 0 213.33 132.42 V9.8 A9.8 9.8 0 0 0 203.53 0 H47.3 A9.8 9.8 0 0 0 37.5 9.8 V22.6 M37.5 60 V75.15" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="22.6" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/><rect x="0" y="75.15" width="75" height="37.4" rx="4.57" fill="none" stroke="#1168bd" stroke-width="7"/></g>
+</g>
+<text x="986.1" y="1902.0" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#14212B">Component (tabbed component shape)</text></g>
+<text x="44" y="1936.0" font-family="Inter,Arial,sans-serif" font-size="10" fill="#536574">Solid arrow = directed relationship (action, then protocol) · C4 element type is written on every node</text>
+<text x="44" y="1956.0" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="#82909B">api-components · Nutrition Platform</text>
+</svg>

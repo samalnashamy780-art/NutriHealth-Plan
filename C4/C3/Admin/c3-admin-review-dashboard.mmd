@@ -1,0 +1,60 @@
+C4Component
+    %% Layout is tuned for a screen at least 1800px wide: Mermaid wraps rows by screen width.
+    %% Row order inside each boundary is deliberate (it minimizes line crossings); keep declaration order.
+    title C3 — Components — Admin & Review Dashboard
+    Boundary(actors, "Users", "external") {
+    Person(user, "Data Administrator<br/>/ Reviewer")
+    }
+    Container_Boundary(admin, "Admin & Review Dashboard") {
+        Boundary(p, "Presentation", "screens and state holders") {
+            Component(accUi, "Access Screens & State", "Flutter (desktop) · Presentation", "Sign-in screens and the<br/>state holder that drives<br/>them.")
+            Component(fdsUi, "Food Management<br/>Screens & State", "Flutter (desktop) · Presentation", "Forms and lists to enter<br/>and maintain foods,<br/>ingredients, values and<br/>units.")
+            Component(rcpUi, "Recipe Management<br/>Screens & State", "Flutter (desktop) · Presentation", "Forms to enter and maintain<br/>recipes, ingredients and<br/>quantities.")
+            Component(rulUi, "Rules Management<br/>Screens & State", "Flutter (desktop) · Presentation", "Forms to maintain balance<br/>and health rules.")
+            Component(rvwUi, "Review & History<br/>Screens", "Flutter (desktop) · Presentation", "Pending changes, decisions,<br/>sources, change log and<br/>versions.")
+        }
+        Boundary(d, "Domain", "pure Dart, depends on nothing") {
+            Component(accDom, "Access Use Cases", "Dart · Domain", "Sign-in and session rules,<br/>and the access repository<br/>contract.")
+            Component(fdsDom, "Food Management Use<br/>Cases", "Dart · Domain", "Validate, draft and submit<br/>food changes; food entities<br/>and repository contract.")
+            Component(rcpDom, "Recipe Management Use<br/>Cases", "Dart · Domain", "Validate, draft and submit<br/>recipe changes; recipe<br/>entities and repository<br/>contract.")
+            Component(rulDom, "Rules Management Use<br/>Cases", "Dart · Domain", "Validate, draft and submit<br/>rule changes; rule entities<br/>and repository contract.")
+            Component(rvwDom, "Review & History Use<br/>Cases", "Dart · Domain", "List pending changes,<br/>record decisions, read<br/>history; entities and<br/>contract.")
+        }
+        Boundary(r, "Data", "repositories implement domain contracts") {
+            Component(accData, "Access Repository", "Dart · Data", "Implements the access<br/>contract with the API<br/>client and session storage.")
+            Component(fdsData, "Food Repository", "Dart · Data", "Implements the food<br/>contract through the server<br/>API with mappers.")
+            Component(rcpData, "Recipe Repository", "Dart · Data", "Implements the recipe<br/>contract through the server<br/>API with mappers.")
+            Component(rulData, "Rules Repository", "Dart · Data", "Implements the rules<br/>contract through the server<br/>API with mappers.")
+            Component(rvwData, "Review & History<br/>Repository", "Dart · Data", "Implements the review and<br/>history contract through<br/>the server API.")
+        }
+        Boundary(c, "Core", "shared infrastructure") {
+            Component(session, "Session & Token<br/>Storage", "Flutter · Core", "Keeps the access token and<br/>session state for the<br/>signed-in administrator.")
+            Component(api, "Server API Client", "Flutter · Core", "Calls the server REST API,<br/>attaches credentials and<br/>maps errors.")
+        }
+    }
+    Boundary(ext, "Supporting containers", "external") {
+    Container(server, "Central Server API", "Laravel")
+    }
+    Rel(user, accUi, "Signs in using")
+    Rel(user, fdsUi, "Maintains foods using")
+    Rel(user, rcpUi, "Maintains recipes using")
+    Rel(user, rulUi, "Maintains rules using")
+    Rel(user, rvwUi, "Reviews and audits using")
+    Rel(accUi, accDom, "Runs sign-in rules of")
+    Rel(fdsUi, fdsDom, "Runs food use cases of")
+    Rel(rcpUi, rcpDom, "Runs recipe use cases of")
+    Rel(rulUi, rulDom, "Runs rules use cases of")
+    Rel(rvwUi, rvwDom, "Runs review use cases of")
+    Rel(accData, accDom, "Implements contracts of")
+    Rel(fdsData, fdsDom, "Implements contracts of")
+    Rel(rcpData, rcpDom, "Implements contracts of")
+    Rel(rulData, rulDom, "Implements contracts of")
+    Rel(rvwData, rvwDom, "Implements contracts of")
+    Rel(accData, api, "Authenticates through")
+    Rel(fdsData, api, "Submits food changes through")
+    Rel(rcpData, api, "Submits recipe changes through")
+    Rel(rulData, api, "Submits rule changes through")
+    Rel(rvwData, api, "Retrieves and decides through")
+    Rel(accData, session, "Stores session in")
+    Rel(api, server, "Calls", "REST/JSON (OpenAPI)")
+    UpdateLayoutConfig($c4ShapeInRow="5", $c4BoundaryInRow="1")

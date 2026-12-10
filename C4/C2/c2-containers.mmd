@@ -1,0 +1,22 @@
+C4Container
+    title C2 — Containers — Nutrition Planning Platform
+
+    Person(enduser, "End User", "Individual organizing their diet")
+    Person(dataAdmin, "Data Administrator / Reviewer", "Reviews and approves food data and rules")
+
+    System_Boundary(platform, "Nutrition Planning Platform") {
+        Container(mobileApp, "Mobile Application", "Flutter", "Profile, foods and recipes, plan preparation and tracking; works with limited connectivity")
+        ContainerDb(localDb, "Local Mobile Database", "SQLite", "Published data and permitted user data for offline use")
+        Container(dashboard, "Admin & Review Dashboard", "Flutter (desktop)", "Manages foods, recipes, nutritional values and rules; reviews and approves updates")
+        Container(api, "Central Server API", "Laravel", "Users and permissions, validation, nutrition calculation, balance and health-rule checks, plans, versioning, background jobs")
+        ContainerDb(serverDb, "Server Database", "PostgreSQL", "Food and reference data, users, plans, rules, sources, version history")
+    }
+
+    Rel(enduser, mobileApp, "Manages profile, prepares and follows plans")
+    Rel(mobileApp, api, "Requests plans and published data, synchronizes user data", "REST/JSON (OpenAPI)")
+    Rel(mobileApp, localDb, "Caches published data, stores permitted user data", "SQL")
+    Rel(dataAdmin, dashboard, "Reviews, approves and maintains data and rules")
+    Rel(dashboard, api, "Submits changes, retrieves content for review", "REST/JSON (OpenAPI)")
+    Rel(api, serverDb, "Reads and writes foods, plans, users, rules, versions", "SQL")
+
+    UpdateLayoutConfig($c4ShapeInRow="3", $c4BoundaryInRow="1")

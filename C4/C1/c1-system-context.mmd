@@ -1,0 +1,12 @@
+C4Context
+    title C1 — System Context — Nutrition Planning Platform
+
+    Person(enduser, "End User", "Individual organizing their diet; keeps a health and dietary profile")
+    Person(dataAdmin, "Data Administrator / Reviewer", "Maintains, reviews and approves food data and rules")
+
+    System(platform, "Nutrition Planning Platform", "Prepares and manages diet plans from food data, balance rules and the user's health profile")
+
+    Rel(enduser, platform, "Manages profile, prepares and follows diet plans")
+    Rel(dataAdmin, platform, "Reviews, approves and maintains food data and rules")
+
+    UpdateLayoutConfig($c4ShapeInRow="3", $c4BoundaryInRow="1")
