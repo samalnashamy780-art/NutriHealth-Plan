@@ -34,7 +34,7 @@
         "type": "container",
         "parent": "platform",
         "name": "Central Application Database",
-        "technology": "MySQL",
+        "technology": "MariaDB 10.4.32 (XAMPP local development)",
         "shape": "cylinder",
         "description": "Stores identities, health profiles, medical nutrition content, food catalog, publication versions, plans and adherence records."
       },

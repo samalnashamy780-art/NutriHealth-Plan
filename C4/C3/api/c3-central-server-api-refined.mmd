@@ -34,7 +34,7 @@ C4Component
 
         %% ── ★ infra  Infrastructure (center — persistence, caching, async) ──
         Boundary(infra, "Infrastructure", "persistence · caching · async processing") {
-            ComponentDb(serverDb, "Server Database", "MySQL / PostgreSQL", "Primary relational store<br/>for all application data.")
+            ComponentDb(serverDb, "Server Database", "MariaDB 10.4.32 (XAMPP local development)", "Primary relational store<br/>for all application data.")
             ComponentDb(cacheStore, "Cache Store", "Redis", "Sessions, rate limits,<br/>approved-data cache.")
             ComponentQueue(queue, "Job Queue", "Laravel Horizon · Redis", "Processes release builds<br/>and heavy tasks<br/>asynchronously.")
         }

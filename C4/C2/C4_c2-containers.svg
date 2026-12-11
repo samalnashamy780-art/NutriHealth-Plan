@@ -31,7 +31,7 @@
 <g class="element" data-element="serverDb" data-type="container" data-shape="cylinder" data-parent="platform">
 <g class="shape" data-shape="cylinder" transform="translate(1576.3 297.5) scale(0.45000)"><path d="M0 22.5 V 226.4 A 271.11 22.5 0 0 0 542.22 226.4 V 22.5" fill="none" stroke="#1168bd" stroke-width="7"/><ellipse cx="271.11" cy="22.5" rx="271.11" ry="22.5" fill="none" stroke="#1168bd" stroke-width="7"/></g>
 <text x="1698.3" y="342.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#1168bd">Server Database</text>
-<text x="1698.3" y="360.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">[Container: PostgreSQL]</text>
+<text x="1698.3" y="360.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">[Container: MariaDB 10.4.32]</text>
 <text x="1698.3" y="378.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">Food and reference data, users, plans,</text>
 <text x="1698.3" y="392.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#1168bd">rules, sources, version history</text>
 </g>

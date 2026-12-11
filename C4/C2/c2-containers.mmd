@@ -9,7 +9,7 @@ C4Container
         ContainerDb(localDb, "Local Mobile Database", "SQLite", "Published data and permitted user data for offline use")
         Container(dashboard, "Admin & Review Dashboard", "Flutter (desktop)", "Manages foods, recipes, nutritional values and rules; reviews and approves updates")
         Container(api, "Central Server API", "Laravel", "Users and permissions, validation, nutrition calculation, balance and health-rule checks, plans, versioning, background jobs")
-        ContainerDb(serverDb, "Server Database", "PostgreSQL", "Food and reference data, users, plans, rules, sources, version history")
+        ContainerDb(serverDb, "Server Database", "MariaDB 10.4.32 (XAMPP local development)", "Food and reference data, users, plans, rules, sources, version history")
     }
 
     Rel(enduser, mobileApp, "Manages profile, prepares and follows plans")

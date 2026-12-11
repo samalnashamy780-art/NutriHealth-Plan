@@ -31,7 +31,7 @@
 <g class="element" data-element="db" data-type="container" data-shape="cylinder" data-parent="platform">
 <g class="shape" data-shape="cylinder" transform="translate(886.44 1640) scale(0.45000)"><path d="M0 22.5 V 377.5 A 320 22.5 0 0 0 640 377.5 V 22.5" fill="none" stroke="#ed8609" stroke-width="7"/><ellipse cx="320" cy="22.5" rx="320" ry="22.5" fill="none" stroke="#ed8609" stroke-width="7"/></g>
 <text x="1030.4" y="1712.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#ed8609">Central Application Database</text>
-<text x="1030.4" y="1730.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#ed8609">[Container: MySQL]</text>
+<text x="1030.4" y="1730.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#ed8609">[Container: MariaDB 10.4.32]</text>
 <text x="1030.4" y="1748.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#ed8609">Stores identities, health profiles, medical</text>
 <text x="1030.4" y="1762.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#ed8609">nutrition content, food catalog, publication</text>
 <text x="1030.4" y="1776.0" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#ed8609">versions, plans and adherence records.</text>

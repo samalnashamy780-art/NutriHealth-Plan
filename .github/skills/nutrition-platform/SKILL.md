@@ -1,6 +1,6 @@
 ---
 name: nutrition-platform
-description: Project-specific implementation guide for the nutrition planning platform. Use when working in this repository on the MySQL database, Laravel REST API, Flutter desktop dashboard, or cross-layer integration. Covers C4 architecture, schema constraints, domain rules, staged delivery, testing, and progress tracking.
+description: Project-specific implementation guide for the MariaDB server database, Laravel REST API, Flutter desktop dashboard, or cross-layer integration. Covers C4 architecture, schema constraints, domain rules, staged delivery, testing, and progress tracking.
 ---
 
 # Nutrition Platform Project Skill
@@ -20,12 +20,12 @@ The platform manages:
 - generated diet plans, meal items, substitutions, and adherence;
 - synchronization-facing published data.
 
-The mobile application is represented by the C4 models, but the implementation scope requested for this project is:
+The mobile application and its SQLite database are represented in the C4 models for architectural context only; do not implement either. The implementation scope requested for this project is:
 
 1. relational database;
 2. Laravel backend;
 3. Flutter desktop application for administrators and reviewers;
-4. integration verification across the three implementations.
+4. integration verification across the database, Laravel backend, and Flutter desktop application.
 
 ## 2. Source-of-Truth Files
 
@@ -38,7 +38,7 @@ The mobile application is represented by the C4 models, but the implementation s
 - `C4/**/c4_model.json`: machine-readable C4 element and relationship descriptions.
 - `PROJECT_PROGRESS.md`: implementation status and phase gates.
 
-When diagrams and SQL differ, report the mismatch and do not silently choose one. The known first mismatch is that C2/C4 materials name PostgreSQL while the SQL file uses MySQL syntax and constructs. Start by preserving MySQL compatibility until the database engine decision is explicitly confirmed.
+When diagrams and SQL differ, report the mismatch and do not silently choose one. Use the existing XAMPP MariaDB 10.4.32 local instance; no database-server upgrade is planned. Laravel migrations are the source of truth for creating and changing the application schema; MariaDB still parses and enforces the SQL and constraints emitted by those migrations. Preserve `nutrition_platform_schema_v1_9_final.sql` as the supplied MySQL-compatible reference, but adapt unsupported functions rather than executing it unchanged. The two `JSON_SCHEMA_VALID` rules must be enforced by Laravel request/domain validation because MariaDB 10.4.32 does not provide that function; `REGEXP_LIKE` checks also need MariaDB-compatible expressions. Confirm the cloud database version before deployment. The mobile app and its local database remain out of implementation scope; their C4 entries are architectural context only.
 
 ## 3. Architecture
 
@@ -46,6 +46,7 @@ When diagrams and SQL differ, report the mismatch and do not silently choose one
 
 - Preserve all supplied domains and referential constraints.
 - Keep enum-like values in Laravel validation and database constraints consistent.
+- Use Laravel request/domain validation for rules not supported by the selected MariaDB version; Eloquent maps and persists data but is not itself a validation layer.
 - Store secrets and plain passwords nowhere in the database.
 - Prefer soft access control over permanent deletion for accounts and released records.
 - Preserve audit history and data-release lineage.

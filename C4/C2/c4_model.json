@@ -72,7 +72,7 @@
         "type": "container",
         "parent": "platform",
         "name": "Server Database",
-        "technology": "PostgreSQL",
+        "technology": "MariaDB 10.4.32 (XAMPP local development)",
         "description": "Food and reference data, users, plans, rules, sources, version history",
         "shape": "cylinder",
         "tags": [

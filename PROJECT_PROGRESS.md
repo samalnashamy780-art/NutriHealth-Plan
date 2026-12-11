@@ -1,11 +1,11 @@
 # Nutrition Platform - Project Progress
 
-Last updated: 2026-12-10
+Last updated: 2026-12-11
 
 ## Current Status
 
 - Overall: planning, repository understanding, and toolchain setup complete
-- Database: not started
+- Database: in progress (existing MariaDB 10.4.32 via XAMPP; no server upgrade planned)
 - Laravel backend: not started
 - Flutter desktop application: not started
 - Cross-layer integration: not started
@@ -15,11 +15,14 @@ Last updated: 2026-12-10
 ### Database source
 
 - [x] Read the supplied SQL schema
-- [ ] Confirm database engine
-- [ ] Convert or preserve the schema as Laravel migrations
+- [x] Confirm existing XAMPP MariaDB 10.4.32 as the local database; no server upgrade planned
+- [x] Review the supplied MySQL-compatible schema as the server schema baseline
+- [x] Set Laravel migrations as the source of truth for creating and changing the application schema
+- [x] Identify MariaDB 10.4 incompatibilities: keep JSON shape validation in Laravel and adapt REGEXP_LIKE checks in migrations
+- [ ] Implement Laravel migrations for the database baseline and validate them against MariaDB 10.4.32
 - [ ] Add seed data for baseline roles and reference catalogs
 
-Current engine decision: MySQL is the working assumption because the supplied SQL uses MySQL-specific syntax and the API C4 model names MySQL, while C2 contains a PostgreSQL label. This mismatch remains open until explicitly resolved.
+Selected local target: existing XAMPP MariaDB 10.4.32; no separate server installation is needed. Laravel migrations will own schema creation and changes, but MariaDB still parses and enforces their SQL constraints. The two source `JSON_SCHEMA_VALID` rules must be represented in Laravel request/domain validation; Eloquent is the ORM/persistence layer, not a validator. Convert case-sensitive `REGEXP_LIKE` checks to MariaDB 10.4-compatible expressions in migrations. Preserve `nutrition_platform_schema_v1_9_final.sql` as the supplied reference and do not execute it unchanged. The cloud database version/provider still needs confirmation. The mobile application and its local database remain C4 context only and are not being implemented.
 
 ### Architecture source
 
@@ -48,7 +51,7 @@ All phases require implementation, focused tests, and integration verification.
 | ID | Phase | Status | Implementation | Focused Tests | Integration | Blockers / Notes |
 |---|---|---|---|---|---|---|
 | P0 | Toolchain, repository, and project conventions | done | Git installed; existing GitHub repository cloned locally | Git version and clean worktree verified | `main` tracks `origin/main` | Existing GitHub history is preserved; commits remain local unless explicitly pushed |
-| P1 | Database baseline and migrations | not_started | - | - | - | Confirm MySQL vs PostgreSQL |
+| P1 | Database baseline and migrations | in_progress | XAMPP MariaDB 10.4.32 retained; Laravel migrations selected as schema source of truth but not implemented yet | Existing CHECK enforcement verified; Laravel JSON validation and migration compatibility tests pending | No Laravel migrations have been run | Implement migrations with MariaDB 10.4-compatible constraints; validate JSON shapes in Laravel. PHP/Composer and cloud DB choice pending. Mobile app/local DB are out of scope |
 | P2 | Laravel foundation: configuration, auth, roles, policies | not_started | - | - | - | - |
 | P3 | Reference data: units, sources, groups, nutrients, allergens | not_started | - | - | - | - |
 | P4 | Health profiles and observations | not_started | - | - | - | - |
@@ -72,7 +75,7 @@ Status values: `not_started`, `in_progress`, `implementation_done`, `testing`, `
 
 - [x] GitHub repository URL: https://github.com/samalnashamy780-art/NutriHealth-Plan
 - [x] Laravel best-practices page or repository URL: https://github.com/AsyrafHussin/agent-skills/tree/main/skills/laravel-best-practices
-- [ ] confirmation of MySQL or PostgreSQL for the server database
+- [x] confirmation that the existing XAMPP MariaDB 10.4.32 remains the local database without upgrade; cloud database version/provider is still to be confirmed
 - [ ] confirmation of PHP, Laravel, Flutter, and package-manager versions if a specific setup is required
 - [ ] confirmation of intended authentication strategy, such as Laravel Sanctum or another mechanism
 - [ ] confirmation of whether Flutter desktop is Windows-only for the first release
@@ -81,7 +84,7 @@ These inputs do not block the repository study or planning work.
 
 ## Decisions Pending
 
-1. Resolve database engine mismatch between MySQL-specific SQL and PostgreSQL references in C2.
+1. Select the cloud database provider/version and define database provisioning.
 2. Choose Laravel authentication implementation.
 3. Choose Flutter state management and local project structure.
 4. Define API versioning and publication/snapshot contract.
@@ -103,3 +106,22 @@ These inputs do not block the repository study or planning work.
 - Git CLI is currently unavailable in the PowerShell environment; local Git initialization and remote configuration are blocked until Git is available.
 - Installed Git and cloned the existing GitHub repository locally; verified the `main` branch tracks `origin/main`.
 - Confirmed the GitHub repository already has an initial commit; new work will be recorded as a subsequent commit.
+- Confirmed and connected to MariaDB 10.4.32 bundled with XAMPP; local server returns `10.4.32-MariaDB`.
+- The PostgreSQL choice and conversion work were superseded by the confirmed MySQL decision; the temporary conversion files were removed.
+- Verified the schema's `CHECK` constraints are enforced on this instance.
+- Confirmed MariaDB 10.4.32 does not provide `JSON_SCHEMA_VALID` or `REGEXP_LIKE`, both used by the supplied SQL; do not execute the schema unchanged.
+- Updated C4 server-database metadata to identify the local MariaDB 10.4.32 environment.
+- PHP/Composer and cloud database provider/version remain unconfirmed; mobile app and local mobile database implementation remain out of scope.
+
+### 2026-12-11
+
+- Connected to XAMPP MariaDB 10.4.32 and confirmed the local server version.
+- Verified that the source schema's `CHECK` constraints are enforced; direct calls to `JSON_SCHEMA_VALID` and `REGEXP_LIKE` fail because those functions are unavailable.
+- Temporarily selected MariaDB 11.4 LTS and prepared a derived schema, tests, and setup notes; this upgrade approach was later superseded and those temporary SQL/test files were removed.
+- Confirmed MariaDB 10.4.32 remains the local target, with no server upgrade planned; Laravel migrations will own schema creation and changes.
+- Updated C4 database metadata back to XAMPP MariaDB 10.4.32. PNG regeneration is not required, as confirmed by the user.
+- Confirmed mobile app and SQLite database implementation are out of scope.
+- PNG regeneration is not required, as confirmed by the user; existing diagram exports are retained.
+- Superseded the temporary MariaDB 11.4 plan: retain XAMPP MariaDB 10.4.32, with Laravel migrations owning schema creation and changes.
+- Confirmed that the two source JSON Schema rules belong in Laravel request/domain validation for this database version; migrations must not emit unsupported `JSON_SCHEMA_VALID`. Eloquent remains the ORM/persistence layer, not the validator.
+- Keep MariaDB 10.4-compatible expressions for the source's case-sensitive `REGEXP_LIKE` checks. Implement and test the migrations against the running XAMPP server before considering the database phase complete.
