@@ -30,6 +30,8 @@ The mobile application and its SQLite database are represented in the C4 models 
 ## 2. Source-of-Truth Files
 
 - `nutrition_platform_schema_v1_9_final.sql`: canonical relational schema supplied for the database.
+- `Docs/منظومة إدارة النظام الغذائي.md`: detailed Arabic functional and non-functional requirements; preserve it as a reference and report conflicts with later confirmed scope or implementation decisions.
+- `Docs/PROJECT_TREE.md`: detailed proposed Laravel API project tree; follow its module boundaries, layering, naming, routing, and testing conventions when implementing the server.
 - `C4/C1/c1-system-context.mmd`: system context.
 - `C4/C2/c2-containers.mmd`: containers and major runtime relationships.
 - `C4/C3/api/c3-central-server-api-refined.mmd`: proposed Laravel components.
@@ -38,7 +40,9 @@ The mobile application and its SQLite database are represented in the C4 models 
 - `C4/**/c4_model.json`: machine-readable C4 element and relationship descriptions.
 - `PROJECT_PROGRESS.md`: implementation status and phase gates.
 
-When diagrams and SQL differ, report the mismatch and do not silently choose one. Use the existing XAMPP MariaDB 10.4.32 local instance; no database-server upgrade is planned. Laravel migrations are the source of truth for creating and changing the application schema; MariaDB still parses and enforces the SQL and constraints emitted by those migrations. Preserve `nutrition_platform_schema_v1_9_final.sql` as the supplied MySQL-compatible reference, but adapt unsupported functions rather than executing it unchanged. The two `JSON_SCHEMA_VALID` rules must be enforced by Laravel request/domain validation because MariaDB 10.4.32 does not provide that function; `REGEXP_LIKE` checks also need MariaDB-compatible expressions. Confirm the cloud database version before deployment. The mobile app and its local database remain out of implementation scope; their C4 entries are architectural context only.
+When diagrams, supplied SQL, detailed requirements, and confirmed decisions differ, report the mismatch and do not silently choose one. Use the existing XAMPP MariaDB 10.4.32 local instance; no database-server upgrade is planned. Laravel migrations are the source of truth for creating and changing the application schema; MariaDB still parses and enforces the SQL and constraints emitted by those migrations. Preserve `nutrition_platform_schema_v1_9_final.sql` as the supplied MySQL-compatible reference, but adapt unsupported functions rather than executing it unchanged. The two `JSON_SCHEMA_VALID` rules must be enforced by Laravel request/domain validation because MariaDB 10.4.32 does not provide that function; `REGEXP_LIKE` checks also need MariaDB-compatible expressions. The detailed requirements document specifies MySQL 8.0.16 or later (DAT-02); compatibility of its database requirements with the confirmed MariaDB 10.4.32 setup must be reviewed and documented, not assumed. The cloud database version must be confirmed before deployment. Although the requirements document describes mobile and SQLite functionality, the mobile app and its local database remain out of implementation scope; their C4 entries are architectural context only.
+
+Treat `Docs/PROJECT_TREE.md` as the structural blueprint for the Laravel API, implementing the documented module/layer boundaries and architecture-test intent in coherent vertical slices rather than treating its proposed file inventory as already implemented. Its MySQL 8.0.16+ assumption does not override the confirmed MariaDB 10.4.32 decision; validate or adapt database-specific details. Client-only Flutter/mobile items remain outside the server implementation scope.
 
 ## 3. Architecture
 

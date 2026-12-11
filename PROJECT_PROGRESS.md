@@ -32,6 +32,12 @@ Selected local target: existing XAMPP MariaDB 10.4.32; no separate server instal
 - [x] Read Flutter desktop C3 component model
 - [x] Read mobile C3 component model for scope and future synchronization
 - [x] Read the supplied project notes and SQL domains
+- [x] Read and preserve the detailed Arabic requirements in `Docs/منظومة إدارة النظام الغذائي.md`
+- [x] Read and preserve the proposed Laravel API structure in `Docs/PROJECT_TREE.md`
+
+The requirements document defines the platform's roles, data governance, food/recipe catalogs, health profiles, nutrition calculations, plan generation/tracking, security, and quality expectations. Its mobile/SQLite requirements are retained as source context only and are excluded from implementation by the confirmed project scope. It specifies MySQL 8.0.16 or later in DAT-02, which differs from the confirmed local MariaDB 10.4.32; verify and document compatibility for the required constraints and JSON validation before claiming conformance.
+
+The Laravel tree is the agreed structural blueprint for module boundaries, layering, naming, routes, and architecture-test conventions. Implement it incrementally in vertical slices; its MySQL 8.0.16+ assumption must be adapted or verified against MariaDB 10.4.32, and its client-only/mobile items remain out of scope.
 
 ### Confirmed functional areas
 
@@ -51,8 +57,8 @@ All phases require implementation, focused tests, and integration verification.
 | ID | Phase | Status | Implementation | Focused Tests | Integration | Blockers / Notes |
 |---|---|---|---|---|---|---|
 | P0 | Toolchain, repository, and project conventions | done | Git installed; existing GitHub repository cloned locally | Git version and clean worktree verified | `main` tracks `origin/main` | Existing GitHub history is preserved; commits remain local unless explicitly pushed |
-| P1 | Database baseline and migrations | in_progress | XAMPP MariaDB 10.4.32 retained; Laravel migrations selected as schema source of truth but not implemented yet | Existing CHECK enforcement verified; Laravel JSON validation and migration compatibility tests pending | No Laravel migrations have been run | Implement migrations with MariaDB 10.4-compatible constraints; validate JSON shapes in Laravel. PHP/Composer and cloud DB choice pending. Mobile app/local DB are out of scope |
-| P2 | Laravel foundation: configuration, auth, roles, policies | not_started | - | - | - | - |
+| P1 | Database baseline and migrations | in_progress | XAMPP MariaDB 10.4.32 retained; Laravel migrations selected as schema source of truth but not implemented yet | Existing CHECK enforcement verified; Laravel JSON validation and migration compatibility tests pending | No Laravel migrations have been run | Implement migrations with MariaDB 10.4-compatible constraints; assess documented MySQL 8.0.16+ requirement against MariaDB 10.4. PHP/Composer and cloud DB choice pending. Mobile app/local DB are out of scope |
+| P2 | Laravel foundation: configuration, auth, roles, policies | not_started | - | - | - | Follow the module/layer conventions in `Docs/PROJECT_TREE.md`; validate its version and database assumptions before scaffolding |
 | P3 | Reference data: units, sources, groups, nutrients, allergens | not_started | - | - | - | - |
 | P4 | Health profiles and observations | not_started | - | - | - | - |
 | P5 | Food catalog, portions, and nutrient values | not_started | - | - | - | - |
@@ -125,3 +131,6 @@ These inputs do not block the repository study or planning work.
 - Superseded the temporary MariaDB 11.4 plan: retain XAMPP MariaDB 10.4.32, with Laravel migrations owning schema creation and changes.
 - Confirmed that the two source JSON Schema rules belong in Laravel request/domain validation for this database version; migrations must not emit unsupported `JSON_SCHEMA_VALID`. Eloquent remains the ORM/persistence layer, not the validator.
 - Keep MariaDB 10.4-compatible expressions for the source's case-sensitive `REGEXP_LIKE` checks. Implement and test the migrations against the running XAMPP server before considering the database phase complete.
+- Read and added the detailed Arabic requirements document to `Docs/` as a preserved project reference; it describes all platform domains and functional/non-functional requirements.
+- Recorded the document's DAT-02 MySQL 8.0.16+ requirement as a compatibility mismatch with local MariaDB 10.4.32, and its mobile/SQLite scope as context excluded from implementation.
+- Read and added `Docs/PROJECT_TREE.md` as the Laravel API structural blueprint; recorded its proposed layering and naming conventions while retaining the MariaDB and implementation-scope decisions.
