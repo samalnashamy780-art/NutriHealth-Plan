@@ -1,12 +1,12 @@
 # Nutrition Platform - Project Progress
 
-Last updated: 2026-12-11
+Last updated: 2026-12-13
 
 ## Current Status
 
-- Overall: planning, repository understanding, and toolchain setup complete
+- Overall: planning, repository understanding, and initial Laravel toolchain/scaffold setup complete
 - Database: in progress (existing MariaDB 10.4.32 via XAMPP; no server upgrade planned)
-- Laravel backend: not started
+- Laravel backend: Laravel 13 scaffold initialized; all 28 source-schema migrations and MariaDB integration tests added
 - Flutter desktop application: not started
 - Cross-layer integration: not started
 
@@ -19,10 +19,10 @@ Last updated: 2026-12-11
 - [x] Review the supplied MySQL-compatible schema as the server schema baseline
 - [x] Set Laravel migrations as the source of truth for creating and changing the application schema
 - [x] Identify MariaDB 10.4 incompatibilities: keep JSON shape validation in Laravel and adapt REGEXP_LIKE checks in migrations
-- [ ] Implement Laravel migrations for the database baseline and validate them against MariaDB 10.4.32
+- [x] Add and validate migrations for all 28 source tables, including `nutrient_criteria`, `indicator_criteria`, and `plan_applied_criteria`
 - [ ] Add seed data for baseline roles and reference catalogs
 
-Selected local target: existing XAMPP MariaDB 10.4.32; no separate server installation is needed. Laravel migrations will own schema creation and changes, but MariaDB still parses and enforces their SQL constraints. The two source `JSON_SCHEMA_VALID` rules must be represented in Laravel request/domain validation; Eloquent is the ORM/persistence layer, not a validator. Convert case-sensitive `REGEXP_LIKE` checks to MariaDB 10.4-compatible expressions in migrations. Preserve `nutrition_platform_schema_v1_9_final.sql` as the supplied reference and do not execute it unchanged. The cloud database version/provider still needs confirmation. The mobile application and its local database remain C4 context only and are not being implemented.
+Selected local target: existing XAMPP MariaDB 10.4.32; no separate server installation is needed. Laravel migrations own schema creation and changes, while MariaDB parses and enforces their SQL constraints. All 28 source-table migrations have passed in the full Laravel test suite against the separate `nutrition_platform_test` database; the latest three migrations also passed rollback/re-apply. The application database has not been used. The default Laravel `users` table migration was replaced with framework support tables. The two source `JSON_SCHEMA_VALID` rules remain assigned to Laravel request/domain validation; Eloquent is the ORM/persistence layer, not a validator. Case-sensitive regex checks have been adapted to MariaDB 10.4-compatible expressions. MariaDB 10.4 stores the source's descending release-status index in ascending order; verify query plans where index order matters. Preserve `nutrition_platform_schema_v1_9_final.sql` as the supplied reference and do not execute it unchanged. Seed data and cloud database version/provider confirmation remain pending. The mobile application and its local database remain C4 context only and are not being implemented.
 
 ### Architecture source
 
@@ -34,6 +34,8 @@ Selected local target: existing XAMPP MariaDB 10.4.32; no separate server instal
 - [x] Read the supplied project notes and SQL domains
 - [x] Read and preserve the detailed Arabic requirements in `Docs/منظومة إدارة النظام الغذائي.md`
 - [x] Read and preserve the proposed Laravel API structure in `Docs/PROJECT_TREE.md`
+- [x] Review and preserve the proposed Flutter administration architecture and scaffold helper in `Docs/Admin/`
+- [x] Scaffold Laravel 13 in `backend/` using standalone PHP 8.5.13 and Composer 2.11.4; keep XAMPP unchanged
 
 The requirements document defines the platform's roles, data governance, food/recipe catalogs, health profiles, nutrition calculations, plan generation/tracking, security, and quality expectations. Its mobile/SQLite requirements are retained as source context only and are excluded from implementation by the confirmed project scope. It specifies MySQL 8.0.16 or later in DAT-02, which differs from the confirmed local MariaDB 10.4.32; verify and document compatibility for the required constraints and JSON validation before claiming conformance.
 
@@ -57,8 +59,8 @@ All phases require implementation, focused tests, and integration verification.
 | ID | Phase | Status | Implementation | Focused Tests | Integration | Blockers / Notes |
 |---|---|---|---|---|---|---|
 | P0 | Toolchain, repository, and project conventions | done | Git installed; existing GitHub repository cloned locally | Git version and clean worktree verified | `main` tracks `origin/main` | Existing GitHub history is preserved; commits remain local unless explicitly pushed |
-| P1 | Database baseline and migrations | in_progress | XAMPP MariaDB 10.4.32 retained; Laravel migrations selected as schema source of truth but not implemented yet | Existing CHECK enforcement verified; Laravel JSON validation and migration compatibility tests pending | No Laravel migrations have been run | Implement migrations with MariaDB 10.4-compatible constraints; assess documented MySQL 8.0.16+ requirement against MariaDB 10.4. PHP/Composer and cloud DB choice pending. Mobile app/local DB are out of scope |
-| P2 | Laravel foundation: configuration, auth, roles, policies | not_started | - | - | - | Follow the module/layer conventions in `Docs/PROJECT_TREE.md`; validate its version and database assumptions before scaffolding |
+| P1 | Database baseline and migrations | blocked | All 28 source-table migrations implemented; Stages 1 and 2 complete; Stage 3 blocked | Full suite: 35 tests and 163 assertions cover schema constraints and relationships; focused JSON validation/persistence tests pass (7 tests, 67 assertions) | MariaDB 10.4.32 test DB: 318 source columns match type/length/nullability; 60 foreign keys, 7 composite foreign keys, 121 CHECK constraints, zero FK type mismatches; all 38 explicitly named source indexes are represented; application DB remains untouched | No authoritative reference-data source is available; do not fabricate nutrition data. Fix the default `DatabaseSeeder`/`UserFactory` mismatch with `app_users` before seeding. Assess documented MySQL 8.0.16+ compatibility. Cloud DB choice pending. Mobile app/local DB are out of scope |
+| P2 | Laravel foundation: configuration, auth, roles, policies | not_started | Laravel 13 base scaffold created in `backend/`; no project domain/auth features yet | Scaffold tests pass; project-specific architecture and API tests pending | No DB integration yet; P1 must pass before advancing | Follow `Docs/PROJECT_TREE.md`; the separate Flutter proposal is in `Docs/Admin/ADMIN_REBUILD_PLAN.md` and is not implemented |
 | P3 | Reference data: units, sources, groups, nutrients, allergens | not_started | - | - | - | - |
 | P4 | Health profiles and observations | not_started | - | - | - | - |
 | P5 | Food catalog, portions, and nutrient values | not_started | - | - | - | - |
@@ -83,7 +85,7 @@ Status values: `not_started`, `in_progress`, `implementation_done`, `testing`, `
 - [x] Laravel best-practices page or repository URL: https://github.com/AsyrafHussin/agent-skills/tree/main/skills/laravel-best-practices
 - [x] confirmation that the existing XAMPP MariaDB 10.4.32 remains the local database without upgrade; cloud database version/provider is still to be confirmed
 - [ ] confirmation of PHP, Laravel, Flutter, and package-manager versions if a specific setup is required
-- [ ] confirmation of intended authentication strategy, such as Laravel Sanctum or another mechanism
+- [x] confirmation of Laravel Sanctum as the API authentication strategy; implementation remains pending
 - [ ] confirmation of whether Flutter desktop is Windows-only for the first release
 
 These inputs do not block the repository study or planning work.
@@ -91,12 +93,50 @@ These inputs do not block the repository study or planning work.
 ## Decisions Pending
 
 1. Select the cloud database provider/version and define database provisioning.
-2. Choose Laravel authentication implementation.
-3. Choose Flutter state management and local project structure.
-4. Define API versioning and publication/snapshot contract.
-5. Define exact first vertical slice for implementation.
+2. Confirm the Flutter plan's Cubit, GoRouter, and dependency-injection assumptions; the 150 staff routes are only proposed in `Docs/PROJECT_TREE.md`. Agreed workflow: Flutter foundation may proceed in parallel; define only the auth and first-slice API contract initially, integrate that slice end-to-end, then expand OpenAPI and implementation incrementally. Each API-dependent feature waits for its own backend route, authorization, contract, and tests; select the first vertical slice before starting it.
+3. Define API versioning and publication/snapshot contract.
+4. Define exact first vertical slice for implementation.
 
 ## Work Log
+
+### 2026-12-13
+
+- Completed a read-only Stage 0 assessment: verified PHP 8.5.13, Laravel 13.46.0, all 28 migrations applied on `nutrition_platform_test`, and the latest full suite result (35 tests, 163 assertions). Confirmed API route files are placeholders, OpenAPI/roles configuration and a Flutter project are absent, and the scaffold `DatabaseSeeder`/`UserFactory` target Laravel's `users` shape rather than `app_users`; no source files were changed during the assessment.
+- Revised the bilingual project workflow to use explicit user-approved stage gates, move HTTP request-to-database tests until after an endpoint exists, define JSON snapshot handling, require traceable seed sources, and treat Flutter foundation as a separately authorized parallel track. Stage 1 has not started.
+- Completed Stage 1 database integrity checks without schema changes: all 28 source table names match migrations; MariaDB reports 60 foreign keys (including 7 composite), 121 CHECK constraints, and zero foreign-key column-type mismatches; all 38 explicitly named SQL indexes are present in migrations. The full suite passes (35 tests, 163 assertions), and all migrations are applied on `nutrition_platform_test`. The two JSON shape checks remain for Stage 2; MariaDB's JSON columns are `LONGTEXT` with `JSON_VALID` checks.
+- `php artisan db:show` could not read `performance_schema.session_status` on this MariaDB setup; a direct read-only `SELECT VERSION()` confirmed `10.4.32-MariaDB`, and `php artisan migrate:status --database=mysql` succeeded. No application-database changes were made. Stage 2 has not started.
+- Completed the deferred read-only column comparison against the canonical SQL: all 318 source columns across 28 tables match the test database for presence, data type/declared length, and nullability; no mismatches were found. Stage 1 is complete.
+- After explicit approval, completed Stage 2: added reusable Laravel validation rules for the `planned_nutrients` and `applicability_conditions` JSON schemas, without imposing a fixed shape on audit snapshots. Valid JSON persistence was verified for both columns. The focused validation/persistence tests pass (7 tests, 67 assertions), and Pint passes on the changed files. Full HTTP request-to-database tests remain deferred until the related endpoint exists; no migrations or application-database changes were made.
+- Stage 3 is blocked: no authoritative, traceable reference-data source was provided. Synthetic nutrition/reference values were not created, no seeder was run, and the database was not changed. The default `DatabaseSeeder`/`UserFactory` mismatch with `app_users` remains to be addressed before seeding.
+- Reviewed and preserved the proposed Flutter administration architecture and empty-file scaffold script in `Docs/Admin/`.
+- Statically checked all 563 scaffold paths: no duplicate or unsafe relative paths; the Bash script only creates directories and missing empty files. The script was not run.
+- Recorded that Cubit/GoRouter/DI remain assumptions and that API payload, permission, and error contracts need OpenAPI reconciliation; compilation was not verified in the supplied plan.
+- Compared the Flutter plan with the C4 model, proposed Laravel tree, and current backend: all route files are still placeholders, and the planned OpenAPI and role config are absent. Updated the plan to use the canonical SQL, move pure-Dart shared types and rules to `lib/domain/shared`, label route totals as provisional, and make idempotency, polling, permissions, and OpenAPI synchronization contract-dependent. No Flutter scaffold was run.
+- Recorded the agreed staged workflow: Flutter foundation can start in parallel, API contracts begin with auth and the selected first slice, and cross-layer feature work proceeds end-to-end one slice at a time rather than waiting for a complete API specification.
+- Added MariaDB-compatible migrations for `food_nutrient_values` and `food_portions`, preserving source precision, lineage, uniqueness, allowed food states, positive conversion checks, and cascading food-item deletion. The generated `default_key` allows multiple non-default portions but only one default portion per food and release.
+- Validated the new constraints with focused tests; the full database suite passes (24 tests, 91 assertions), and the last two migrations roll back and re-apply on `nutrition_platform_test`. Pint passes on changed PHP files; whole-project Pint still reports a pre-existing line-ending issue in `bootstrap/app.php`. The application database was not used.
+- Added MariaDB-compatible `dishes`, `recipes`, and `recipe_ingredients` migrations with recipe version/yield/status constraints, ordered unique ingredients, unit/food/release references, and cascade deletion from recipes to ingredients.
+- Focused recipe tests pass; the full suite passes (26 tests, 109 assertions), and all three new migrations roll back and re-apply on `nutrition_platform_test`. Pint passes on the changed files. Ten source tables remain; the application database was not used.
+- Added MariaDB-compatible migrations for `data_audit_events`, `food_allergens`, and `user_food_preferences`, enforcing audit event shape and actor/release lineage, allergen presence and release uniqueness, and exclusive food-or-dish preference targets.
+- The focused governance/food-relations tests pass (3 tests, 14 assertions); the full Laravel suite passes (29 tests, 123 assertions). The three migrations roll back and re-apply successfully on `nutrition_platform_test`, and Pint passes on the changed PHP files. Seven source tables remain; the application database was not used.
+- Added the `disease_stages` migration and completed the deferred composite foreign key from user health conditions, ensuring each selected stage belongs to the same health condition. Replaced the source regex check with a MariaDB 10.4-compatible case-sensitive expression.
+- Disease-stage tests pass; the full Laravel suite passes (30 tests, 127 assertions). The migration rolls back and re-applies on `nutrition_platform_test`, and Pint passes on the changed files. Six source tables remain; the application database was not used.
+- Added MariaDB-compatible migrations for `nutrition_plans`, `plan_meals`, and `plan_meal_items`, covering plan dates/objectives/status, meal sequencing, food-or-recipe targets, positive quantities, consumption measurements, and cascaded deletion.
+- Focused plan tests pass (2 tests, 17 assertions); the full Laravel suite passes (32 tests, 144 assertions). All three migrations roll back and re-apply on `nutrition_platform_test`, and Pint passes on the changed files. The planned nutrient JSON column is stored as JSON; object-shape and non-negative-value validation remain assigned to Laravel request/domain validation as required for MariaDB 10.4. Three source tables remain.
+- Added MariaDB-compatible migrations for `nutrient_criteria`, `indicator_criteria`, and `plan_applied_criteria`, covering criterion population/context, reference-value and age/range rules, condition/stage/indicator relationships, and exclusive nutrient-or-indicator links to plans. JSON applicability-condition schema validation remains assigned to Laravel.
+- The focused criteria tests pass (3 tests, 19 assertions); the complete suite passes (35 tests, 163 assertions). All 28 source-table migrations run on `nutrition_platform_test`; the latest three roll back and re-apply successfully, and Pint passes on the changed PHP files. No migrations were run on the application database. Baseline seed data and Laravel JSON validation remain pending.
+
+### 2026-12-12
+
+- Added the initial `app_users` migration with the source schema's contact, role, status, uniqueness, and timestamp rules. Replaced Laravel's default `users` migration while retaining framework session/password-reset tables.
+- Added MariaDB-compatible migrations for `measurement_units`, `data_sources`, and `data_releases`, preserving the self-reference, foreign keys, checks, and source indexes.
+- Added migrations for `nutrition_profiles`, `health_conditions`, and `allergens`, with account cascade, profile, category, and nullable-code constraints.
+- Added `user_health_conditions` with composite category matching, allergy linkage, generated-key uniqueness, status/date checks, and deferred disease-stage linkage.
+- Added MariaDB-compatible `health_indicators` and `health_observations` migrations with case-sensitive code validation, value-kind relations, observation shape checks, and history indexes.
+- Added `food_groups`, `food_items`, and `nutrients` migrations with self-referencing groups, release/group links, required units, and MariaDB-compatible case-sensitive nutrient-code checks.
+- The full suite passed on the separate MariaDB `nutrition_platform_test` database (22 tests, 75 assertions); the latest three migrations passed rollback/re-apply. The application database remains untouched.
+- Removed automatic migration execution from Composer setup scripts and documented the test database requirement.
+- 15 source-table migrations and full-schema compatibility work remain in progress.
 
 ### 2026-12-10
 
@@ -134,3 +174,4 @@ These inputs do not block the repository study or planning work.
 - Read and added the detailed Arabic requirements document to `Docs/` as a preserved project reference; it describes all platform domains and functional/non-functional requirements.
 - Recorded the document's DAT-02 MySQL 8.0.16+ requirement as a compatibility mismatch with local MariaDB 10.4.32, and its mobile/SQLite scope as context excluded from implementation.
 - Read and added `Docs/PROJECT_TREE.md` as the Laravel API structural blueprint; recorded its proposed layering and naming conventions while retaining the MariaDB and implementation-scope decisions.
+- Installed checksum-verified standalone PHP 8.5.13 and Composer 2.11.4, created the Laravel 13.46.0 scaffold in `backend/`, and confirmed the default two tests pass. No database migrations or domain modules have been implemented; XAMPP was not modified.
