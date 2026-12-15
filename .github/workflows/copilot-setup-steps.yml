@@ -1,0 +1,86 @@
+name: Copilot Setup Steps
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  copilot-setup-steps:
+    runs-on: ubuntu-latest
+    services:
+      mariadb:
+        image: mariadb:10.4.32
+        env:
+          MYSQL_ROOT_PASSWORD: copilot-test-only
+          MYSQL_DATABASE: nutrition_platform_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    env:
+      APP_ENV: testing
+      DB_CONNECTION: mysql
+      DB_HOST: 127.0.0.1
+      DB_PORT: 3306
+      DB_DATABASE: nutrition_platform_test
+      DB_USERNAME: root
+      DB_PASSWORD: copilot-test-only
+      DB_URL: ''
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5.13'
+          extensions: mbstring, pdo_mysql, xml
+          coverage: none
+          tools: composer:v2
+
+      - name: Install locked Composer dependencies
+        working-directory: backend
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Verify isolated MariaDB connection
+        run: |
+          php -r '
+          if (!extension_loaded("pdo_mysql")) {
+              throw new RuntimeException("pdo_mysql is not loaded");
+          }
+
+          $dsn = sprintf(
+              "mysql:host=%s;port=%s;dbname=%s",
+              getenv("DB_HOST"),
+              getenv("DB_PORT"),
+              getenv("DB_DATABASE")
+          );
+          $pdo = new PDO($dsn, getenv("DB_USERNAME"), getenv("DB_PASSWORD"), [
+              PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+          ]);
+          $database = $pdo->query("SELECT DATABASE()")->fetchColumn();
+          $version = $pdo->query("SELECT VERSION()")->fetchColumn();
+
+          if ($database !== "nutrition_platform_test") {
+              throw new RuntimeException("Refusing unexpected database: " . $database);
+          }
+
+          if (!str_contains($version, "10.4.32-MariaDB")) {
+              throw new RuntimeException("Unexpected MariaDB version: " . $version);
+          }
+
+          echo "Verified {$database} on {$version}" . PHP_EOL;
+          '
+
+      - name: Verify Laravel and database test environment
+        working-directory: backend
+        run: |
+          php -v
+          php -m
+          php artisan --version
+          php artisan test

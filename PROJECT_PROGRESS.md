@@ -1,6 +1,6 @@
 # Nutrition Platform - Project Progress
 
-Last updated: 2026-12-13
+Last updated: 2026-12-15
 
 ## Current Status
 
@@ -98,6 +98,13 @@ These inputs do not block the repository study or planning work.
 4. Define exact first vertical slice for implementation.
 
 ## Work Log
+
+### 2026-12-15
+
+- Added `.github/workflows/copilot-setup-steps.yml` to prepare PHP 8.5.13 with `pdo_mysql`, install the locked Laravel dependencies, and run tests against an isolated MariaDB 10.4.32 service and `nutrition_platform_test` database. The workflow does not use or alter the developer's local XAMPP database.
+- Added `Docs/ملاحظات_استمرار_العمل_محليًا.md` documenting cloud-only environment changes and local resumption steps. In the current cloud workspace, `composer install` succeeded without changing Composer manifests; Laravel 13.46.0 boots. The active PHP runtime still lacks `pdo_mysql`; direct `php.net` DNS failed, GitHub source retrieval succeeded, but building stopped because MariaDB headers were not at the expected include path. `libmariadb-dev` was installed only in the cloud environment.
+- Chose the preconfigured Copilot environment over further manual driver builds. The setup workflow now checks `pdo_mysql`, the exact isolated test database name, and MariaDB 10.4.32 before running tests. Workflow execution is pending a Copilot setup run; no database was accessed from this workspace.
+- No application source, migrations, schema, local `.env`, or database contents were modified. Temporary synthetic factories/seeders have not been created or run.
 
 ### 2026-12-13
 
