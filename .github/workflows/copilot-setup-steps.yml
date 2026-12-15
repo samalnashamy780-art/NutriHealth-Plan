@@ -47,6 +47,10 @@ jobs:
         working-directory: backend
         run: composer install --no-interaction --prefer-dist --no-progress
 
+      - name: Create ephemeral Laravel environment file
+        working-directory: backend
+        run: cp .env.example .env
+
       - name: Verify isolated MariaDB connection
         run: |
           php -r '
