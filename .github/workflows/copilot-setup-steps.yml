@@ -79,7 +79,7 @@ jobs:
 
       - name: Generate ephemeral Laravel test key
         working-directory: backend
-        run: php artisan key:generate --show >> "$GITHUB_ENV"
+        run: echo "APP_KEY=$(php artisan key:generate --show)" >> "$GITHUB_ENV"
 
       - name: Verify Laravel and database test environment
         working-directory: backend
