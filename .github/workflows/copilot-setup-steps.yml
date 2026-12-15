@@ -81,6 +81,20 @@ jobs:
         working-directory: backend
         run: echo "APP_KEY=$(php artisan key:generate --show)" >> "$GITHUB_ENV"
 
+      - name: Create schema in the disposable test database
+        working-directory: backend
+        run: |
+          test "$DB_DATABASE" = "nutrition_platform_test"
+          test "$DB_HOST" = "127.0.0.1"
+          php artisan migrate:fresh --force
+
+      - name: Verify temporary factory and seeder lifecycle
+        working-directory: backend
+        run: |
+          php artisan db:seed --class='Database\Seeders\Temporary\TemporaryRandomDataSeeder' --force
+          php artisan db:seed --class='Database\Seeders\Temporary\TemporaryRandomDataSeeder' --force
+          php artisan db:seed --class='Database\Seeders\Temporary\TemporaryRandomDataCleanupSeeder' --force
+
       - name: Verify Laravel and database test environment
         working-directory: backend
         run: |
