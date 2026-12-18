@@ -11,7 +11,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Nutrition Platform Administration'), findsOneWidget);
-    expect(find.text('Administration foundation'), findsOneWidget);
+    expect(find.text('Administration foundation'), findsWidgets);
   });
 
   testWidgets('foundation shell renders in Arabic', (tester) async {
@@ -21,6 +21,6 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('إدارة منصة التغذية'), findsOneWidget);
-    expect(find.text('أساس تطبيق الإدارة'), findsOneWidget);
+    expect(find.text('أساس تطبيق الإدارة'), findsWidgets);
   });
 }

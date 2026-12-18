@@ -12,11 +12,45 @@ class AdminNavigationShell extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(title: Text(AdminStrings.appTitle(locale))),
-      body: Center(
-        child: Text(
-          AdminStrings.foundation(locale),
-          textAlign: TextAlign.center,
-        ),
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          final foundation = Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 560),
+              child: Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(32),
+                  child: Text(
+                    AdminStrings.foundation(locale),
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.headlineSmall,
+                  ),
+                ),
+              ),
+            ),
+          );
+
+          if (constraints.maxWidth < 800) {
+            return foundation;
+          }
+
+          return Row(
+            children: [
+              NavigationRail(
+                selectedIndex: 0,
+                labelType: NavigationRailLabelType.all,
+                destinations: [
+                  NavigationRailDestination(
+                    icon: const Icon(Icons.foundation_outlined),
+                    label: Text(AdminStrings.foundation(locale)),
+                  ),
+                ],
+              ),
+              const VerticalDivider(width: 1),
+              Expanded(child: foundation),
+            ],
+          );
+        },
       ),
     );
   }
