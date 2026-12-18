@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../config/localization/admin_strings.dart';
 
@@ -39,10 +40,21 @@ class AdminNavigationShell extends StatelessWidget {
               NavigationRail(
                 selectedIndex: 0,
                 labelType: NavigationRailLabelType.all,
+                onDestinationSelected: (index) {
+                  if (index == 1) {
+                    context.go('/measurement-units');
+                  } else {
+                    context.go('/');
+                  }
+                },
                 destinations: [
                   NavigationRailDestination(
                     icon: const Icon(Icons.foundation_outlined),
                     label: Text(AdminStrings.foundation(locale)),
+                  ),
+                  NavigationRailDestination(
+                    icon: const Icon(Icons.straighten_outlined),
+                    label: const Text('Measurement units'),
                   ),
                 ],
               ),

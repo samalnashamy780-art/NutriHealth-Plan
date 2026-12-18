@@ -1,4 +1,5 @@
 import '../api/api_consumer.dart';
+import '../api/http_api_consumer.dart';
 import '../network/connectivity_contract.dart';
 import '../session/session_ports.dart';
 
@@ -13,9 +14,14 @@ class AdminProviders {
   final ConnectivityContract connectivity;
   final SessionStore sessionStore;
 
-  factory AdminProviders.create() {
+  factory AdminProviders.create({
+    String apiBaseUrl = '',
+    String accessToken = '',
+  }) {
     return AdminProviders(
-      apiConsumer: const UnconfiguredApiConsumer(),
+      apiConsumer: apiBaseUrl.isEmpty
+          ? const UnconfiguredApiConsumer()
+          : HttpApiConsumer(baseUrl: apiBaseUrl, accessToken: accessToken),
       connectivity: const UnconfiguredConnectivity(),
       sessionStore: const InMemorySessionStore(),
     );

@@ -1,20 +1,36 @@
 abstract interface class ApiConsumer {
-  Future<Object?> send(ApiRequest request);
+  Future<ApiResponse> send(ApiRequest request);
 }
 
 class ApiRequest {
-  const ApiRequest({required this.operation});
+  const ApiRequest({
+    required this.path,
+    this.method = 'GET',
+    this.headers = const {},
+    this.body,
+    this.multipartFilePath,
+    this.multipartFieldName = 'file',
+  });
 
-  final String operation;
+  final String path;
+  final String method;
+  final Map<String, String> headers;
+  final Object? body;
+  final String? multipartFilePath;
+  final String multipartFieldName;
+}
+
+class ApiResponse {
+  const ApiResponse({required this.statusCode, required this.body});
+
+  final int statusCode;
+  final Object? body;
 }
 
 class UnconfiguredApiConsumer implements ApiConsumer {
   const UnconfiguredApiConsumer();
 
   @override
-  Future<Object?> send(ApiRequest request) {
-    throw StateError(
-      'API transport is not configured. Add an approved contract before use.',
-    );
-  }
+  Future<ApiResponse> send(ApiRequest request) async =>
+      throw StateError('API transport is not configured.');
 }
