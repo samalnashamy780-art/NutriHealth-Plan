@@ -174,3 +174,61 @@ it('rejects invalid CSV headers without importing rows', function () {
 
     expect(DB::table('measurement_units')->count())->toBe(0);
 });
+
+it('allows staff roles to read units and denies member accounts', function () {
+    $reviewer = User::factory()->create([
+        'account_status' => 'active',
+        'account_role' => 'reviewer',
+    ]);
+
+    $this->withToken($reviewer->createToken('test')->plainTextToken)
+        ->getJson('/api/v1/staff/reference/measurement-units')
+        ->assertOk();
+
+    $member = User::factory()->create([
+        'account_status' => 'active',
+        'account_role' => 'member',
+    ]);
+    expect($member->account_role)->toBe('member');
+
+    auth()->forgetGuards();
+    $this->withToken($member->createToken('test')->plainTextToken)
+        ->getJson('/api/v1/staff/reference/measurement-units')
+        ->assertForbidden();
+});
+
+it('allows editors to write units and denies reviewers', function () {
+    $editor = User::factory()->create([
+        'account_status' => 'active',
+        'account_role' => 'data_editor',
+    ]);
+
+    $this->withToken($editor->createToken('test')->plainTextToken)
+        ->postJson('/api/v1/staff/reference/measurement-units', [
+            'unit_code' => 'g',
+            'name_ar' => 'جرام',
+            'symbol' => 'g',
+            'dimension' => 'mass',
+            'factor_to_base' => 1,
+            'base_unit_code' => 'g',
+        ])
+        ->assertCreated();
+
+    $reviewer = User::factory()->create([
+        'account_status' => 'active',
+        'account_role' => 'reviewer',
+    ]);
+    expect($reviewer->account_role)->toBe('reviewer');
+
+    auth()->forgetGuards();
+    $this->withToken($reviewer->createToken('test')->plainTextToken)
+        ->postJson('/api/v1/staff/reference/measurement-units', [
+            'unit_code' => 'kg',
+            'name_ar' => 'كيلوجرام',
+            'symbol' => 'kg',
+            'dimension' => 'mass',
+            'factor_to_base' => 1000,
+            'base_unit_code' => 'g',
+        ])
+        ->assertForbidden();
+});

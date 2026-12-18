@@ -1,5 +1,7 @@
 abstract interface class ApiConsumer {
   Future<ApiResponse> send(ApiRequest request);
+
+  void setAccessToken(String token);
 }
 
 class ApiRequest {
@@ -33,4 +35,7 @@ class UnconfiguredApiConsumer implements ApiConsumer {
   @override
   Future<ApiResponse> send(ApiRequest request) async =>
       throw StateError('API transport is not configured.');
+
+  @override
+  void setAccessToken(String token) {}
 }

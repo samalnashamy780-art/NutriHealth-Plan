@@ -1,6 +1,8 @@
 import 'package:go_router/go_router.dart';
 
 import '../../core/di/admin_providers.dart';
+import '../../features/admin/auth/data/auth_repository.dart';
+import '../../features/admin/auth/presentation/login_screen.dart';
 import '../../features/admin/reference_data/data/measurement_unit_repository.dart';
 import '../../features/admin/reference_data/domain/measurement_unit.dart';
 import '../../features/admin/reference_data/presentation/measurement_unit_editor_screen.dart';
@@ -18,6 +20,15 @@ class AdminRouter {
       GoRoute(
         path: '/',
         builder: (context, state) => const AdminNavigationShell(),
+      ),
+      GoRoute(
+        path: '/login',
+        builder: (context, state) => LoginScreen(
+          repository: AuthRepository(
+            apiConsumer: providers.apiConsumer,
+            sessionStore: providers.sessionStore,
+          ),
+        ),
       ),
       GoRoute(
         path: '/measurement-units',

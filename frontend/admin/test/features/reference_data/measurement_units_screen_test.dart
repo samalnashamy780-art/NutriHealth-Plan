@@ -6,6 +6,9 @@ import 'package:flutter_test/flutter_test.dart';
 
 class FixtureApiConsumer implements ApiConsumer {
   @override
+  void setAccessToken(String token) {}
+
+  @override
   Future<ApiResponse> send(ApiRequest request) async {
     return const ApiResponse(
       statusCode: 200,

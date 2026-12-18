@@ -4,10 +4,16 @@ import 'dart:io';
 import 'api_consumer.dart';
 
 class HttpApiConsumer implements ApiConsumer {
-  HttpApiConsumer({required this.baseUrl, required this.accessToken});
+  HttpApiConsumer({required this.baseUrl, required String accessToken})
+    : _accessToken = accessToken;
 
   final String baseUrl;
-  final String accessToken;
+  String _accessToken;
+
+  @override
+  void setAccessToken(String token) {
+    _accessToken = token;
+  }
 
   @override
   Future<ApiResponse> send(ApiRequest request) async {
@@ -21,10 +27,10 @@ class HttpApiConsumer implements ApiConsumer {
     try {
       final httpRequest = await client.openUrl(request.method, uri);
       httpRequest.headers.set(HttpHeaders.acceptHeader, 'application/json');
-      if (accessToken.isNotEmpty) {
+      if (_accessToken.isNotEmpty) {
         httpRequest.headers.set(
           HttpHeaders.authorizationHeader,
-          'Bearer $accessToken',
+          'Bearer $_accessToken',
         );
       }
       request.headers.forEach((name, value) {

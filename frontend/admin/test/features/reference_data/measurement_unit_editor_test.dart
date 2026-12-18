@@ -8,6 +8,9 @@ class EditorApiConsumer implements ApiConsumer {
   ApiRequest? lastRequest;
 
   @override
+  void setAccessToken(String token) {}
+
+  @override
   Future<ApiResponse> send(ApiRequest request) async {
     lastRequest = request;
     return const ApiResponse(

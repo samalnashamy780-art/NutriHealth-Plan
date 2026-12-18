@@ -1,3 +1,5 @@
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+
 import '../api/api_consumer.dart';
 import '../api/http_api_consumer.dart';
 import '../network/connectivity_contract.dart';
@@ -23,7 +25,7 @@ class AdminProviders {
           ? const UnconfiguredApiConsumer()
           : HttpApiConsumer(baseUrl: apiBaseUrl, accessToken: accessToken),
       connectivity: const UnconfiguredConnectivity(),
-      sessionStore: const InMemorySessionStore(),
+      sessionStore: SecureSessionStore(storage: const FlutterSecureStorage()),
     );
   }
 }

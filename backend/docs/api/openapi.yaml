@@ -3,8 +3,7 @@ info:
   title: Nutrition Platform - Measurement Units API
   version: 0.1.0
   description: |
-    Contract for the first proposed reference-data slice.
-    This document is a proposal only and is not implemented yet.
+    Contract for the implemented authentication and measurement-unit reference-data slice.
     Values use snake_case to match the canonical database columns.
 servers:
   - url: /api/v1
