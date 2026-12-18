@@ -20,7 +20,7 @@ Last updated: 2026-12-16
 - [x] Set Laravel migrations as the source of truth for creating and changing the application schema
 - [x] Identify MariaDB 10.4 incompatibilities: keep JSON shape validation in Laravel and adapt REGEXP_LIKE checks in migrations
 - [x] Add and validate migrations for all 28 source tables, including `nutrient_criteria`, `indicator_criteria`, and `plan_applied_criteria`
-- [ ] Run and verify persistent synthetic development data in local `nutrition_platform_test`
+- [x] Run and verify persistent synthetic development data in local `nutrition_platform_test`
 
 Selected local target: existing XAMPP MariaDB 10.4.32; no separate server installation is needed. Laravel migrations own schema creation and changes, while MariaDB parses and enforces their SQL constraints. All 28 source-table migrations have passed in the full Laravel test suite against the separate `nutrition_platform_test` database; the latest three migrations also passed rollback/re-apply. The application database has not been used. The default Laravel `users` table migration was replaced with framework support tables. The two source `JSON_SCHEMA_VALID` rules remain assigned to Laravel request/domain validation; Eloquent is the ORM/persistence layer, not a validator. Case-sensitive regex checks have been adapted to MariaDB 10.4-compatible expressions. MariaDB 10.4 stores the source's descending release-status index in ascending order; verify query plans where index order matters. Preserve `nutrition_platform_schema_v1_9_final.sql` as the supplied reference and do not execute it unchanged. Seed data and cloud database version/provider confirmation remain pending. The mobile application and its local database remain C4 context only and are not being implemented.
 
@@ -70,7 +70,7 @@ All phases require implementation, focused tests, and integration verification.
 | P9 | Nutrition calculation and rule evaluation engine | not_started | - | - | - | - |
 | P10 | Diet plans and meal tracking | not_started | - | - | - | - |
 | P11 | Synchronization API contracts | not_started | - | - | - | Mobile is out of implementation scope |
-| P12 | Flutter desktop foundation | not_started | - | - | - | - |
+| P12 | Flutter desktop foundation | implementation_done/testing_blocked | Standalone `frontend/admin/` Windows project created; bootstrap, router/shell, theme, localization, composition root, pure-Dart shared result, and abstract session/network/API contracts added. No API endpoints, DTOs, request/response models, or feature screens added | `flutter analyze`: no issues; foundation widget test passes | Windows native build is blocked by the environment's missing Visual Studio C++/Desktop workload; no API integration | Stop at foundation; separate approval is required before API contract integration or feature work |
 | P13 | Desktop identity and staff administration | not_started | - | - | - | - |
 | P14 | Desktop food and recipe management | not_started | - | - | - | - |
 | P15 | Desktop criteria and governance workflows | not_started | - | - | - | - |
@@ -98,6 +98,15 @@ These inputs do not block the repository study or planning work.
 4. Define exact first vertical slice for implementation.
 
 ## Work Log
+
+### 2026-12-18
+
+- Started the stopped local XAMPP MariaDB process and verified PHP 8.5.13, Laravel 13.46.0, `nutrition_platform_test`, and MariaDB `10.4.32-MariaDB`.
+- Ran the guarded dedicated synthetic seeder twice; reruns retained existing rows and reported no duplicates. Direct MariaDB verification matched the seeder's 28-table expected counts (48 domain rows in total), found exactly one `DEV_SYNTHETIC_DATA_V1` source and one draft unpublished release, and confirmed `@@FOREIGN_KEY_CHECKS = 1`.
+- Focused synthetic/JSON tests pass (6 tests, 44 assertions), and the complete Laravel suite passes (41 tests, 209 assertions). No migrations-fresh or application-database operation was performed; synthetic rows remain in the local test database and are not authoritative reference data.
+- Reviewed the supplied Flutter administration tree [D:\sam\university\L4\NutriHealth-Plan\frontend arch.txt] for architecture and backend alignment. The feature-first, Presentation/Domain/Data/Core, Cubit/GoRouter/DI structure is suitable and has been adopted conditionally for target architecture. Adoption is not implementation authorization.
+- Recorded required adaptations: the 563-file inventory and 150-route count are planning estimates; P0 foundation and one approved slice should be scaffolded incrementally; P2 is deferred; endpoint, DTO, enum, permission, and error contracts must come from actual Laravel/OpenAPI rather than speculative files. Current staff routes are placeholders and OpenAPI/role config are absent, so no Flutter foundation or feature scaffold was started. See `Docs/Admin/FRONTEND_ARCHITECTURE_ADOPTION.md`.
+- After separate foundation authorization, created standalone `frontend/admin/` with Flutter 3.41.7/Dart 3.11.5. Added bootstrap, router/shell, theme/localization foundations, composition root, abstract session/network/API contracts, pure-Dart shared `Result`, and a shell widget test. `flutter analyze` reports no issues and `flutter test` passes. No API endpoints, DTOs, request/response models, or feature screens were added. Native Windows build is blocked by missing Visual Studio Desktop development with C++; `flutter build web` was not attempted as the project was created for Windows only.
 
 ### 2026-12-15
 

@@ -1,0 +1,664 @@
+├── lib/
+│   ├── app/
+│   │   └── admin/
+│   │       ├── admin_area.dart
+│   │       ├── admin_navigation_shell.dart
+│   │       ├── admin_navigator_impl.dart
+│   │       ├── admin_route_guard.dart
+│   │       ├── admin_router.dart
+│   │       └── admin_session_banner.dart
+│   ├── config/
+│   │   └── localization/
+│   │       └── dictionaries/
+│   │           ├── ar_admin_strings.dart
+│   │           └── en_admin_strings.dart
+│   ├── core/
+│   │   ├── admin/
+│   │   │   ├── commands/
+│   │   │   │   ├── command_intent.dart
+│   │   │   │   ├── command_runner.dart
+│   │   │   │   ├── job_poller.dart
+│   │   │   │   └── job_snapshot.dart
+│   │   │   ├── contracts/
+│   │   │   │   ├── entity_lookup.dart
+│   │   │   │   ├── lookup_registry.dart
+│   │   │   │   └── review_queue_provider.dart
+│   │   │   ├── enums/
+│   │   │   │   ├── allergen_presence.dart
+│   │   │   │   ├── export_format.dart
+│   │   │   │   ├── food_state.dart
+│   │   │   │   ├── issue_severity.dart
+│   │   │   │   ├── physiological_state.dart
+│   │   │   │   ├── release_status.dart
+│   │   │   │   ├── review_decision.dart
+│   │   │   │   ├── review_status.dart
+│   │   │   │   ├── sex.dart
+│   │   │   │   └── value_kind.dart
+│   │   │   ├── failures/
+│   │   │   │   ├── admin_failure.dart
+│   │   │   │   └── failure_mapper.dart
+│   │   │   ├── module/
+│   │   │   │   ├── admin_module.dart
+│   │   │   │   └── admin_route_spec.dart
+│   │   │   ├── navigation/
+│   │   │   │   ├── admin_home_target.dart
+│   │   │   │   ├── admin_navigator.dart
+│   │   │   │   └── admin_target.dart
+│   │   │   ├── pagination/
+│   │   │   │   ├── page_query.dart
+│   │   │   │   └── paged.dart
+│   │   │   ├── review/
+│   │   │   │   ├── record_review_decision.dart
+│   │   │   │   ├── review_decision_input.dart
+│   │   │   │   ├── review_lifecycle.dart
+│   │   │   │   ├── reviewable_gateway.dart
+│   │   │   │   ├── submit_for_review.dart
+│   │   │   │   ├── validation_report.dart
+│   │   │   │   └── validation_report_parser.dart
+│   │   │   ├── value/
+│   │   │   │   ├── entity_ref.dart
+│   │   │   │   ├── localized_name.dart
+│   │   │   │   ├── provenance.dart
+│   │   │   │   └── resource_abilities.dart
+│   │   │   └── result.dart
+│   │   ├── api/
+│   │   │   ├── endpoints/
+│   │   │   │   ├── administration_endpoints.dart
+│   │   │   │   ├── audit_endpoints.dart
+│   │   │   │   ├── auth_endpoints.dart
+│   │   │   │   ├── criteria_endpoints.dart
+│   │   │   │   ├── endpoints.dart
+│   │   │   │   ├── food_catalog_endpoints.dart
+│   │   │   │   ├── governance_endpoints.dart
+│   │   │   │   ├── medical_content_endpoints.dart
+│   │   │   │   ├── recipes_endpoints.dart
+│   │   │   │   ├── reference_endpoints.dart
+│   │   │   │   └── team_endpoints.dart
+│   │   │   ├── interceptors/
+│   │   │   │   ├── auth_interceptor.dart
+│   │   │   │   ├── client_version_interceptor.dart
+│   │   │   │   ├── locale_interceptor.dart
+│   │   │   │   ├── redacted_log_interceptor.dart
+│   │   │   │   ├── request_id_interceptor.dart
+│   │   │   │   └── session_expiry_interceptor.dart
+│   │   │   ├── api_call_options.dart
+│   │   │   ├── api_client_factory.dart
+│   │   │   ├── api_config.dart
+│   │   │   ├── api_consumer.dart
+│   │   │   ├── api_envelope.dart
+│   │   │   ├── api_error_code.dart
+│   │   │   ├── api_error_envelope.dart
+│   │   │   ├── api_exception.dart
+│   │   │   ├── api_headers.dart
+│   │   │   ├── dio_consumer.dart
+│   │   │   └── idempotency_key_factory.dart
+│   │   ├── di/
+│   │   │   └── admin_providers.dart
+│   │   └── session/
+│   │       ├── account_role.dart
+│   │       ├── account_status.dart
+│   │       ├── permission.dart
+│   │       ├── role_permission_matrix.dart
+│   │       ├── session_manager.dart
+│   │       ├── session_ports.dart
+│   │       ├── session_restorer.dart
+│   │       ├── session_token_store.dart
+│   │       └── staff_session.dart
+│   ├── features/
+│   │   └── admin/
+│   │       ├── audit/
+│   │       │   ├── application/
+│   │       │   │   └── audit_export_service.dart
+│   │       │   ├── data/
+│   │       │   │   ├── audit_event_model.dart
+│   │       │   │   ├── audit_remote_data_source.dart
+│   │       │   │   └── audit_repository_impl.dart
+│   │       │   ├── domain/
+│   │       │   │   ├── audit_action.dart
+│   │       │   │   ├── audit_entity_type.dart
+│   │       │   │   ├── audit_event.dart
+│   │       │   │   ├── audit_event_type.dart
+│   │       │   │   ├── audit_filter.dart
+│   │       │   │   └── audit_repository.dart
+│   │       │   └── presentation/
+│   │       │       ├── audit_event_detail_sheet.dart
+│   │       │       ├── audit_event_tile.dart
+│   │       │       ├── audit_export_action.dart
+│   │       │       ├── audit_filter_bar.dart
+│   │       │       ├── audit_log_controller.dart
+│   │       │       ├── audit_log_screen.dart
+│   │       │       └── audit_module.dart
+│   │       ├── auth/
+│   │       │   ├── application/
+│   │       │   │   ├── client_compatibility_checker.dart
+│   │       │   │   ├── sign_in_staff.dart
+│   │       │   │   ├── sign_out_staff.dart
+│   │       │   │   └── token_rotation_service.dart
+│   │       │   ├── data/
+│   │       │   │   ├── auth_remote_data_source.dart
+│   │       │   │   ├── auth_repository_impl.dart
+│   │       │   │   ├── login_response_model.dart
+│   │       │   │   └── staff_account_model.dart
+│   │       │   ├── domain/
+│   │       │   │   ├── auth_repository.dart
+│   │       │   │   ├── client_compatibility.dart
+│   │       │   │   └── staff_account.dart
+│   │       │   └── presentation/
+│   │       │       ├── account_controller.dart
+│   │       │       ├── account_screen.dart
+│   │       │       ├── admin_account_section.dart
+│   │       │       ├── auth_module.dart
+│   │       │       ├── login_controller.dart
+│   │       │       ├── login_screen.dart
+│   │       │       ├── password_reset_controller.dart
+│   │       │       ├── password_reset_request_screen.dart
+│   │       │       ├── password_reset_screen.dart
+│   │       │       ├── update_required_screen.dart
+│   │       │       └── verify_contact_screen.dart
+│   │       ├── dashboard/
+│   │       │   ├── application/
+│   │       │   │   └── review_queue_aggregator.dart
+│   │       │   ├── data/
+│   │       │   │   ├── admin_dashboard_model.dart
+│   │       │   │   ├── dashboard_remote_data_source.dart
+│   │       │   │   ├── dashboard_repository_impl.dart
+│   │       │   │   └── data_quality_indicators_model.dart
+│   │       │   ├── domain/
+│   │       │   │   ├── admin_dashboard.dart
+│   │       │   │   ├── dashboard_repository.dart
+│   │       │   │   └── data_quality_indicators.dart
+│   │       │   └── presentation/
+│   │       │       ├── dashboard_controller.dart
+│   │       │       ├── dashboard_module.dart
+│   │       │       ├── dashboard_screen.dart
+│   │       │       ├── metric_tile.dart
+│   │       │       ├── quality_indicator_card.dart
+│   │       │       ├── review_queue_controller.dart
+│   │       │       └── review_queue_screen.dart
+│   │       ├── evaluation/
+│   │       │   ├── application/
+│   │       │   │   ├── quality_review_rubric.dart
+│   │       │   │   └── run_evaluation.dart
+│   │       │   ├── data/
+│   │       │   │   ├── calculation_evaluation_model.dart
+│   │       │   │   ├── criteria_evaluation_model.dart
+│   │       │   │   ├── evaluation_remote_data_source.dart
+│   │       │   │   ├── evaluation_report_model.dart
+│   │       │   │   ├── evaluation_repository_impl.dart
+│   │       │   │   ├── plan_quality_candidate_model.dart
+│   │       │   │   ├── plan_quality_review_model.dart
+│   │       │   │   ├── plan_quality_review_repository_impl.dart
+│   │       │   │   ├── usability_feedback_model.dart
+│   │       │   │   └── usability_feedback_repository_impl.dart
+│   │       │   ├── domain/
+│   │       │   │   ├── calculation_evaluation_result.dart
+│   │       │   │   ├── criteria_evaluation_result.dart
+│   │       │   │   ├── evaluation_report.dart
+│   │       │   │   ├── evaluation_repository.dart
+│   │       │   │   ├── plan_quality_candidate.dart
+│   │       │   │   ├── plan_quality_review.dart
+│   │       │   │   ├── plan_quality_review_repository.dart
+│   │       │   │   ├── usability_feedback.dart
+│   │       │   │   └── usability_feedback_repository.dart
+│   │       │   └── presentation/
+│   │       │       ├── evaluation_case_table.dart
+│   │       │       ├── evaluation_controller.dart
+│   │       │       ├── evaluation_hub_screen.dart
+│   │       │       ├── evaluation_module.dart
+│   │       │       ├── evaluation_report_controller.dart
+│   │       │       ├── evaluation_report_screen.dart
+│   │       │       ├── evaluation_run_card.dart
+│   │       │       ├── plan_quality_review_controller.dart
+│   │       │       ├── plan_quality_review_form.dart
+│   │       │       ├── plan_quality_review_screen.dart
+│   │       │       └── usability_feedback_screen.dart
+│   │       ├── food_catalog/
+│   │       │   ├── application/
+│   │       │   │   ├── completeness_summarizer.dart
+│   │       │   │   ├── food_form_rules.dart
+│   │       │   │   ├── load_food_item_detail.dart
+│   │       │   │   └── provenance_policy.dart
+│   │       │   ├── data/
+│   │       │   │   ├── completeness_issue_model.dart
+│   │       │   │   ├── duplicate_candidate_model.dart
+│   │       │   │   ├── food_allergen_link_model.dart
+│   │       │   │   ├── food_allergen_repository_impl.dart
+│   │       │   │   ├── food_catalog_lookups.dart
+│   │       │   │   ├── food_catalog_remote_data_source.dart
+│   │       │   │   ├── food_item_model.dart
+│   │       │   │   ├── food_item_repository_impl.dart
+│   │       │   │   ├── food_nutrient_value_model.dart
+│   │       │   │   ├── food_nutrient_value_repository_impl.dart
+│   │       │   │   ├── food_portion_model.dart
+│   │       │   │   └── food_portion_repository_impl.dart
+│   │       │   ├── domain/
+│   │       │   │   ├── completeness_gap.dart
+│   │       │   │   ├── completeness_issue.dart
+│   │       │   │   ├── duplicate_candidate.dart
+│   │       │   │   ├── food_allergen_link.dart
+│   │       │   │   ├── food_allergen_repository.dart
+│   │       │   │   ├── food_item.dart
+│   │       │   │   ├── food_item_detail.dart
+│   │       │   │   ├── food_item_repository.dart
+│   │       │   │   ├── food_nutrient_value.dart
+│   │       │   │   ├── food_nutrient_value_repository.dart
+│   │       │   │   ├── food_portion.dart
+│   │       │   │   ├── food_portion_repository.dart
+│   │       │   │   └── nutrient_value_status.dart
+│   │       │   └── presentation/
+│   │       │       ├── completeness_controller.dart
+│   │       │       ├── completeness_screen.dart
+│   │       │       ├── duplicates_controller.dart
+│   │       │       ├── duplicates_screen.dart
+│   │       │       ├── food_allergen_form_sheet.dart
+│   │       │       ├── food_allergens_controller.dart
+│   │       │       ├── food_allergens_panel.dart
+│   │       │       ├── food_catalog_module.dart
+│   │       │       ├── food_item_detail_controller.dart
+│   │       │       ├── food_item_detail_screen.dart
+│   │       │       ├── food_item_form_sheet.dart
+│   │       │       ├── food_items_screen.dart
+│   │       │       ├── food_nutrient_values_controller.dart
+│   │       │       ├── food_portions_controller.dart
+│   │       │       ├── nutrient_value_form_sheet.dart
+│   │       │       ├── nutrient_values_panel.dart
+│   │       │       ├── portion_form_sheet.dart
+│   │       │       └── portions_panel.dart
+│   │       ├── governance/
+│   │       │   ├── application/
+│   │       │   │   ├── compare_releases.dart
+│   │       │   │   ├── import_release_batch.dart
+│   │       │   │   ├── publish_release.dart
+│   │       │   │   ├── release_issue_grouping.dart
+│   │       │   │   └── release_lifecycle.dart
+│   │       │   ├── data/
+│   │       │   │   ├── data_release_model.dart
+│   │       │   │   ├── data_release_repository_impl.dart
+│   │       │   │   ├── data_source_model.dart
+│   │       │   │   ├── data_source_repository_impl.dart
+│   │       │   │   ├── governance_lookups.dart
+│   │       │   │   ├── governance_remote_data_source.dart
+│   │       │   │   ├── governance_review_queue_provider.dart
+│   │       │   │   ├── release_comparison_model.dart
+│   │       │   │   ├── release_import_model.dart
+│   │       │   │   ├── release_import_repository_impl.dart
+│   │       │   │   ├── release_inspection_model.dart
+│   │       │   │   └── release_workflow_repository_impl.dart
+│   │       │   ├── domain/
+│   │       │   │   ├── data_release.dart
+│   │       │   │   ├── data_release_repository.dart
+│   │       │   │   ├── data_source.dart
+│   │       │   │   ├── data_source_repository.dart
+│   │       │   │   ├── import_status.dart
+│   │       │   │   ├── publisher_type.dart
+│   │       │   │   ├── release_comparison.dart
+│   │       │   │   ├── release_import.dart
+│   │       │   │   ├── release_import_repository.dart
+│   │       │   │   ├── release_inspection.dart
+│   │       │   │   ├── release_workflow_repository.dart
+│   │       │   │   └── source_type.dart
+│   │       │   └── presentation/
+│   │       │       ├── data_source_form_sheet.dart
+│   │       │       ├── data_sources_screen.dart
+│   │       │       ├── governance_module.dart
+│   │       │       ├── operational_release_dialog.dart
+│   │       │       ├── release_action_bar.dart
+│   │       │       ├── release_comparison_controller.dart
+│   │       │       ├── release_comparison_screen.dart
+│   │       │       ├── release_detail_controller.dart
+│   │       │       ├── release_detail_screen.dart
+│   │       │       ├── release_form_sheet.dart
+│   │       │       ├── release_import_controller.dart
+│   │       │       ├── release_import_panel.dart
+│   │       │       ├── release_inspection_view.dart
+│   │       │       └── releases_screen.dart
+│   │       ├── medical_content/
+│   │       │   ├── application/
+│   │       │   │   └── medical_form_rules.dart
+│   │       │   ├── data/
+│   │       │   │   ├── disease_stage_model.dart
+│   │       │   │   ├── disease_stage_repository_impl.dart
+│   │       │   │   ├── health_condition_model.dart
+│   │       │   │   ├── health_condition_repository_impl.dart
+│   │       │   │   ├── health_indicator_model.dart
+│   │       │   │   ├── health_indicator_repository_impl.dart
+│   │       │   │   ├── medical_content_lookups.dart
+│   │       │   │   └── medical_content_remote_data_source.dart
+│   │       │   ├── domain/
+│   │       │   │   ├── condition_category.dart
+│   │       │   │   ├── disease_stage.dart
+│   │       │   │   ├── disease_stage_repository.dart
+│   │       │   │   ├── health_condition.dart
+│   │       │   │   ├── health_condition_repository.dart
+│   │       │   │   ├── health_indicator.dart
+│   │       │   │   ├── health_indicator_repository.dart
+│   │       │   │   └── indicator_type.dart
+│   │       │   └── presentation/
+│   │       │       ├── condition_detail_controller.dart
+│   │       │       ├── condition_detail_screen.dart
+│   │       │       ├── condition_form_sheet.dart
+│   │       │       ├── conditions_tab.dart
+│   │       │       ├── indicator_form_sheet.dart
+│   │       │       ├── indicators_tab.dart
+│   │       │       ├── medical_content_hub_screen.dart
+│   │       │       ├── medical_content_module.dart
+│   │       │       └── stage_form_sheet.dart
+│   │       ├── recipes/
+│   │       │   ├── application/
+│   │       │   │   ├── recipe_editor_rules.dart
+│   │       │   │   └── recipe_version_policy.dart
+│   │       │   ├── data/
+│   │       │   │   ├── dish_model.dart
+│   │       │   │   ├── dish_repository_impl.dart
+│   │       │   │   ├── recipe_allergen_summary_model.dart
+│   │       │   │   ├── recipe_analysis_repository_impl.dart
+│   │       │   │   ├── recipe_ingredient_model.dart
+│   │       │   │   ├── recipe_ingredient_repository_impl.dart
+│   │       │   │   ├── recipe_model.dart
+│   │       │   │   ├── recipe_nutrition_model.dart
+│   │       │   │   ├── recipe_repository_impl.dart
+│   │       │   │   ├── recipe_workflow_repository_impl.dart
+│   │       │   │   ├── recipes_lookups.dart
+│   │       │   │   ├── recipes_remote_data_source.dart
+│   │       │   │   └── recipes_review_queue_provider.dart
+│   │       │   ├── domain/
+│   │       │   │   ├── dish.dart
+│   │       │   │   ├── dish_repository.dart
+│   │       │   │   ├── recipe.dart
+│   │       │   │   ├── recipe_allergen_summary.dart
+│   │       │   │   ├── recipe_analysis_repository.dart
+│   │       │   │   ├── recipe_ingredient.dart
+│   │       │   │   ├── recipe_ingredient_repository.dart
+│   │       │   │   ├── recipe_nutrition.dart
+│   │       │   │   ├── recipe_repository.dart
+│   │       │   │   └── recipe_workflow_repository.dart
+│   │       │   └── presentation/
+│   │       │       ├── dish_form_sheet.dart
+│   │       │       ├── dishes_screen.dart
+│   │       │       ├── recipe_allergens_view.dart
+│   │       │       ├── recipe_analysis_controller.dart
+│   │       │       ├── recipe_detail_controller.dart
+│   │       │       ├── recipe_detail_screen.dart
+│   │       │       ├── recipe_form_sheet.dart
+│   │       │       ├── recipe_ingredient_form_sheet.dart
+│   │       │       ├── recipe_ingredients_controller.dart
+│   │       │       ├── recipe_ingredients_panel.dart
+│   │       │       ├── recipe_nutrition_view.dart
+│   │       │       ├── recipe_version_banner.dart
+│   │       │       ├── recipes_module.dart
+│   │       │       └── recipes_screen.dart
+│   │       ├── reference_data/
+│   │       │   ├── application/
+│   │       │   │   ├── food_group_tree_builder.dart
+│   │       │   │   └── reference_data_form_rules.dart
+│   │       │   ├── data/
+│   │       │   │   ├── allergen_model.dart
+│   │       │   │   ├── allergen_repository_impl.dart
+│   │       │   │   ├── food_group_model.dart
+│   │       │   │   ├── food_group_repository_impl.dart
+│   │       │   │   ├── measurement_unit_model.dart
+│   │       │   │   ├── measurement_unit_repository_impl.dart
+│   │       │   │   ├── nutrient_model.dart
+│   │       │   │   ├── nutrient_repository_impl.dart
+│   │       │   │   ├── reference_data_lookups.dart
+│   │       │   │   └── reference_data_remote_data_source.dart
+│   │       │   ├── domain/
+│   │       │   │   ├── allergen.dart
+│   │       │   │   ├── allergen_repository.dart
+│   │       │   │   ├── food_group.dart
+│   │       │   │   ├── food_group_repository.dart
+│   │       │   │   ├── measurement_unit.dart
+│   │       │   │   ├── measurement_unit_repository.dart
+│   │       │   │   ├── nutrient.dart
+│   │       │   │   ├── nutrient_group.dart
+│   │       │   │   ├── nutrient_repository.dart
+│   │       │   │   └── unit_dimension.dart
+│   │       │   └── presentation/
+│   │       │       ├── allergen_form_sheet.dart
+│   │       │       ├── allergens_tab.dart
+│   │       │       ├── food_group_form_sheet.dart
+│   │       │       ├── food_group_move_sheet.dart
+│   │       │       ├── food_group_tree_controller.dart
+│   │       │       ├── food_groups_tab.dart
+│   │       │       ├── nutrient_form_sheet.dart
+│   │       │       ├── nutrients_tab.dart
+│   │       │       ├── reference_data_hub_screen.dart
+│   │       │       ├── reference_data_module.dart
+│   │       │       ├── unit_form_sheet.dart
+│   │       │       └── units_tab.dart
+│   │       ├── standards/
+│   │       │   ├── application/
+│   │       │   │   ├── applicability_rules.dart
+│   │       │   │   ├── criterion_form_rules.dart
+│   │       │   │   └── simulation_profile_presets.dart
+│   │       │   ├── data/
+│   │       │   │   ├── applicability_conditions_model.dart
+│   │       │   │   ├── criteria_remote_data_source.dart
+│   │       │   │   ├── criterion_simulation_model.dart
+│   │       │   │   ├── indicator_criterion_model.dart
+│   │       │   │   ├── indicator_criterion_repository_impl.dart
+│   │       │   │   ├── nutrient_criterion_model.dart
+│   │       │   │   ├── nutrient_criterion_repository_impl.dart
+│   │       │   │   └── standards_review_queue_provider.dart
+│   │       │   ├── domain/
+│   │       │   │   ├── applicability_conditions.dart
+│   │       │   │   ├── applicability_scope.dart
+│   │       │   │   ├── conditions_match.dart
+│   │       │   │   ├── criterion.dart
+│   │       │   │   ├── criterion_repository.dart
+│   │       │   │   ├── criterion_simulation_result.dart
+│   │       │   │   ├── criterion_values.dart
+│   │       │   │   ├── evidence_grade.dart
+│   │       │   │   ├── indicator_criterion.dart
+│   │       │   │   ├── indicator_purpose.dart
+│   │       │   │   ├── intake_reference_type.dart
+│   │       │   │   ├── nutrient_criterion.dart
+│   │       │   │   ├── relationship_type.dart
+│   │       │   │   ├── truth_value.dart
+│   │       │   │   └── value_basis.dart
+│   │       │   └── presentation/
+│   │       │       ├── applicability_conditions_editor.dart
+│   │       │       ├── applicability_scope_editor.dart
+│   │       │       ├── criteria_screen.dart
+│   │       │       ├── criterion_detail_controller.dart
+│   │       │       ├── criterion_form_controller.dart
+│   │       │       ├── criterion_simulation_controller.dart
+│   │       │       ├── criterion_simulation_panel.dart
+│   │       │       ├── criterion_text_sections_editor.dart
+│   │       │       ├── criterion_values_editor.dart
+│   │       │       ├── indicator_criterion_detail_screen.dart
+│   │       │       ├── indicator_criterion_form_screen.dart
+│   │       │       ├── nutrient_criterion_detail_screen.dart
+│   │       │       ├── nutrient_criterion_form_screen.dart
+│   │       │       └── standards_module.dart
+│   │       ├── system/
+│   │       │   ├── application/
+│   │       │   │   ├── request_backup.dart
+│   │       │   │   └── setting_value_codec.dart
+│   │       │   ├── data/
+│   │       │   │   ├── backup_repository_impl.dart
+│   │       │   │   ├── backup_run_model.dart
+│   │       │   │   ├── reference_export_repository_impl.dart
+│   │       │   │   ├── system_remote_data_source.dart
+│   │       │   │   ├── system_setting_model.dart
+│   │       │   │   └── system_settings_repository_impl.dart
+│   │       │   ├── domain/
+│   │       │   │   ├── backup_repository.dart
+│   │       │   │   ├── backup_run.dart
+│   │       │   │   ├── backup_status.dart
+│   │       │   │   ├── reference_export_repository.dart
+│   │       │   │   ├── setting_key.dart
+│   │       │   │   ├── system_setting.dart
+│   │       │   │   └── system_settings_repository.dart
+│   │       │   └── presentation/
+│   │       │       ├── backups_controller.dart
+│   │       │       ├── backups_screen.dart
+│   │       │       ├── reference_export_controller.dart
+│   │       │       ├── reference_export_sheet.dart
+│   │       │       ├── setting_editor_tile.dart
+│   │       │       ├── system_module.dart
+│   │       │       ├── system_settings_controller.dart
+│   │       │       └── system_settings_screen.dart
+│   │       └── team/
+│   │           ├── application/
+│   │           │   └── team_account_rules.dart
+│   │           ├── data/
+│   │           │   ├── team_account_model.dart
+│   │           │   ├── team_lookups.dart
+│   │           │   ├── team_remote_data_source.dart
+│   │           │   └── team_repository_impl.dart
+│   │           ├── domain/
+│   │           │   ├── team_account.dart
+│   │           │   └── team_repository.dart
+│   │           └── presentation/
+│   │               ├── account_lifecycle_actions.dart
+│   │               ├── role_assignment_sheet.dart
+│   │               ├── team_account_controller.dart
+│   │               ├── team_account_detail_screen.dart
+│   │               ├── team_account_form_sheet.dart
+│   │               ├── team_module.dart
+│   │               └── team_screen.dart
+│   └── shared/
+│       ├── admin/
+│       │   ├── state/
+│       │   │   ├── detail_cubit.dart
+│       │   │   ├── entity_form_cubit.dart
+│       │   │   ├── paged_list_cubit.dart
+│       │   │   ├── server_field_errors.dart
+│       │   │   └── unsaved_changes_guard.dart
+│       │   └── failure_message_resolver.dart
+│       └── widgets/
+│           └── admin/
+│               ├── access_denied_view.dart
+│               ├── active_toggle_tile.dart
+│               ├── adaptive_master_detail.dart
+│               ├── admin_page.dart
+│               ├── async_state_view.dart
+│               ├── bilingual_name_field.dart
+│               ├── confirm_dialog.dart
+│               ├── download_result_tile.dart
+│               ├── entity_picker_field.dart
+│               ├── failure_view.dart
+│               ├── form_section_card.dart
+│               ├── job_progress_card.dart
+│               ├── paged_list_view.dart
+│               ├── permission_gate.dart
+│               ├── provenance_chip.dart
+│               ├── record_diff_view.dart
+│               ├── review_decision_sheet.dart
+│               ├── review_lifecycle_stepper.dart
+│               ├── search_filter_bar.dart
+│               ├── sensitive_content_guard.dart
+│               ├── status_badge.dart
+│               ├── validation_report_view.dart
+│               └── value_quality_marker.dart
+├── test/
+│   ├── app/
+│   │   └── admin/
+│   │       ├── admin_area_test.dart
+│   │       └── admin_route_guard_test.dart
+│   ├── architecture/
+│   │   └── admin_layering_test.dart
+│   ├── config/
+│   │   └── localization_parity_test.dart
+│   ├── contract/
+│   │   ├── api_enum_parity_test.dart
+│   │   ├── api_error_code_parity_test.dart
+│   │   └── staff_endpoints_contract_test.dart
+│   ├── core/
+│   │   ├── admin/
+│   │   │   ├── admin_target_test.dart
+│   │   │   ├── command_intent_test.dart
+│   │   │   ├── command_runner_test.dart
+│   │   │   ├── failure_mapper_test.dart
+│   │   │   ├── job_poller_test.dart
+│   │   │   ├── localized_name_test.dart
+│   │   │   ├── lookup_registry_test.dart
+│   │   │   ├── record_review_decision_test.dart
+│   │   │   ├── review_lifecycle_test.dart
+│   │   │   └── submit_for_review_test.dart
+│   │   ├── api/
+│   │   │   ├── api_envelope_test.dart
+│   │   │   ├── api_error_envelope_test.dart
+│   │   │   ├── auth_interceptor_test.dart
+│   │   │   ├── dio_consumer_test.dart
+│   │   │   ├── interceptor_order_test.dart
+│   │   │   └── session_expiry_interceptor_test.dart
+│   │   └── session/
+│   │       ├── role_permission_matrix_test.dart
+│   │       ├── session_manager_test.dart
+│   │       ├── session_restorer_test.dart
+│   │       └── session_token_store_test.dart
+│   ├── features/
+│   │   └── admin/
+│   │       ├── audit/
+│   │       │   ├── audit_log_screen_test.dart
+│   │       │   └── audit_repository_test.dart
+│   │       ├── auth/
+│   │       │   ├── auth_remote_data_source_test.dart
+│   │       │   ├── client_compatibility_checker_test.dart
+│   │       │   ├── login_controller_test.dart
+│   │       │   └── sign_in_staff_test.dart
+│   │       ├── dashboard/
+│   │       │   ├── dashboard_controller_test.dart
+│   │       │   └── review_queue_aggregator_test.dart
+│   │       ├── evaluation/
+│   │       │   ├── quality_review_rubric_test.dart
+│   │       │   └── run_evaluation_test.dart
+│   │       ├── food_catalog/
+│   │       │   ├── completeness_summarizer_test.dart
+│   │       │   ├── food_catalog_remote_data_source_test.dart
+│   │       │   ├── food_form_rules_test.dart
+│   │       │   ├── food_item_detail_screen_test.dart
+│   │       │   ├── load_food_item_detail_test.dart
+│   │       │   └── provenance_policy_test.dart
+│   │       ├── governance/
+│   │       │   ├── compare_releases_test.dart
+│   │       │   ├── governance_remote_data_source_test.dart
+│   │       │   ├── import_release_batch_test.dart
+│   │       │   ├── publish_release_test.dart
+│   │       │   ├── release_detail_screen_test.dart
+│   │       │   ├── release_issue_grouping_test.dart
+│   │       │   └── release_lifecycle_test.dart
+│   │       ├── medical_content/
+│   │       │   ├── medical_content_remote_data_source_test.dart
+│   │       │   └── medical_form_rules_test.dart
+│   │       ├── recipes/
+│   │       │   ├── recipe_detail_screen_test.dart
+│   │       │   ├── recipe_editor_rules_test.dart
+│   │       │   ├── recipe_version_policy_test.dart
+│   │       │   └── recipes_remote_data_source_test.dart
+│   │       ├── reference_data/
+│   │       │   ├── food_group_tree_builder_test.dart
+│   │       │   ├── reference_data_form_rules_test.dart
+│   │       │   ├── reference_data_hub_screen_test.dart
+│   │       │   └── reference_data_remote_data_source_test.dart
+│   │       ├── standards/
+│   │       │   ├── applicability_rules_test.dart
+│   │       │   ├── criteria_remote_data_source_test.dart
+│   │       │   ├── criterion_form_controller_test.dart
+│   │       │   ├── criterion_form_rules_test.dart
+│   │       │   └── criterion_simulation_panel_test.dart
+│   │       ├── system/
+│   │       │   ├── request_backup_test.dart
+│   │       │   └── setting_value_codec_test.dart
+│   │       └── team/
+│   │           ├── team_account_rules_test.dart
+│   │           └── team_remote_data_source_test.dart
+│   ├── fixtures/
+│   │   └── openapi.yaml
+│   ├── shared/
+│   │   └── admin/
+│   │       ├── bilingual_name_field_test.dart
+│   │       ├── entity_form_cubit_test.dart
+│   │       ├── paged_list_cubit_test.dart
+│   │       ├── permission_gate_test.dart
+│   │       ├── review_decision_sheet_test.dart
+│   │       └── server_field_errors_test.dart
+│   └── support/
+│       ├── admin_fixtures.dart
+│       ├── fake_api_consumer.dart
+│       ├── fake_connectivity.dart
+│       └── fake_session_manager.dart
+└── tool/
+    └── sync_openapi.sh
