@@ -1,15 +1,21 @@
 openapi: 3.0.3
 info:
-  title: Nutrition Platform - Measurement Units API
+  title: Nutrition Platform - Staff API
   version: 0.1.0
   description: |
-    Contract for the implemented authentication and measurement-unit reference-data slice.
-    Values use snake_case to match the canonical database columns.
+    Contract for the implemented authentication and staff reference-data endpoints:
+    measurement units, food groups, and dishes. Values use snake_case.
 servers:
   - url: /api/v1
 tags:
+  - name: Authentication
+    description: Staff authentication and account session
   - name: Measurement Units
     description: Reference measurement-unit catalog
+  - name: Food Groups
+    description: Hierarchical food-group catalog
+  - name: Dishes
+    description: Dish catalog and read-only rating aggregates
 security:
   - sanctum: []
 paths:
@@ -118,22 +124,6 @@ paths:
   /staff/reference/measurement-units/{unit_id}:
     parameters:
       - $ref: '#/components/parameters/UnitId'
-    get:
-      tags: [Measurement Units]
-      operationId: getMeasurementUnit
-      responses:
-        '200':
-          description: Measurement unit
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/MeasurementUnitResponse'
-        '404':
-          $ref: '#/components/responses/NotFound'
-        '401':
-          $ref: '#/components/responses/Unauthorized'
-        '403':
-          $ref: '#/components/responses/Forbidden'
     patch:
       tags: [Measurement Units]
       operationId: updateMeasurementUnit
@@ -164,10 +154,9 @@ paths:
       operationId: importMeasurementUnitsCsv
       summary: Validate and import a CSV file
       description: |
-        Synchronously validates and imports the uploaded CSV.
-        The proposed import must be atomic: if an invalid row is present,
-        no rows from that file are inserted or updated.
-        Proposed CSV headers:
+        Synchronously validates and imports the uploaded CSV. The import is
+        atomic: if the file is invalid, no rows from that file are written.
+        Required CSV headers:
         `unit_code,name_ar,name_en,symbol,dimension,factor_to_base,base_unit_code,is_active`
       requestBody:
         required: true
@@ -180,7 +169,7 @@ paths:
                 file:
                   type: string
                   format: binary
-                  description: CSV, UTF-8, maximum 5 MiB
+                  description: CSV file, maximum 5 MiB
       responses:
         '200':
           description: Import completed
@@ -189,11 +178,263 @@ paths:
               schema:
                 $ref: '#/components/schemas/MeasurementUnitImportResult'
         '422':
-          $ref: '#/components/responses/ImportValidation'
+          $ref: '#/components/responses/Validation'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/Forbidden'
+  /staff/reference/food-groups:
+    get:
+      tags: [Food Groups]
+      operationId: listFoodGroups
+      summary: List food groups
+      description: Readers may be data editors, reviewers, or administrators.
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PerPage'
+        - name: search
+          in: query
+          schema:
+            type: string
+            maxLength: 150
+        - name: parent_group_id
+          in: query
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+            nullable: true
+        - name: is_active
+          in: query
+          schema:
+            type: boolean
+        - name: tree
+          in: query
+          description: Return the hierarchy instead of a paginated list.
+          schema:
+            type: string
+            enum: ['true', 'false', '1', '0']
+            default: 'false'
+      responses:
+        '200':
+          description: Paginated food groups, or a tree when tree is true
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/FoodGroupPage'
+                  - $ref: '#/components/schemas/FoodGroupTreeResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/Validation'
+    post:
+      tags: [Food Groups]
+      operationId: createFoodGroup
+      summary: Create a food group
+      description: Write access is limited to data editors and administrators.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FoodGroupCreate'
+      responses:
+        '201':
+          description: Food group created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FoodGroupResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/Validation'
+  /staff/reference/food-groups/{food_group_id}:
+    parameters:
+      - $ref: '#/components/parameters/FoodGroupId'
+    get:
+      tags: [Food Groups]
+      operationId: getFoodGroup
+      summary: Get a food group
+      responses:
+        '200':
+          description: Food group
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FoodGroupResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      tags: [Food Groups]
+      operationId: updateFoodGroup
+      summary: Update a food group
+      description: Write access is limited to data editors and administrators.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FoodGroupUpdate'
+      responses:
+        '200':
+          description: Food group updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FoodGroupResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/Validation'
+    delete:
+      tags: [Food Groups]
+      operationId: deleteFoodGroup
+      summary: Delete a food group
+      description: A group with child groups cannot be deleted.
+      responses:
+        '204':
+          description: Food group deleted
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /staff/reference/dishes:
+    get:
+      tags: [Dishes]
+      operationId: listDishes
+      summary: List dishes
+      description: Readers may be data editors, reviewers, or administrators.
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PerPage'
+        - name: search
+          in: query
+          schema:
+            type: string
+            maxLength: 180
+        - name: is_active
+          in: query
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: Paginated dishes
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DishPage'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/Validation'
+    post:
+      tags: [Dishes]
+      operationId: createDish
+      summary: Create a dish
+      description: >
+        Write access is limited to data editors and administrators. Rating
+        aggregates are read-only and are not accepted in the request.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DishCreate'
+      responses:
+        '201':
+          description: Dish created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DishResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/Validation'
+  /staff/reference/dishes/{dish_id}:
+    parameters:
+      - $ref: '#/components/parameters/DishId'
+    get:
+      tags: [Dishes]
+      operationId: getDish
+      summary: Get a dish
+      responses:
+        '200':
+          description: Dish including rating aggregates
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DishResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      tags: [Dishes]
+      operationId: updateDish
+      summary: Update a dish
+      description: Rating aggregates are read-only and are not accepted in the request.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DishUpdate'
+      responses:
+        '200':
+          description: Dish updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DishResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/Validation'
+    delete:
+      tags: [Dishes]
+      operationId: deleteDish
+      summary: Delete a dish
+      description: A dish referenced by a recipe cannot be deleted.
+      responses:
+        '204':
+          description: Dish deleted
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
 components:
   securitySchemes:
     sanctum:
@@ -203,6 +444,22 @@ components:
   parameters:
     UnitId:
       name: unit_id
+      in: path
+      required: true
+      schema:
+        type: integer
+        format: int64
+        minimum: 1
+    FoodGroupId:
+      name: food_group_id
+      in: path
+      required: true
+      schema:
+        type: integer
+        format: int64
+        minimum: 1
+    DishId:
+      name: dish_id
       in: path
       required: true
       schema:
@@ -344,7 +601,6 @@ components:
           default: true
     MeasurementUnitUpdate:
       type: object
-      minProperties: 1
       properties:
         name_ar:
           type: string
@@ -457,20 +713,286 @@ components:
             rejected_rows:
               type: integer
               enum: [0]
+    FoodGroupCreate:
+      type: object
+      required: [group_code, name_ar]
+      properties:
+        parent_group_id:
+          type: integer
+          format: int64
+          minimum: 1
+          nullable: true
+        group_code:
+          type: string
+          minLength: 1
+          maxLength: 80
+        name_ar:
+          type: string
+          minLength: 1
+          maxLength: 150
+        name_en:
+          type: string
+          nullable: true
+          maxLength: 150
+        description:
+          type: string
+          nullable: true
+        display_order:
+          type: integer
+          minimum: 0
+          default: 0
+        is_active:
+          type: boolean
+          default: true
+    FoodGroupUpdate:
+      type: object
+      properties:
+        parent_group_id:
+          type: integer
+          format: int64
+          minimum: 1
+          nullable: true
+        group_code:
+          type: string
+          minLength: 1
+          maxLength: 80
+        name_ar:
+          type: string
+          minLength: 1
+          maxLength: 150
+        name_en:
+          type: string
+          nullable: true
+          maxLength: 150
+        description:
+          type: string
+          nullable: true
+        display_order:
+          type: integer
+          minimum: 0
+        is_active:
+          type: boolean
+    FoodGroup:
+      type: object
+      required:
+        - food_group_id
+        - parent_group_id
+        - group_code
+        - name_ar
+        - name_en
+        - description
+        - display_order
+        - is_active
+        - created_at
+        - updated_at
+      properties:
+        food_group_id:
+          type: integer
+          format: int64
+        parent_group_id:
+          type: integer
+          format: int64
+          nullable: true
+        group_code:
+          type: string
+        name_ar:
+          type: string
+        name_en:
+          type: string
+          nullable: true
+        description:
+          type: string
+          nullable: true
+        display_order:
+          type: integer
+        is_active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    FoodGroupTreeNode:
+      allOf:
+        - $ref: '#/components/schemas/FoodGroup'
+        - type: object
+          required: [children]
+          properties:
+            children:
+              type: array
+              items:
+                $ref: '#/components/schemas/FoodGroupTreeNode'
+    FoodGroupResponse:
+      type: object
+      required: [data]
+      properties:
+        data:
+          $ref: '#/components/schemas/FoodGroup'
+    FoodGroupPage:
+      type: object
+      required: [data, meta]
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/FoodGroup'
+        meta:
+          $ref: '#/components/schemas/PageMeta'
+    FoodGroupTreeResponse:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/FoodGroupTreeNode'
+    DishCreate:
+      type: object
+      required: [name_ar]
+      properties:
+        dish_code:
+          type: string
+          nullable: true
+          maxLength: 80
+        name_ar:
+          type: string
+          minLength: 1
+          maxLength: 180
+        name_en:
+          type: string
+          nullable: true
+          maxLength: 180
+        description:
+          type: string
+          nullable: true
+        is_active:
+          type: boolean
+          default: true
+    DishUpdate:
+      type: object
+      properties:
+        dish_code:
+          type: string
+          nullable: true
+          maxLength: 80
+        name_ar:
+          type: string
+          minLength: 1
+          maxLength: 180
+        name_en:
+          type: string
+          nullable: true
+          maxLength: 180
+        description:
+          type: string
+          nullable: true
+        is_active:
+          type: boolean
+    Dish:
+      type: object
+      required:
+        - dish_id
+        - dish_code
+        - name_ar
+        - name_en
+        - description
+        - is_active
+        - rating_count
+        - rating_sum
+        - rating_average
+        - created_at
+        - updated_at
+      properties:
+        dish_id:
+          type: integer
+          format: int64
+        dish_code:
+          type: string
+          nullable: true
+        name_ar:
+          type: string
+        name_en:
+          type: string
+          nullable: true
+        description:
+          type: string
+          nullable: true
+        is_active:
+          type: boolean
+        rating_count:
+          type: integer
+          minimum: 0
+          readOnly: true
+        rating_sum:
+          type: integer
+          minimum: 0
+          readOnly: true
+        rating_average:
+          type: number
+          nullable: true
+          minimum: 1
+          maximum: 5
+          readOnly: true
+          description: Derived as rating_sum divided by rating_count; null when there are no ratings.
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    DishResponse:
+      type: object
+      required: [data]
+      properties:
+        data:
+          $ref: '#/components/schemas/Dish'
+    DishPage:
+      type: object
+      required: [data, meta]
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/Dish'
+        meta:
+          $ref: '#/components/schemas/PageMeta'
+    PageMeta:
+      type: object
+      required: [current_page, per_page, total, last_page]
+      properties:
+        current_page:
+          type: integer
+        per_page:
+          type: integer
+        total:
+          type: integer
+        last_page:
+          type: integer
     Error:
       type: object
-      required: [message, code]
+      required: [message]
       properties:
         message:
           type: string
         code:
           type: string
+          description: Included by endpoints that return a stable application error code.
         details:
           type: object
           additionalProperties: true
+    ConflictError:
+      allOf:
+        - $ref: '#/components/schemas/Error'
+        - type: object
+          required: [code]
+          properties:
+            code:
+              type: string
+              enum: [food_group_has_children, dish_has_recipes]
     ValidationError:
       type: object
-      required: [message, code, errors]
+      required: [message, errors]
       properties:
         message:
           type: string
@@ -495,6 +1017,12 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/Error'
+    Conflict:
+      description: Conflict with a related resource
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ConflictError'
     NotFound:
       description: Resource not found
       content:
@@ -507,19 +1035,3 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/ValidationError'
-    ImportValidation:
-      description: CSV validation failed atomically
-      content:
-        application/json:
-          schema:
-            allOf:
-              - $ref: '#/components/schemas/ValidationError'
-              - type: object
-                properties:
-                  details:
-                    type: object
-                    properties:
-                      row_errors:
-                        type: array
-                        items:
-                          type: object

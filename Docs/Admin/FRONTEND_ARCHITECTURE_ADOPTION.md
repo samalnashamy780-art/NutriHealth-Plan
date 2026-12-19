@@ -1,6 +1,8 @@
 # Flutter Administration Architecture Adoption
 
-Status: conditionally adopted for architecture review; implementation not authorized.
+Status (2026-12-19): architecture adopted; implementation authorized and underway.
+
+This document records the original architecture decision and its gates. The foundation and initial feature gates have since been approved and implemented; current runtime status is maintained in the bilingual project progress files.
 
 ## Decision
 
@@ -22,16 +24,16 @@ The architecture is suitable because it provides:
 2. Scaffold P0 foundation and the smallest approved vertical slice only. Do not create the complete P1/P2 file inventory up front.
 3. Defer P2/extended modules until their backend contracts and phases are approved.
 4. Do not invent endpoint paths, DTO fields, enums, permissions, or error codes. `OpenAPI` must become the authority, with contract tests before feature screens are considered integrated.
-5. The initial Flutter foundation may proceed only as a separately authorized, wire-independent shell because current staff route files are placeholders and `backend/docs/api/openapi.yaml` does not exist.
+5. At the time this decision was recorded, staff route files were placeholders and `backend/docs/api/openapi.yaml` did not exist. The initial Flutter foundation was subsequently approved; authentication and reference-data routes and an OpenAPI contract now exist for the implemented slices.
 6. DTO definitions must remain in `data`; domain entities must stay persistence/API-independent. Mapping failures must produce typed failures rather than crashes.
 7. Pure-Dart shared rules and contracts must remain framework-independent.
 8. Reconcile enum/value names, bilingual fields, pagination, filters, and error envelopes with canonical SQL, Laravel validation, and approved API contracts.
 9. Server rules for permissions, separation of duties, publication, and approval remain authoritative; the client mirrors only presentation-level visibility and validation.
 10. No mobile application, local mobile database, offline local database, speculative repository, or speculative endpoint is in scope.
 
-## Implementation gate
+## Original implementation gate
 
-The wire-independent Flutter foundation may start only after explicit, separate foundation approval. It must not add API paths, DTOs, request/response models, or feature screens.
+The wire-independent Flutter foundation was gated on explicit, separate approval. That approval has since been given, and the foundation was implemented. The original constraint against speculative API paths and models remains applicable to future slices.
 
 Feature/API integration starts only when the following are present:
 
@@ -40,10 +42,17 @@ Feature/API integration starts only when the following are present:
 - agreed JSON naming, pagination, filtering, and error envelopes;
 - focused backend tests for that slice.
 
-The likely sequence is:
+The original planned sequence was:
 
 1. Flutter shell/foundation only.
 2. Authentication contract and login slice.
 3. One backend/API vertical slice.
 4. Matching Flutter integration and contract tests.
 5. Further slices one at a time.
+
+## Status update — 2026-12-19
+
+- Flutter foundation, login/session flow, and measurement-unit, food-group, and dish screens/repositories are implemented.
+- Laravel authentication and corresponding reference-data endpoints are implemented; OpenAPI now documents authentication, measurement units, food groups, and dishes.
+- Flutter analysis and all 12 current Flutter tests pass. The latest recorded Laravel suite passes 60 tests / 298 assertions.
+- Live end-to-end verification is still pending. Recipe management, broader reference catalogs, and other planned modules remain future work.

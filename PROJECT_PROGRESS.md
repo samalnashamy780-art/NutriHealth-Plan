@@ -1,14 +1,15 @@
 # Nutrition Platform - Project Progress
 
-Last updated: 2026-12-16
+Last updated: 2026-12-19
 
 ## Current Status
 
-- Overall: planning, repository understanding, and initial Laravel toolchain/scaffold setup complete
-- Database: in progress (existing MariaDB 10.4.32 via XAMPP; no server upgrade planned)
-- Laravel backend: Laravel 13 scaffold initialized; all 28 source-schema migrations and MariaDB integration tests added
-- Flutter desktop application: not started
-- Cross-layer integration: not started
+- Overall: database foundation, Sanctum authentication, and several backend-to-Flutter reference-data slices are implemented
+- Database: schema integrity and Laravel JSON validation stages are complete; the guarded synthetic development dataset was verified in the separate `nutrition_platform_test` database on 2026-12-18. It is not authoritative reference data
+- Laravel backend: Laravel 13.46.0; Sanctum login/logout/account, role enforcement, measurement-unit list/create/update/CSV import, food-group CRUD, and dish CRUD are implemented
+- Flutter desktop application: Flutter 3.41.7 / Dart 3.11.5; foundation, login/session, and measurement-unit, food-group, and dish screens/repositories are implemented
+- Cross-layer integration: repositories and API endpoints exist for implemented slices; live end-to-end verification against the local API/database remains outstanding
+- Latest recorded checks for the current implementation: Laravel 60 tests / 298 assertions; Flutter `analyze` clean and 12 tests passing. The current shell cannot rerun Laravel because PHP is not on `PATH`
 
 ## Source and Architecture Baseline
 
@@ -22,7 +23,7 @@ Last updated: 2026-12-16
 - [x] Add and validate migrations for all 28 source tables, including `nutrient_criteria`, `indicator_criteria`, and `plan_applied_criteria`
 - [x] Run and verify persistent synthetic development data in local `nutrition_platform_test`
 
-Selected local target: existing XAMPP MariaDB 10.4.32; no separate server installation is needed. Laravel migrations own schema creation and changes, while MariaDB parses and enforces their SQL constraints. All 28 source-table migrations have passed in the full Laravel test suite against the separate `nutrition_platform_test` database; the latest three migrations also passed rollback/re-apply. The application database has not been used. The default Laravel `users` table migration was replaced with framework support tables. The two source `JSON_SCHEMA_VALID` rules remain assigned to Laravel request/domain validation; Eloquent is the ORM/persistence layer, not a validator. Case-sensitive regex checks have been adapted to MariaDB 10.4-compatible expressions. MariaDB 10.4 stores the source's descending release-status index in ascending order; verify query plans where index order matters. Preserve `nutrition_platform_schema_v1_9_final.sql` as the supplied reference and do not execute it unchanged. Seed data and cloud database version/provider confirmation remain pending. The mobile application and its local database remain C4 context only and are not being implemented.
+Selected local target: existing XAMPP MariaDB 10.4.32; no separate server installation is needed. Laravel migrations own schema creation and changes, while MariaDB parses and enforces their SQL constraints. All 28 source-table migrations have passed in the full Laravel test suite against the separate `nutrition_platform_test` database; the latest three migrations also passed rollback/re-apply. The application database has not been used for these tests. The default Laravel `users` table migration was replaced with framework support tables. The two source `JSON_SCHEMA_VALID` rules are implemented as Laravel validation rules; Eloquent remains the ORM/persistence layer, not a validator. Case-sensitive regex checks have been adapted to MariaDB 10.4-compatible expressions. MariaDB 10.4 stores the source's descending release-status index in ascending order; verify query plans where index order matters. Preserve `nutrition_platform_schema_v1_9_final.sql` as the supplied reference and do not execute it unchanged. The explicitly synthetic development dataset was inserted and verified in the separate test database on 2026-12-18; authoritative, traceable reference catalogs and the cloud database version/provider remain pending. The mobile application and its local database remain C4 context only and are not being implemented.
 
 ### Architecture source
 
@@ -59,23 +60,23 @@ All phases require implementation, focused tests, and integration verification.
 | ID | Phase | Status | Implementation | Focused Tests | Integration | Blockers / Notes |
 |---|---|---|---|---|---|---|
 | P0 | Toolchain, repository, and project conventions | done | Git installed; existing GitHub repository cloned locally | Git version and clean worktree verified | `main` tracks `origin/main` | Existing GitHub history is preserved; commits remain local unless explicitly pushed |
-| P1 | Database baseline and migrations | in_progress | All 28 source-table migrations and Stages 1 and 2 complete. A permanent, explicitly synthetic development seeder is implemented separately from the original seeder/factory; local execution is pending | Prior CI suite: 37 tests/194 assertions. Current focused guard/factory tests: 5 tests/16 assertions. Confirmed the seeder refuses an in-memory SQLite connection before writing. Historical isolated lifecycle populated all 28 tables with 48 rows and passed idempotency/cleanup; persistent local rows are not yet verified | Seeder will only write to local `nutrition_platform_test` on MariaDB 10.4.32, after checking host/database/version/FK checks; no local DB was touched by this session | User authorized fully synthetic, development-only values to remain until project completion. Run and verify the dedicated seeder locally; do not run migrations fresh or seed the application DB. Existing `DatabaseSeeder`/`UserFactory` remain unchanged. Assess documented MySQL 8.0.16+ compatibility; cloud DB choice pending. Mobile app/local DB are out of scope |
-| P2 | Laravel foundation: configuration, auth, roles, policies | not_started | Laravel 13 base scaffold created in `backend/`; no project domain/auth features yet | Scaffold tests pass; project-specific architecture and API tests pending | No DB integration yet; P1 must pass before advancing | Follow `Docs/PROJECT_TREE.md`; the separate Flutter proposal is in `Docs/Admin/ADMIN_REBUILD_PLAN.md` and is not implemented |
-| P3 | Reference data: units, sources, groups, nutrients, allergens | not_started | - | - | - | - |
+| P1 | Database baseline and migrations | done | All 28 source-table migrations, integrity checks, Laravel JSON rules, and the guarded synthetic development seeder are complete | Latest recorded full Laravel suite: 60 tests / 298 assertions. Earlier MariaDB 10.4 checks covered 60 foreign keys (7 composite), 121 CHECK constraints, 318 columns, and the 28-table synthetic fixture lifecycle | Historical local verification on 2026-12-18 confirmed 48 synthetic rows across 28 tables, idempotent rerun, one marked source/draft release, and FK checks enabled; no application database was used | Synthetic fixture values are development-only, not nutrition facts/reference data. Do not run `migrate:fresh` or seed the application DB. Cloud DB/provider compatibility remains pending |
+| P2 | Laravel foundation: configuration, auth, roles, policies | done | Sanctum login/logout/account and role middleware/configuration are implemented; feature-specific authorization is present for the current reference-data routes | Covered by the latest recorded Laravel suite (60 tests / 298 assertions) | Authentication and reference-data endpoints use the migrated MariaDB schema; live end-to-end verification from Flutter remains pending | Staff account administration beyond authentication is not implemented. Follow `Docs/PROJECT_TREE.md` incrementally |
+| P3 | Reference data: units, sources, groups, nutrients, allergens | in_progress | Measurement units support list/create/update and CSV import; food groups have CRUD. Sources, nutrients, and allergens still need feature slices | Focused unit and food-group API tests are included in the latest recorded suite | Flutter repositories/screens exist for units and food groups; live API-to-UI verification remains outstanding | No authoritative reference dataset has been supplied. Add coverage for deleting a group referenced by a food item and assert nested tree structure; the current tests only cover child-group deletion and root count |
 | P4 | Health profiles and observations | not_started | - | - | - | - |
 | P5 | Food catalog, portions, and nutrient values | not_started | - | - | - | - |
-| P6 | Dish and recipe catalog | not_started | - | - | - | - |
+| P6 | Dish and recipe catalog | in_progress | Dish CRUD, read-only rating aggregates, and recipe-reference deletion protection are implemented. Recipe management is not implemented | Focused dish API tests are included in the latest recorded suite | Flutter dish repository/screens are implemented; live API-to-UI verification remains outstanding | Recipe governance/versioning remains future work |
 | P7 | Governance: releases, review, publication, and audit | not_started | - | - | - | - |
 | P8 | Criteria and nutrition rules catalog | not_started | - | - | - | - |
 | P9 | Nutrition calculation and rule evaluation engine | not_started | - | - | - | - |
 | P10 | Diet plans and meal tracking | not_started | - | - | - | - |
 | P11 | Synchronization API contracts | not_started | - | - | - | Mobile is out of implementation scope |
-| P12 | Flutter desktop foundation | implementation_done/testing_blocked | Standalone `frontend/admin/` Windows project created; bootstrap, router/shell, light/dark themes, English/Arabic localization delegates and foundation strings, composition root, pure-Dart shared result, and abstract session/network/API contracts added. No API endpoints, DTOs, request/response models, or feature screens added | `flutter analyze`: no issues; English/Arabic foundation widget tests pass | Windows native build is blocked by the environment's missing Visual Studio C++/Desktop workload; no API integration | Stop at foundation; separate approval is required before API contract integration or feature work |
-| P13 | Desktop identity and staff administration | not_started | - | - | - | - |
-| P14 | Desktop food and recipe management | not_started | - | - | - | - |
+| P12 | Flutter desktop foundation | done | Standalone `frontend/admin/` app, bootstrap, routing/shell, themes, English/Arabic localization, dependency composition, API/network/session contracts, and secure token storage are implemented | Latest check: `flutter analyze` clean; 12 Flutter tests pass | Shared API consumer is configured through `API_BASE_URL`; live end-to-end verification remains outstanding | Windows native build/package verification is deferred until the Visual Studio C++ workload is installed, as requested |
+| P13 | Desktop identity and staff administration | in_progress | Login/session flow is implemented; staff account management is not | Auth repository tests pass in the latest Flutter test run; backend auth tests are in the latest recorded Laravel suite | Flutter auth repository calls the Laravel auth routes; live API verification remains outstanding | Do not treat login as completion of staff administration |
+| P14 | Desktop food and recipe management | in_progress | Food-group and dish management screens/repositories are implemented; food-item and recipe management are not | Latest Flutter suite includes food-group and dish repository coverage | Backed by existing Laravel endpoints; live API-to-UI verification remains outstanding | Expand only after the next feature slice is explicitly selected |
 | P15 | Desktop criteria and governance workflows | not_started | - | - | - | - |
 | P16 | Desktop review, publication, and audit workflows | not_started | - | - | - | - |
-| P17 | End-to-end integration and release verification | not_started | - | - | - | - |
+| P17 | End-to-end integration and release verification | in_progress | Backend endpoints and Flutter repositories/screens exist for authentication and current reference-data slices | Component/feature tests pass at their recorded levels; a live cross-layer test has not been run | Pending local API/Flutter connection and end-to-end verification; current environment could not inspect the database safely because its configured `.env` target was not the approved test database | Keep integration status open until real request/response flow is verified |
 
 Status values: `not_started`, `in_progress`, `implementation_done`, `testing`, `integrating`, `blocked`, `done`.
 
@@ -84,8 +85,8 @@ Status values: `not_started`, `in_progress`, `implementation_done`, `testing`, `
 - [x] GitHub repository URL: https://github.com/samalnashamy780-art/NutriHealth-Plan
 - [x] Laravel best-practices page or repository URL: https://github.com/AsyrafHussin/agent-skills/tree/main/skills/laravel-best-practices
 - [x] confirmation that the existing XAMPP MariaDB 10.4.32 remains the local database without upgrade; cloud database version/provider is still to be confirmed
-- [ ] confirmation of PHP, Laravel, Flutter, and package-manager versions if a specific setup is required
-- [x] confirmation of Laravel Sanctum as the API authentication strategy; implementation remains pending
+- [x] PHP 8.5.13, Laravel 13.46.0, Composer 2.11.4, Flutter 3.41.7, and Dart 3.11.5 confirmed in prior project runs
+- [x] confirmation and implementation of Laravel Sanctum as the API authentication strategy
 - [ ] confirmation of whether Flutter desktop is Windows-only for the first release
 
 These inputs do not block the repository study or planning work.
@@ -93,11 +94,21 @@ These inputs do not block the repository study or planning work.
 ## Decisions Pending
 
 1. Select the cloud database provider/version and define database provisioning.
-2. Confirm the Flutter plan's Cubit, GoRouter, and dependency-injection assumptions; the 150 staff routes are only proposed in `Docs/PROJECT_TREE.md`. Agreed workflow: Flutter foundation may proceed in parallel; define only the auth and first-slice API contract initially, integrate that slice end-to-end, then expand OpenAPI and implementation incrementally. Each API-dependent feature waits for its own backend route, authorization, contract, and tests; select the first vertical slice before starting it.
-3. Define API versioning and publication/snapshot contract.
-4. Define exact first vertical slice for implementation.
+2. Select the next vertical feature slice; measurement units, food groups, and dishes are already implemented and tested.
+3. Perform live end-to-end API/Flutter verification for the implemented slices.
+4. Confirm the Windows release target and install the deferred Visual Studio C++ workload before native packaging.
+5. Define publication/snapshot and synchronization contracts when those phases are selected.
 
 ## Work Log
+
+### 2026-12-19
+
+- Implemented and tested the Sanctum authentication and measurement-unit vertical slice, followed by food-group CRUD and dish CRUD across Laravel and Flutter. Latest recorded commit: `60b8e84` (dishes); related commits: `94ad9e6` (food groups), `510c514` (secure auth session/roles), and `bf9a32e` (Sanctum/measurement units).
+- Latest recorded Laravel suite for the current implementation: 60 tests and 298 assertions. Current Flutter checks: `flutter analyze` reports no issues and `flutter test` passes all 12 tests.
+- OpenAPI documentation now covers authentication, measurement units, food groups, and dishes. The paths, request/response fields, role notes, pagination/tree modes, and conflict responses were aligned with current controllers/resources.
+- A read-only environment check confirmed the worktree is clean and the MariaDB process is running. PHP is not available on the current shell `PATH`; Laravel tests were not rerun. No database query was made because the local `.env` target was not the approved isolated test database. Do not infer a live DB state from this check.
+- `git diff --check` passes, OpenAPI component references resolve, and operation IDs are unique. No local YAML/OpenAPI parser is installed, so a full parser/spec validation was unavailable.
+- The phase tracker above supersedes stale status statements in earlier dated log entries; those entries remain as historical records.
 
 ### 2026-12-18
 
