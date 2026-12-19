@@ -4,10 +4,14 @@ import '../../core/di/admin_providers.dart';
 import '../../features/admin/auth/data/auth_repository.dart';
 import '../../features/admin/auth/presentation/login_screen.dart';
 import '../../features/admin/reference_data/data/measurement_unit_repository.dart';
+import '../../features/admin/reference_data/data/food_group_repository.dart';
+import '../../features/admin/reference_data/domain/food_group.dart';
 import '../../features/admin/reference_data/domain/measurement_unit.dart';
 import '../../features/admin/reference_data/presentation/measurement_unit_editor_screen.dart';
 import '../../features/admin/reference_data/presentation/measurement_unit_import_screen.dart';
 import '../../features/admin/reference_data/presentation/measurement_units_screen.dart';
+import '../../features/admin/reference_data/presentation/food_group_editor_screen.dart';
+import '../../features/admin/reference_data/presentation/food_groups_screen.dart';
 import 'admin_navigation_shell.dart';
 
 class AdminRouter {
@@ -36,6 +40,25 @@ class AdminRouter {
           repository: MeasurementUnitRepository(
             apiConsumer: providers.apiConsumer,
           ),
+        ),
+      ),
+      GoRoute(
+        path: '/food-groups',
+        builder: (context, state) => FoodGroupsScreen(
+          repository: FoodGroupRepository(apiConsumer: providers.apiConsumer),
+        ),
+      ),
+      GoRoute(
+        path: '/food-groups/new',
+        builder: (context, state) => FoodGroupEditorScreen(
+          repository: FoodGroupRepository(apiConsumer: providers.apiConsumer),
+        ),
+      ),
+      GoRoute(
+        path: '/food-groups/edit',
+        builder: (context, state) => FoodGroupEditorScreen(
+          repository: FoodGroupRepository(apiConsumer: providers.apiConsumer),
+          group: state.extra as FoodGroup?,
         ),
       ),
       GoRoute(

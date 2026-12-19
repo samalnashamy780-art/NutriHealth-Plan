@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\FoodGroupController;
 use App\Http\Controllers\Api\MeasurementUnitController;
 use Illuminate\Support\Facades\Route;
 
@@ -15,3 +16,17 @@ Route::post('reference/measurement-units/import', [MeasurementUnitController::cl
     ->middleware("role:{$importRoles}");
 Route::patch('reference/measurement-units/{unit_id}', [MeasurementUnitController::class, 'update'])
     ->middleware("role:{$writeRoles}");
+
+$foodGroupReadRoles = implode(',', config('roles.food_groups.read'));
+$foodGroupWriteRoles = implode(',', config('roles.food_groups.write'));
+
+Route::get('reference/food-groups', [FoodGroupController::class, 'index'])
+    ->middleware("role:{$foodGroupReadRoles}");
+Route::get('reference/food-groups/{food_group_id}', [FoodGroupController::class, 'show'])
+    ->middleware("role:{$foodGroupReadRoles}");
+Route::post('reference/food-groups', [FoodGroupController::class, 'store'])
+    ->middleware("role:{$foodGroupWriteRoles}");
+Route::patch('reference/food-groups/{food_group_id}', [FoodGroupController::class, 'update'])
+    ->middleware("role:{$foodGroupWriteRoles}");
+Route::delete('reference/food-groups/{food_group_id}', [FoodGroupController::class, 'destroy'])
+    ->middleware("role:{$foodGroupWriteRoles}");

@@ -6,4 +6,8 @@ return [
         'write' => ['data_editor', 'administrator'],
         'import' => ['data_editor', 'administrator'],
     ],
+    'food_groups' => [
+        'read' => ['data_editor', 'reviewer', 'administrator'],
+        'write' => ['data_editor', 'administrator'],
+    ],
 ];

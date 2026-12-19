@@ -44,6 +44,8 @@ class AdminNavigationShell extends StatelessWidget {
                   if (index == 1) {
                     context.go('/measurement-units');
                   } else if (index == 2) {
+                    context.go('/food-groups');
+                  } else if (index == 3) {
                     context.go('/login');
                   } else {
                     context.go('/');
@@ -57,6 +59,10 @@ class AdminNavigationShell extends StatelessWidget {
                   NavigationRailDestination(
                     icon: const Icon(Icons.straighten_outlined),
                     label: const Text('Measurement units'),
+                  ),
+                  NavigationRailDestination(
+                    icon: const Icon(Icons.category_outlined),
+                    label: const Text('Food groups'),
                   ),
                   NavigationRailDestination(
                     icon: const Icon(Icons.login),
