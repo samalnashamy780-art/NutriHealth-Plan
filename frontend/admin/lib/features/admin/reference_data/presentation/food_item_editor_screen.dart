@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../config/theme/admin_tokens.dart';
+import '../../../../shared/widgets/admin/design_system.dart';
 import '../data/food_item_repository.dart';
 import '../domain/food_item.dart';
 import '../domain/food_item_lookups.dart';
@@ -105,7 +107,7 @@ class _FoodItemEditorScreenState extends State<FoodItemEditorScreen> {
         future: _lookups,
         builder: (context, snapshot) {
           if (snapshot.hasError) {
-            return Center(child: Text(snapshot.error.toString()));
+            return _buildLoadError(context, snapshot.error!);
           }
           if (!snapshot.hasData) {
             return const Center(child: CircularProgressIndicator());
@@ -116,105 +118,257 @@ class _FoodItemEditorScreenState extends State<FoodItemEditorScreen> {
     );
   }
 
+  Widget _buildLoadError(BuildContext context, Object error) {
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 560),
+        child: Padding(
+          padding: const EdgeInsets.all(AdminTokens.spacingMd),
+          child: AdminSurfaceCard(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const AdminStatusBadge(
+                  label: 'Could not load editor data',
+                  icon: Icons.error_outline,
+                  tone: AdminStatusTone.error,
+                ),
+                const SizedBox(height: AdminTokens.spacingMd),
+                Text(error.toString()),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _buildForm(FoodItemLookups lookups) {
     final item = widget.item;
-    return Form(
-      key: _formKey,
-      child: ListView(
-        padding: const EdgeInsets.all(24),
-        children: [
-          if (!_canEdit)
-            const Text(
-              'This item belongs to a non-draft release and is read-only.',
-            ),
-          TextFormField(
-            controller: _code,
-            enabled: _canEdit,
-            decoration: const InputDecoration(labelText: 'Food code'),
-          ),
-          TextFormField(
-            controller: _nameAr,
-            enabled: _canEdit,
-            decoration: const InputDecoration(labelText: 'Arabic name'),
-            validator: (value) =>
-                value == null || value.trim().isEmpty ? 'Required' : null,
-          ),
-          TextFormField(
-            controller: _nameEn,
-            enabled: _canEdit,
-            decoration: const InputDecoration(labelText: 'English name'),
-          ),
-          DropdownButtonFormField<int?>(
-            initialValue: _foodGroupId,
-            decoration: const InputDecoration(labelText: 'Food group'),
-            items: [
-              const DropdownMenuItem<int?>(
-                value: null,
-                child: Text('Unassigned'),
+    final compact = AdminTokens.isCompact(context);
+    final sectionGap = compact ? AdminTokens.spacingMd : AdminTokens.spacingLg;
+
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 900),
+        child: Form(
+          key: _formKey,
+          child: ListView(
+            padding: EdgeInsets.all(sectionGap),
+            children: [
+              if (!_canEdit) ...[
+                AdminSurfaceCard(
+                  child: Wrap(
+                    spacing: AdminTokens.spacingSm,
+                    runSpacing: AdminTokens.spacingXs,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      const AdminStatusBadge(
+                        label: 'Read only',
+                        icon: Icons.lock_outline,
+                        tone: AdminStatusTone.warning,
+                      ),
+                      Text(
+                        'This item belongs to a non-draft release and is read-only.',
+                        style: Theme.of(context).textTheme.bodyMedium,
+                      ),
+                    ],
+                  ),
+                ),
+                SizedBox(height: sectionGap),
+              ],
+              AdminSurfaceCard(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const AdminSectionHeader(title: 'Food item details'),
+                    const SizedBox(height: AdminTokens.spacingSm),
+                    TextFormField(
+                      controller: _code,
+                      enabled: _canEdit,
+                      decoration: const InputDecoration(
+                        labelText: 'Food code',
+                        prefixIcon: Icon(Icons.qr_code_2),
+                      ),
+                    ),
+                    const SizedBox(height: AdminTokens.spacingSm),
+                    TextFormField(
+                      controller: _nameAr,
+                      enabled: _canEdit,
+                      decoration: const InputDecoration(
+                        labelText: 'Arabic name',
+                        prefixIcon: Icon(Icons.translate),
+                      ),
+                      validator: (value) =>
+                          value == null || value.trim().isEmpty
+                          ? 'Required'
+                          : null,
+                    ),
+                    const SizedBox(height: AdminTokens.spacingSm),
+                    TextFormField(
+                      controller: _nameEn,
+                      enabled: _canEdit,
+                      decoration: const InputDecoration(
+                        labelText: 'English name',
+                        prefixIcon: Icon(Icons.language),
+                      ),
+                    ),
+                  ],
+                ),
               ),
-              ...lookups.foodGroups.map(
-                (group) => DropdownMenuItem<int?>(
-                  value: group.foodGroupId,
-                  child: Text(group.nameAr),
+              SizedBox(height: sectionGap),
+              AdminSurfaceCard(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const AdminSectionHeader(
+                      title: 'Classification and release',
+                    ),
+                    const SizedBox(height: AdminTokens.spacingSm),
+                    DropdownButtonFormField<int?>(
+                      initialValue: _foodGroupId,
+                      decoration: const InputDecoration(
+                        labelText: 'Food group',
+                        prefixIcon: Icon(Icons.category_outlined),
+                      ),
+                      items: [
+                        const DropdownMenuItem<int?>(
+                          value: null,
+                          child: Text('Unassigned'),
+                        ),
+                        ...lookups.foodGroups.map(
+                          (group) => DropdownMenuItem<int?>(
+                            value: group.foodGroupId,
+                            child: Text(group.nameAr),
+                          ),
+                        ),
+                      ],
+                      onChanged: _canEdit
+                          ? (value) => setState(() => _foodGroupId = value)
+                          : null,
+                    ),
+                    const SizedBox(height: AdminTokens.spacingSm),
+                    if (item == null)
+                      DropdownButtonFormField<int>(
+                        initialValue: _releaseId,
+                        decoration: const InputDecoration(
+                          labelText: 'Draft data release',
+                          prefixIcon: Icon(Icons.inventory_2_outlined),
+                        ),
+                        items: lookups.draftReleases
+                            .map(
+                              (release) => DropdownMenuItem<int>(
+                                value: release.dataReleaseId,
+                                child: Text(
+                                  '${release.sourceName} • ${release.versionLabel}',
+                                ),
+                              ),
+                            )
+                            .toList(),
+                        onChanged: (value) =>
+                            setState(() => _releaseId = value),
+                      )
+                    else
+                      InputDecorator(
+                        decoration: const InputDecoration(
+                          labelText: 'Data release',
+                          prefixIcon: Icon(Icons.inventory_2_outlined),
+                        ),
+                        child: Text(
+                          '${item.dataReleaseVersion} • ${item.releaseStatus}',
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              SizedBox(height: sectionGap),
+              AdminSurfaceCard(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const AdminSectionHeader(title: 'Additional information'),
+                    const SizedBox(height: AdminTokens.spacingSm),
+                    TextFormField(
+                      controller: _description,
+                      enabled: _canEdit,
+                      decoration: const InputDecoration(
+                        labelText: 'Description',
+                        alignLabelWithHint: true,
+                        prefixIcon: Icon(Icons.notes_outlined),
+                      ),
+                      maxLines: 3,
+                    ),
+                    const SizedBox(height: AdminTokens.spacingXs),
+                    SwitchListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: const Text('Active'),
+                      value: _isActive,
+                      onChanged: _canEdit
+                          ? (value) => setState(() => _isActive = value)
+                          : null,
+                    ),
+                  ],
+                ),
+              ),
+              if (item == null && lookups.draftReleases.isEmpty) ...[
+                SizedBox(height: sectionGap),
+                const AdminSurfaceCard(
+                  child: Wrap(
+                    spacing: AdminTokens.spacingSm,
+                    runSpacing: AdminTokens.spacingXs,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      AdminStatusBadge(
+                        label: 'Unavailable',
+                        icon: Icons.info_outline,
+                        tone: AdminStatusTone.warning,
+                      ),
+                      Text('No draft data releases are available.'),
+                    ],
+                  ),
+                ),
+              ],
+              if (_error != null) ...[
+                SizedBox(height: sectionGap),
+                AdminSurfaceCard(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(
+                        Icons.error_outline,
+                        color: Theme.of(context).colorScheme.error,
+                      ),
+                      const SizedBox(width: AdminTokens.spacingSm),
+                      Expanded(
+                        child: Text(
+                          _error!,
+                          style: TextStyle(
+                            color: Theme.of(context).colorScheme.error,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+              SizedBox(height: sectionGap),
+              Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: AdminPrimaryButton(
+                  label: _saving ? 'Saving...' : 'Save',
+                  icon: Icons.save_outlined,
+                  onPressed:
+                      _saving ||
+                          !_canEdit ||
+                          (lookups.draftReleases.isEmpty && item == null)
+                      ? null
+                      : _save,
                 ),
               ),
             ],
-            onChanged: _canEdit
-                ? (value) => setState(() => _foodGroupId = value)
-                : null,
           ),
-          if (item == null)
-            DropdownButtonFormField<int>(
-              initialValue: _releaseId,
-              decoration: const InputDecoration(
-                labelText: 'Draft data release',
-              ),
-              items: lookups.draftReleases
-                  .map(
-                    (release) => DropdownMenuItem<int>(
-                      value: release.dataReleaseId,
-                      child: Text(
-                        '${release.sourceName} • ${release.versionLabel}',
-                      ),
-                    ),
-                  )
-                  .toList(),
-              onChanged: (value) => setState(() => _releaseId = value),
-            )
-          else
-            InputDecorator(
-              decoration: const InputDecoration(labelText: 'Data release'),
-              child: Text('${item.dataReleaseVersion} • ${item.releaseStatus}'),
-            ),
-          TextFormField(
-            controller: _description,
-            enabled: _canEdit,
-            decoration: const InputDecoration(labelText: 'Description'),
-            maxLines: 3,
-          ),
-          SwitchListTile(
-            contentPadding: EdgeInsets.zero,
-            title: const Text('Active'),
-            value: _isActive,
-            onChanged: _canEdit
-                ? (value) => setState(() => _isActive = value)
-                : null,
-          ),
-          if (item == null && lookups.draftReleases.isEmpty)
-            const Text('No draft data releases are available.'),
-          const SizedBox(height: 16),
-          if (_error != null)
-            Text(_error!, style: const TextStyle(color: Colors.red)),
-          FilledButton(
-            onPressed:
-                _saving ||
-                    !_canEdit ||
-                    lookups.draftReleases.isEmpty && item == null
-                ? null
-                : _save,
-            child: Text(_saving ? 'Saving...' : 'Save'),
-          ),
-        ],
+        ),
       ),
     );
   }

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../config/localization/admin_strings.dart';
+import '../../config/theme/admin_tokens.dart';
+import '../../shared/widgets/admin/design_system.dart';
 
 class AdminNavigationShell extends StatelessWidget {
   const AdminNavigationShell({super.key});
@@ -18,14 +20,12 @@ class AdminNavigationShell extends StatelessWidget {
           final foundation = Center(
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 560),
-              child: Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(32),
-                  child: Text(
-                    AdminStrings.foundation(locale),
-                    textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.headlineSmall,
-                  ),
+              child: AdminSurfaceCard(
+                padding: const EdgeInsets.all(AdminTokens.spacingXl),
+                child: Text(
+                  AdminStrings.foundation(locale),
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.headlineSmall,
                 ),
               ),
             ),

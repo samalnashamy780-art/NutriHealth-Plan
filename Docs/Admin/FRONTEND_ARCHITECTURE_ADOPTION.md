@@ -1,6 +1,6 @@
 # Flutter Administration Architecture Adoption
 
-Status (2026-12-19): architecture adopted; implementation authorized and underway.
+Status (2026-12-20): architecture adopted; foundation and reference-data slices implemented.
 
 This document records the original architecture decision and its gates. The foundation and initial feature gates have since been approved and implemented; current runtime status is maintained in the bilingual project progress files.
 
@@ -56,3 +56,10 @@ The original planned sequence was:
 - Laravel authentication and corresponding reference-data endpoints are implemented; OpenAPI now documents authentication, measurement units, food groups, and dishes.
 - Flutter analysis and all 12 current Flutter tests pass. The latest recorded Laravel suite passes 60 tests / 298 assertions.
 - Live end-to-end verification is still pending. Recipe management, broader reference catalogs, and other planned modules remain future work.
+
+## Status update — 2026-12-20
+
+- The supplied theme template is adapted to the project's `config/theme` token set and `lib/shared/widgets/admin/` structure. `AdminApp` uses the shared light/dark Material 3 themes; the application shell uses the shared card component.
+- Theme tokens cover nutrition-oriented brand colors, surfaces, text, statuses, spacing, radii, and responsive breakpoints. Status badges retain both text and an icon, not color alone. No bundled font was included, so the app keeps platform font fallback.
+- Theme and editor tests cover Material 3 configuration, primary-color contrast in both brightness modes, status-badge content, and read-only food-item controls. The food-item editor uses the shared cards, section headings, status badges, and spacing. `flutter analyze` is clean and all 18 Flutter tests pass.
+- The adaptation source repository and commit are recorded in `frontend/admin/SOURCES.txt`. Backend layers and API contracts were not changed for this frontend foundation task.

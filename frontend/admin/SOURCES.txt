@@ -1,0 +1,8 @@
+The administration theme and shared design-system widgets are adapted from the
+user-supplied Certificate Studio template:
+
+Repository: https://github.com/Emran025/Certificate-Studio
+Source commit: cbf7ed1bdcede961cfabe97f4a4aceba1a43c42b
+
+The adaptation was authorized by the project owner and is tailored to the
+Nutrition Platform administration app.

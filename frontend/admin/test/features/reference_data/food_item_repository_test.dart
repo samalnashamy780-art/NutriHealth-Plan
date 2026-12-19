@@ -138,4 +138,41 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Food items'), findsOneWidget);
   });
+
+  testWidgets('non-draft food items render read-only editor controls', (
+    tester,
+  ) async {
+    final item = FoodItem(
+      foodItemId: 12,
+      foodCode: 'TEST-FOOD',
+      nameAr: 'عنصر اختباري',
+      nameEn: null,
+      foodGroupId: 4,
+      foodGroupNameAr: 'مجموعة اختبار',
+      description: null,
+      dataReleaseId: 7,
+      dataReleaseVersion: 'released-v1',
+      releaseStatus: 'published',
+      isActive: true,
+    );
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: FoodItemEditorScreen(
+          repository: FoodItemRepository(apiConsumer: FixtureApiConsumer()),
+          item: item,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Food item details'), findsOneWidget);
+    expect(find.text('Classification and release'), findsOneWidget);
+    expect(find.text('Read only'), findsOneWidget);
+
+    final foodGroupField = tester.widget<DropdownButtonFormField<int?>>(
+      find.byType(DropdownButtonFormField<int?>),
+    );
+    expect(foodGroupField.onChanged, isNull);
+  });
 }
