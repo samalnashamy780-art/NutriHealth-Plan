@@ -5,6 +5,7 @@ import '../../features/admin/auth/data/auth_repository.dart';
 import '../../features/admin/auth/presentation/login_screen.dart';
 import '../../features/admin/reference_data/data/measurement_unit_repository.dart';
 import '../../features/admin/reference_data/data/food_group_repository.dart';
+import '../../features/admin/reference_data/data/dish_repository.dart';
 import '../../features/admin/reference_data/domain/food_group.dart';
 import '../../features/admin/reference_data/domain/measurement_unit.dart';
 import '../../features/admin/reference_data/presentation/measurement_unit_editor_screen.dart';
@@ -12,6 +13,9 @@ import '../../features/admin/reference_data/presentation/measurement_unit_import
 import '../../features/admin/reference_data/presentation/measurement_units_screen.dart';
 import '../../features/admin/reference_data/presentation/food_group_editor_screen.dart';
 import '../../features/admin/reference_data/presentation/food_groups_screen.dart';
+import '../../features/admin/reference_data/presentation/dishes_screen.dart';
+import '../../features/admin/reference_data/presentation/dish_editor_screen.dart';
+import '../../features/admin/reference_data/domain/dish.dart';
 import 'admin_navigation_shell.dart';
 
 class AdminRouter {
@@ -46,6 +50,25 @@ class AdminRouter {
         path: '/food-groups',
         builder: (context, state) => FoodGroupsScreen(
           repository: FoodGroupRepository(apiConsumer: providers.apiConsumer),
+        ),
+      ),
+      GoRoute(
+        path: '/dishes',
+        builder: (context, state) => DishesScreen(
+          repository: DishRepository(apiConsumer: providers.apiConsumer),
+        ),
+      ),
+      GoRoute(
+        path: '/dishes/new',
+        builder: (context, state) => DishEditorScreen(
+          repository: DishRepository(apiConsumer: providers.apiConsumer),
+        ),
+      ),
+      GoRoute(
+        path: '/dishes/edit',
+        builder: (context, state) => DishEditorScreen(
+          repository: DishRepository(apiConsumer: providers.apiConsumer),
+          dish: state.extra as Dish?,
         ),
       ),
       GoRoute(
