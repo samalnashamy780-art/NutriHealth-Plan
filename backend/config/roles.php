@@ -14,4 +14,8 @@ return [
         'read' => ['data_editor', 'reviewer', 'administrator'],
         'write' => ['data_editor', 'administrator'],
     ],
+    'food_items' => [
+        'read' => ['data_editor', 'reviewer', 'administrator'],
+        'write' => ['data_editor', 'administrator'],
+    ],
 ];

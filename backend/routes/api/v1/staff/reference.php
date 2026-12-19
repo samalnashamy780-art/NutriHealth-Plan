@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\DishController;
 use App\Http\Controllers\Api\FoodGroupController;
+use App\Http\Controllers\Api\FoodItemController;
 use App\Http\Controllers\Api\MeasurementUnitController;
 use Illuminate\Support\Facades\Route;
 
@@ -45,3 +46,17 @@ Route::patch('reference/dishes/{dish_id}', [DishController::class, 'update'])
     ->middleware("role:{$dishWriteRoles}");
 Route::delete('reference/dishes/{dish_id}', [DishController::class, 'destroy'])
     ->middleware("role:{$dishWriteRoles}");
+
+$foodItemReadRoles = implode(',', config('roles.food_items.read'));
+$foodItemWriteRoles = implode(',', config('roles.food_items.write'));
+
+Route::get('reference/food-items/lookups', [FoodItemController::class, 'lookups'])
+    ->middleware("role:{$foodItemReadRoles}");
+Route::get('reference/food-items', [FoodItemController::class, 'index'])
+    ->middleware("role:{$foodItemReadRoles}");
+Route::get('reference/food-items/{food_item_id}', [FoodItemController::class, 'show'])
+    ->middleware("role:{$foodItemReadRoles}");
+Route::post('reference/food-items', [FoodItemController::class, 'store'])
+    ->middleware("role:{$foodItemWriteRoles}");
+Route::patch('reference/food-items/{food_item_id}', [FoodItemController::class, 'update'])
+    ->middleware("role:{$foodItemWriteRoles}");

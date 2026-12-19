@@ -4,7 +4,7 @@ info:
   version: 0.1.0
   description: |
     Contract for the implemented authentication and staff reference-data endpoints:
-    measurement units, food groups, and dishes. Values use snake_case.
+    measurement units, food groups, dishes, and food items. Values use snake_case.
 servers:
   - url: /api/v1
 tags:
@@ -16,6 +16,8 @@ tags:
     description: Hierarchical food-group catalog
   - name: Dishes
     description: Dish catalog and read-only rating aggregates
+  - name: Food Items
+    description: Food item catalog within draft data releases
 security:
   - sanctum: []
 paths:
@@ -435,6 +437,142 @@ paths:
           $ref: '#/components/responses/NotFound'
         '409':
           $ref: '#/components/responses/Conflict'
+  /staff/reference/food-items/lookups:
+    get:
+      tags: [Food Items]
+      operationId: getFoodItemLookups
+      summary: Get food-group and draft-release options
+      responses:
+        '200':
+          description: Food groups and draft releases available for food-item forms
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FoodItemLookupsResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /staff/reference/food-items:
+    get:
+      tags: [Food Items]
+      operationId: listFoodItems
+      summary: List food items
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PerPage'
+        - name: search
+          in: query
+          schema:
+            type: string
+            maxLength: 200
+        - name: food_group_id
+          in: query
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+        - name: data_release_id
+          in: query
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+        - name: is_active
+          in: query
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: Paginated food items
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FoodItemPage'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/Validation'
+    post:
+      tags: [Food Items]
+      operationId: createFoodItem
+      summary: Create a food item in a draft release
+      description: >
+        Write access is limited to data editors and administrators. The selected
+        data release must be in draft status.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FoodItemCreate'
+      responses:
+        '201':
+          description: Food item created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FoodItemResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/Validation'
+  /staff/reference/food-items/{food_item_id}:
+    parameters:
+      - $ref: '#/components/parameters/FoodItemId'
+    get:
+      tags: [Food Items]
+      operationId: getFoodItem
+      summary: Get a food item
+      responses:
+        '200':
+          description: Food item with its group and data-release metadata
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FoodItemResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      tags: [Food Items]
+      operationId: updateFoodItem
+      summary: Update a food item in its draft release
+      description: >
+        Only food items whose release is still draft may be changed.
+        data_release_id is immutable and is rejected if supplied. Set is_active
+        to false to deactivate an item without breaking its nutrient, portion,
+        allergen, or recipe-ingredient references.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FoodItemUpdate'
+      responses:
+        '200':
+          description: Food item updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FoodItemResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
 components:
   securitySchemes:
     sanctum:
@@ -460,6 +598,14 @@ components:
         minimum: 1
     DishId:
       name: dish_id
+      in: path
+      required: true
+      schema:
+        type: integer
+        format: int64
+        minimum: 1
+    FoodItemId:
+      name: food_item_id
       in: path
       required: true
       schema:
@@ -969,6 +1115,191 @@ components:
           type: integer
         last_page:
           type: integer
+    FoodItemCreate:
+      type: object
+      required: [name_ar, data_release_id]
+      properties:
+        food_code:
+          type: string
+          nullable: true
+          maxLength: 100
+        name_ar:
+          type: string
+          minLength: 1
+          maxLength: 200
+        name_en:
+          type: string
+          nullable: true
+          maxLength: 200
+        food_group_id:
+          type: integer
+          format: int64
+          nullable: true
+        description:
+          type: string
+          nullable: true
+        data_release_id:
+          type: integer
+          format: int64
+          minimum: 1
+          description: Must identify an existing draft data release.
+        is_active:
+          type: boolean
+          default: true
+    FoodItemUpdate:
+      type: object
+      properties:
+        food_code:
+          type: string
+          nullable: true
+          maxLength: 100
+        name_ar:
+          type: string
+          minLength: 1
+          maxLength: 200
+        name_en:
+          type: string
+          nullable: true
+          maxLength: 200
+        food_group_id:
+          type: integer
+          format: int64
+          nullable: true
+        description:
+          type: string
+          nullable: true
+        is_active:
+          type: boolean
+    FoodItem:
+      type: object
+      required:
+        - food_item_id
+        - food_code
+        - name_ar
+        - name_en
+        - food_group_id
+        - food_group
+        - description
+        - data_release_id
+        - data_release
+        - is_active
+        - created_at
+        - updated_at
+      properties:
+        food_item_id:
+          type: integer
+          format: int64
+        food_code:
+          type: string
+          nullable: true
+        name_ar:
+          type: string
+        name_en:
+          type: string
+          nullable: true
+        food_group_id:
+          type: integer
+          format: int64
+          nullable: true
+        food_group:
+          type: object
+          allOf:
+            - $ref: '#/components/schemas/FoodGroupSummary'
+          nullable: true
+          readOnly: true
+        description:
+          type: string
+          nullable: true
+        data_release_id:
+          type: integer
+          format: int64
+        data_release:
+          $ref: '#/components/schemas/DataReleaseSummary'
+          readOnly: true
+        is_active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    FoodGroupSummary:
+      type: object
+      required: [food_group_id, name_ar, name_en]
+      properties:
+        food_group_id:
+          type: integer
+          format: int64
+        name_ar:
+          type: string
+        name_en:
+          type: string
+          nullable: true
+    DataReleaseSummary:
+      type: object
+      required: [data_release_id, version_label, release_status]
+      properties:
+        data_release_id:
+          type: integer
+          format: int64
+        version_label:
+          type: string
+        release_status:
+          type: string
+          enum: [draft, in_review, approved, published, rejected, archived]
+    FoodItemResponse:
+      type: object
+      required: [data]
+      properties:
+        data:
+          $ref: '#/components/schemas/FoodItem'
+    FoodItemPage:
+      type: object
+      required: [data, meta]
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/FoodItem'
+        meta:
+          $ref: '#/components/schemas/PageMeta'
+    FoodItemLookupsResponse:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: object
+          required: [food_groups, draft_releases]
+          properties:
+            food_groups:
+              type: array
+              items:
+                $ref: '#/components/schemas/FoodGroup'
+            draft_releases:
+              type: array
+              items:
+                type: object
+                required:
+                  - data_release_id
+                  - version_label
+                  - imported_at
+                  - source_code
+                  - source_name
+                properties:
+                  data_release_id:
+                    type: integer
+                    format: int64
+                  version_label:
+                    type: string
+                  imported_at:
+                    type: string
+                    format: date-time
+                  source_code:
+                    type: string
+                    nullable: true
+                  source_name:
+                    type: string
     Error:
       type: object
       required: [message]
@@ -986,10 +1317,14 @@ components:
         - $ref: '#/components/schemas/Error'
         - type: object
           required: [code]
+          description: >
+            food_group_has_children prevents deleting a non-leaf group;
+            dish_has_recipes prevents deleting a referenced dish;
+            food_item_release_not_draft prevents changing a food item outside a draft release.
           properties:
             code:
               type: string
-              enum: [food_group_has_children, dish_has_recipes]
+              enum: [food_group_has_children, dish_has_recipes, food_item_release_not_draft]
     ValidationError:
       type: object
       required: [message, errors]

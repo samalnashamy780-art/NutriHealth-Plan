@@ -1,15 +1,15 @@
 # Nutrition Platform - Project Progress
 
-Last updated: 2026-12-19
+Last updated: 2026-12-20
 
 ## Current Status
 
 - Overall: database foundation, Sanctum authentication, and several backend-to-Flutter reference-data slices are implemented
 - Database: schema integrity and Laravel JSON validation stages are complete; the guarded synthetic development dataset was verified in the separate `nutrition_platform_test` database on 2026-12-18. It is not authoritative reference data
-- Laravel backend: Laravel 13.46.0; Sanctum login/logout/account, role enforcement, measurement-unit list/create/update/CSV import, food-group CRUD, and dish CRUD are implemented
-- Flutter desktop application: Flutter 3.41.7 / Dart 3.11.5; foundation, login/session, and measurement-unit, food-group, and dish screens/repositories are implemented
+- Laravel backend: Laravel 13.46.0; Sanctum login/logout/account, role enforcement, measurement-unit list/create/update/CSV import, food-group CRUD, dish CRUD, and draft-release food-item management are implemented
+- Flutter desktop application: Flutter 3.41.7 / Dart 3.11.5; foundation, login/session, and measurement-unit, food-group, dish, and food-item screens/repositories are implemented
 - Cross-layer integration: repositories and API endpoints exist for implemented slices; live end-to-end verification against the local API/database remains outstanding
-- Latest recorded checks for the current implementation: Laravel 60 tests / 298 assertions; Flutter `analyze` clean and 12 tests passing. The current shell cannot rerun Laravel because PHP is not on `PATH`
+- Latest checks for the food-item slice: Laravel 4 focused tests / 22 assertions; Flutter `analyze` clean and all 15 tests passing. Laravel used the standalone PHP 8.5.13 runtime and the dedicated `nutrition_platform_test` database
 
 ## Source and Architecture Baseline
 
@@ -64,7 +64,7 @@ All phases require implementation, focused tests, and integration verification.
 | P2 | Laravel foundation: configuration, auth, roles, policies | done | Sanctum login/logout/account and role middleware/configuration are implemented; feature-specific authorization is present for the current reference-data routes | Covered by the latest recorded Laravel suite (60 tests / 298 assertions) | Authentication and reference-data endpoints use the migrated MariaDB schema; live end-to-end verification from Flutter remains pending | Staff account administration beyond authentication is not implemented. Follow `Docs/PROJECT_TREE.md` incrementally |
 | P3 | Reference data: units, sources, groups, nutrients, allergens | in_progress | Measurement units support list/create/update and CSV import; food groups have CRUD. Sources, nutrients, and allergens still need feature slices | Focused unit and food-group API tests are included in the latest recorded suite | Flutter repositories/screens exist for units and food groups; live API-to-UI verification remains outstanding | No authoritative reference dataset has been supplied. Add coverage for deleting a group referenced by a food item and assert nested tree structure; the current tests only cover child-group deletion and root count |
 | P4 | Health profiles and observations | not_started | - | - | - | - |
-| P5 | Food catalog, portions, and nutrient values | not_started | - | - | - | - |
+| P5 | Food catalog, portions, and nutrient values | in_progress | Food-item list/read/create/update endpoints and Flutter list/editor are implemented; writes are limited to draft releases and deletion is avoided | 4 focused Laravel tests / 22 assertions; Flutter analysis is clean and all 15 tests pass | API and Flutter components exist; live API-to-UI verification remains outstanding | Portions, nutrient values, allergens, and recipes remain future slices |
 | P6 | Dish and recipe catalog | in_progress | Dish CRUD, read-only rating aggregates, and recipe-reference deletion protection are implemented. Recipe management is not implemented | Focused dish API tests are included in the latest recorded suite | Flutter dish repository/screens are implemented; live API-to-UI verification remains outstanding | Recipe governance/versioning remains future work |
 | P7 | Governance: releases, review, publication, and audit | not_started | - | - | - | - |
 | P8 | Criteria and nutrition rules catalog | not_started | - | - | - | - |
@@ -73,10 +73,10 @@ All phases require implementation, focused tests, and integration verification.
 | P11 | Synchronization API contracts | not_started | - | - | - | Mobile is out of implementation scope |
 | P12 | Flutter desktop foundation | done | Standalone `frontend/admin/` app, bootstrap, routing/shell, themes, English/Arabic localization, dependency composition, API/network/session contracts, and secure token storage are implemented | Latest check: `flutter analyze` clean; 12 Flutter tests pass | Shared API consumer is configured through `API_BASE_URL`; live end-to-end verification remains outstanding | Windows native build/package verification is deferred until the Visual Studio C++ workload is installed, as requested |
 | P13 | Desktop identity and staff administration | in_progress | Login/session flow is implemented; staff account management is not | Auth repository tests pass in the latest Flutter test run; backend auth tests are in the latest recorded Laravel suite | Flutter auth repository calls the Laravel auth routes; live API verification remains outstanding | Do not treat login as completion of staff administration |
-| P14 | Desktop food and recipe management | in_progress | Food-group and dish management screens/repositories are implemented; food-item and recipe management are not | Latest Flutter suite includes food-group and dish repository coverage | Backed by existing Laravel endpoints; live API-to-UI verification remains outstanding | Expand only after the next feature slice is explicitly selected |
+| P14 | Desktop food and recipe management | in_progress | Food-group, dish, and food-item screens/repositories are implemented; food-item editor uses draft-release lookups and refreshes the list after save | Flutter `analyze` is clean; all 15 Flutter tests pass, including food-item repository and navigation coverage | Backed by Laravel endpoints; live API-to-UI verification remains outstanding | Recipe management remains future work |
 | P15 | Desktop criteria and governance workflows | not_started | - | - | - | - |
 | P16 | Desktop review, publication, and audit workflows | not_started | - | - | - | - |
-| P17 | End-to-end integration and release verification | in_progress | Backend endpoints and Flutter repositories/screens exist for authentication and current reference-data slices | Component/feature tests pass at their recorded levels; a live cross-layer test has not been run | Pending local API/Flutter connection and end-to-end verification; current environment could not inspect the database safely because its configured `.env` target was not the approved test database | Keep integration status open until real request/response flow is verified |
+| P17 | End-to-end integration and release verification | in_progress | Backend endpoints and Flutter repositories/screens exist for authentication and current reference-data slices | Component/feature tests pass at their recorded levels; a live cross-layer test has not been run | Pending live local API/Flutter connection and end-to-end verification; targeted Laravel tests use an explicit test-database override | Keep integration status open until real request/response flow is verified |
 
 Status values: `not_started`, `in_progress`, `implementation_done`, `testing`, `integrating`, `blocked`, `done`.
 
@@ -94,12 +94,20 @@ These inputs do not block the repository study or planning work.
 ## Decisions Pending
 
 1. Select the cloud database provider/version and define database provisioning.
-2. Select the next vertical feature slice; measurement units, food groups, and dishes are already implemented and tested.
+2. Select the next vertical feature slice; measurement units, food groups, dishes, and draft-release food-item management are implemented and tested.
 3. Perform live end-to-end API/Flutter verification for the implemented slices.
 4. Confirm the Windows release target and install the deferred Visual Studio C++ workload before native packaging.
 5. Define publication/snapshot and synchronization contracts when those phases are selected.
 
 ## Work Log
+
+### 2026-12-20
+
+- Implemented the food-item reference-data slice across Laravel, Flutter, and OpenAPI: paginated/searchable listing, details, lookup options for food groups and draft releases, creation in draft releases only, and updates only while the release remains draft. `data_release_id` is immutable; records are deactivated rather than deleted.
+- Added Flutter list/editor screens, draft-release selection, edit-state handling, safe push/pop navigation, and list refresh after successful saves. Updated the staff route notes and OpenAPI contract.
+- Focused Laravel tests pass (4 tests, 22 assertions). They use `DatabaseTransactions` against `nutrition_platform_test`; the `food_items` row count was 0 before and after. The application database and supplied SQL file were not used or changed.
+- Flutter `analyze` reports no issues and the complete suite passes (15 tests). Pint passes for changed PHP files; PHP lint and route-list verification pass. OpenAPI reference targets and `operationId` uniqueness pass structural checks; no full YAML/OpenAPI parser is installed.
+- The existing XAMPP MariaDB process was started for the Laravel checks and is currently running. Live Flutter-to-API end-to-end verification remains outstanding. No commit or push was made.
 
 ### 2026-12-19
 

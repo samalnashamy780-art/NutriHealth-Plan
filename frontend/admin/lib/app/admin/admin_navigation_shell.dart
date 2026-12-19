@@ -48,6 +48,8 @@ class AdminNavigationShell extends StatelessWidget {
                   } else if (index == 3) {
                     context.go('/dishes');
                   } else if (index == 4) {
+                    context.go('/food-items');
+                  } else if (index == 5) {
                     context.go('/login');
                   } else {
                     context.go('/');
@@ -69,6 +71,10 @@ class AdminNavigationShell extends StatelessWidget {
                   NavigationRailDestination(
                     icon: const Icon(Icons.restaurant_outlined),
                     label: const Text('Dishes'),
+                  ),
+                  NavigationRailDestination(
+                    icon: const Icon(Icons.lunch_dining_outlined),
+                    label: const Text('Food items'),
                   ),
                   NavigationRailDestination(
                     icon: const Icon(Icons.login),
