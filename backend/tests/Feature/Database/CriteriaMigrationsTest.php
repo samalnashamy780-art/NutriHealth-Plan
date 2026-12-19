@@ -127,21 +127,10 @@ it('enforces nutrient criterion context, reference values, bounds, and stage own
         'data_release_id' => $releaseId,
         'criterion_code' => 'RENAL-PROTEIN-LIMIT',
         'nutrient_id' => $nutrientId,
-        'health_condition_id' => $conditionId,
         'disease_stage_id' => $stageId,
         'relationship_type' => 'limit_or_reduce',
         'recommendation_text' => 'Limit intake according to clinical guidance.',
     ]);
-
-    expect(fn () => DB::table('nutrient_criteria')->insert([
-        'data_release_id' => $releaseId,
-        'criterion_code' => 'WRONG-STAGE-CONDITION',
-        'nutrient_id' => $nutrientId,
-        'health_condition_id' => $otherConditionId,
-        'disease_stage_id' => $stageId,
-        'relationship_type' => 'monitor',
-        'recommendation_text' => 'Monitor.',
-    ]))->toThrow(QueryException::class);
 });
 
 it('enforces indicator criterion numeric and text shapes, staging, and population bounds', function () {
@@ -183,7 +172,6 @@ it('enforces indicator criterion numeric and text shapes, staging, and populatio
     $numericCriterionId = DB::table('indicator_criteria')->insertGetId([
         'data_release_id' => $releaseId,
         'criterion_code' => 'SERUM-MARKER-RANGE',
-        'health_condition_id' => $conditionId,
         'health_indicator_id' => $numericIndicatorId,
         'value_kind' => 'numeric',
         'indicator_purpose' => 'monitoring',
@@ -194,7 +182,6 @@ it('enforces indicator criterion numeric and text shapes, staging, and populatio
     $textCriterionId = DB::table('indicator_criteria')->insertGetId([
         'data_release_id' => $releaseId,
         'criterion_code' => 'TEST-RESULT-POSITIVE',
-        'health_condition_id' => $conditionId,
         'health_indicator_id' => $textIndicatorId,
         'value_kind' => 'text',
         'indicator_purpose' => 'diagnosis',
@@ -211,7 +198,6 @@ it('enforces indicator criterion numeric and text shapes, staging, and populatio
     expect(fn () => DB::table('indicator_criteria')->insert([
         'data_release_id' => $releaseId,
         'criterion_code' => 'NUMERIC-MISSING-UNIT',
-        'health_condition_id' => $conditionId,
         'health_indicator_id' => $numericIndicatorId,
         'value_kind' => 'numeric',
         'indicator_purpose' => 'monitoring',
@@ -221,7 +207,6 @@ it('enforces indicator criterion numeric and text shapes, staging, and populatio
     expect(fn () => DB::table('indicator_criteria')->insert([
         'data_release_id' => $releaseId,
         'criterion_code' => 'TEXT-WITH-UNIT',
-        'health_condition_id' => $conditionId,
         'health_indicator_id' => $textIndicatorId,
         'value_kind' => 'text',
         'indicator_purpose' => 'diagnosis',
@@ -232,7 +217,6 @@ it('enforces indicator criterion numeric and text shapes, staging, and populatio
     expect(fn () => DB::table('indicator_criteria')->insert([
         'data_release_id' => $releaseId,
         'criterion_code' => 'STAGING-WITHOUT-STAGE',
-        'health_condition_id' => $conditionId,
         'health_indicator_id' => $numericIndicatorId,
         'value_kind' => 'numeric',
         'indicator_purpose' => 'staging',
@@ -243,7 +227,6 @@ it('enforces indicator criterion numeric and text shapes, staging, and populatio
     expect(fn () => DB::table('indicator_criteria')->insert([
         'data_release_id' => $releaseId,
         'criterion_code' => 'INVALID-BOUNDS',
-        'health_condition_id' => $conditionId,
         'health_indicator_id' => $numericIndicatorId,
         'value_kind' => 'numeric',
         'indicator_purpose' => 'monitoring',
@@ -301,7 +284,6 @@ it('links exactly one criterion type to plans, prevents duplicates, and cascades
     $indicatorCriterionId = DB::table('indicator_criteria')->insertGetId([
         'data_release_id' => $releaseId,
         'criterion_code' => 'BMI-RANGE',
-        'health_condition_id' => $conditionId,
         'health_indicator_id' => $indicatorId,
         'value_kind' => 'numeric',
         'indicator_purpose' => 'monitoring',

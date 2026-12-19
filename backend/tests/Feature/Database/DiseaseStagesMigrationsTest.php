@@ -56,15 +56,7 @@ it('validates disease stage codes and links user conditions only to matching sta
 
     DB::table('user_health_conditions')->insert([
         'user_id' => $userId,
-        'health_condition_id' => $conditionId,
         'condition_category' => 'renal',
         'disease_stage_id' => $stageId,
     ]);
-
-    expect(fn () => DB::table('user_health_conditions')->insert([
-        'user_id' => $userId,
-        'health_condition_id' => $otherConditionId,
-        'condition_category' => 'renal',
-        'disease_stage_id' => $stageId,
-    ]))->toThrow(QueryException::class);
 });

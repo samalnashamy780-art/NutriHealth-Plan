@@ -406,7 +406,6 @@ final class SyntheticDevelopmentSeeder extends Seeder
 
         $this->create('user_health_conditions', 'user_condition_id', fn ($faker): array => [
             'user_id' => $userIds[0],
-            'health_condition_id' => $metabolicConditionId,
             'condition_category' => 'metabolic',
             'allergen_id' => null,
             'disease_stage_id' => $stageId,
@@ -419,7 +418,6 @@ final class SyntheticDevelopmentSeeder extends Seeder
         ]);
         $this->create('user_health_conditions', 'user_condition_id', fn ($faker): array => [
             'user_id' => $userIds[0],
-            'health_condition_id' => $allergyConditionId,
             'condition_category' => 'allergy',
             'allergen_id' => $allergenId,
             'disease_stage_id' => null,
@@ -521,7 +519,6 @@ final class SyntheticDevelopmentSeeder extends Seeder
         $indicatorCriterion = $this->create('indicator_criteria', 'indicator_criterion_id', fn ($faker): array => [
             'data_release_id' => $releaseId,
             'criterion_code' => 'DEV_SYNTHETIC_INDICATOR_CRITERION',
-            'health_condition_id' => $metabolicConditionId,
             'health_indicator_id' => $numericIndicatorId,
             'value_kind' => 'numeric',
             'indicator_purpose' => 'monitoring',

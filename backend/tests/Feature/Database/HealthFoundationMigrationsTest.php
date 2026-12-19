@@ -96,40 +96,29 @@ it('enforces user condition category, allergy, and uniqueness rules', function (
 
     DB::table('user_health_conditions')->insert([
         'user_id' => $userId,
-        'health_condition_id' => $conditionId,
         'condition_category' => 'metabolic',
     ]);
-
-    expect(fn () => DB::table('user_health_conditions')->insert([
-        'user_id' => $userId,
-        'health_condition_id' => $conditionId,
-        'condition_category' => 'metabolic',
-    ]))->toThrow(QueryException::class);
 
     DB::table('user_health_conditions')->insert([
         'user_id' => $userId,
-        'health_condition_id' => $allergyConditionId,
         'condition_category' => 'allergy',
         'allergen_id' => $allergenId,
     ]);
 
     expect(fn () => DB::table('user_health_conditions')->insert([
         'user_id' => $userId,
-        'health_condition_id' => $allergyConditionId,
         'condition_category' => 'allergy',
         'allergen_id' => $allergenId,
     ]))->toThrow(QueryException::class);
 
     expect(fn () => DB::table('user_health_conditions')->insert([
         'user_id' => $userId,
-        'health_condition_id' => $conditionId,
         'condition_category' => 'allergy',
         'allergen_id' => $allergenId,
     ]))->toThrow(QueryException::class);
 
     expect(fn () => DB::table('user_health_conditions')->insert([
         'user_id' => $userId,
-        'health_condition_id' => $allergyConditionId,
         'condition_category' => 'allergy',
     ]))->toThrow(QueryException::class);
 });
@@ -140,13 +129,8 @@ it('enforces user condition status and date consistency', function () {
         'email' => 'condition-status@example.test',
         'password_hash' => 'not-a-real-password-hash',
     ], 'user_id');
-    $conditionId = DB::table('health_conditions')->insertGetId([
-        'name_ar' => 'Condition',
-    ], 'health_condition_id');
-
     $condition = [
         'user_id' => $userId,
-        'health_condition_id' => $conditionId,
         'condition_category' => 'other',
     ];
 

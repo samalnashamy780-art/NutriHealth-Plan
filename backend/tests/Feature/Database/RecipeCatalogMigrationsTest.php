@@ -21,7 +21,16 @@ it('creates dishes and versioned recipes with valid yields and release lineage',
     $dishId = DB::table('dishes')->insertGetId([
         'dish_code' => 'RICE-DISH',
         'name_ar' => 'طبق أرز',
+        'rating_count' => 2,
+        'rating_sum' => 9,
     ], 'dish_id');
+    expect(DB::table('dishes')->where('dish_id', $dishId)->value('rating_sum'))->toBe(9);
+    expect(fn () => DB::table('dishes')->insert([
+        'dish_code' => 'INVALID-RATING',
+        'name_ar' => 'طبق تقييم غير صالح',
+        'rating_count' => 2,
+        'rating_sum' => 11,
+    ]))->toThrow(QueryException::class);
     $sourceId = DB::table('data_sources')->insertGetId([
         'source_name' => 'Recipe source',
         'source_code' => 'RECIPE-SOURCE',

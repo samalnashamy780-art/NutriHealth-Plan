@@ -141,12 +141,9 @@ CREATE TABLE IF NOT EXISTS user_health_conditions (
     user_condition_id  BIGINT AUTO_INCREMENT PRIMARY KEY,
     user_id            BIGINT NOT NULL,
     FOREIGN KEY (user_id) REFERENCES app_users(user_id) ON DELETE CASCADE,
-    health_condition_id BIGINT NOT NULL,
-    condition_category VARCHAR(24) NOT NULL,   -- copied from health_conditions; enforced by the composite FK
-    FOREIGN KEY (health_condition_id, condition_category)
-        REFERENCES health_conditions(health_condition_id, condition_category),
+    condition_category VARCHAR(24) NOT NULL,
     allergen_id        BIGINT,                 -- non-NULL exactly when condition_category = 'allergy'
-    disease_stage_id   BIGINT,                 -- current clinical stage; composite FK added after disease_stages
+    disease_stage_id   BIGINT,
     condition_status   VARCHAR(20) NOT NULL DEFAULT 'current'
                        CHECK (condition_status IN ('current','historical','suspected','resolved')),
     -- date of diagnosis; must be NULL for a 'suspected' condition.
@@ -160,11 +157,6 @@ CREATE TABLE IF NOT EXISTS user_health_conditions (
     FOREIGN KEY (recorded_by) REFERENCES app_users(user_id),
     created_at         DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at         DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    -- Uniqueness key for non-allergy records: the condition id; NULL for allergy records
-    -- (they are made unique per allergen by ux_user_health_conditions_user_allergen below).
-    condition_key      BIGINT GENERATED ALWAYS AS
-                       (CASE WHEN allergen_id IS NULL THEN health_condition_id END) STORED,
-    UNIQUE (user_id, condition_key),
     CONSTRAINT uhc_dates_order CHECK (resolved_on IS NULL OR diagnosed_on IS NULL OR resolved_on >= diagnosed_on),
     CONSTRAINT uhc_resolved_consistency CHECK (
         (condition_status IN ('current','suspected') AND resolved_on IS NULL)
@@ -339,8 +331,16 @@ CREATE TABLE IF NOT EXISTS dishes (
     name_en            VARCHAR(180),
     description        TEXT,
     is_active          BOOLEAN NOT NULL DEFAULT TRUE,
+    rating_count       BIGINT UNSIGNED NOT NULL DEFAULT 0,
+    rating_sum         BIGINT UNSIGNED NOT NULL DEFAULT 0,
     created_at         DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    updated_at         DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+    updated_at         DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    CONSTRAINT dishes_rating_range CHECK (
+        (rating_count = 0 AND rating_sum = 0)
+        OR (rating_count > 0
+            AND rating_sum >= rating_count
+            AND rating_sum <= rating_count * 5)
+    )
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS recipes (
@@ -595,11 +595,11 @@ CREATE TABLE IF NOT EXISTS disease_stages (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE INDEX ix_user_health_conditions_stage
-    ON user_health_conditions(disease_stage_id, health_condition_id);
+    ON user_health_conditions(disease_stage_id);
 ALTER TABLE user_health_conditions
-    ADD CONSTRAINT fk_user_health_conditions_stage
-    FOREIGN KEY (disease_stage_id, health_condition_id)
-    REFERENCES disease_stages(disease_stage_id, health_condition_id);
+    ADD CONSTRAINT fk_user_health_conditions_stage_direct
+    FOREIGN KEY (disease_stage_id)
+    REFERENCES disease_stages(disease_stage_id);
 
 CREATE TABLE IF NOT EXISTS nutrient_criteria (
     nutrient_criterion_id BIGINT AUTO_INCREMENT PRIMARY KEY,
@@ -610,11 +610,8 @@ CREATE TABLE IF NOT EXISTS nutrient_criteria (
     nutrient_id       BIGINT NOT NULL,
     FOREIGN KEY (nutrient_id) REFERENCES nutrients(nutrient_id),
 
-    health_condition_id BIGINT,
-    FOREIGN KEY (health_condition_id) REFERENCES health_conditions(health_condition_id),
     disease_stage_id  BIGINT,
-    FOREIGN KEY (disease_stage_id, health_condition_id)
-        REFERENCES disease_stages(disease_stage_id, health_condition_id),
+    FOREIGN KEY (disease_stage_id) REFERENCES disease_stages(disease_stage_id),
 
     intake_reference_type VARCHAR(20)
                       CHECK (intake_reference_type IN ('ear','rda','ai','ul','amdr',
@@ -667,20 +664,17 @@ CREATE TABLE IF NOT EXISTS nutrient_criteria (
     -- The same criterion_code may exist in several releases (new version = new release).
     UNIQUE (data_release_id, criterion_code),
 
-    CONSTRAINT nc_stage_needs_condition CHECK (disease_stage_id IS NULL OR health_condition_id IS NOT NULL),
     CONSTRAINT nc_context_shape CHECK (
-        (health_condition_id IS NULL AND relationship_type IS NULL AND intake_reference_type IS NOT NULL)
-        OR
-        (health_condition_id IS NOT NULL AND (relationship_type IS NOT NULL OR review_status = 'draft'))
+        (relationship_type IS NULL AND intake_reference_type IS NOT NULL)
+        OR (relationship_type IS NOT NULL OR review_status = 'draft')
     ),
     CONSTRAINT nc_population_has_value CHECK (
-        health_condition_id IS NOT NULL
+        relationship_type IS NOT NULL
         OR value_min IS NOT NULL OR target_value IS NOT NULL
         OR value_max IS NOT NULL OR upper_limit_value IS NOT NULL
     ),
     CONSTRAINT nc_guidance_has_content CHECK (
-        health_condition_id IS NULL
-        OR relationship_type IN ('no_specific_recommendation','insufficient_or_conflicting_evidence')
+        relationship_type IN ('no_specific_recommendation','insufficient_or_conflicting_evidence')
         OR recommendation_text IS NOT NULL
         OR value_min IS NOT NULL OR target_value IS NOT NULL
         OR value_max IS NOT NULL OR upper_limit_value IS NOT NULL
@@ -727,12 +721,10 @@ CREATE TABLE IF NOT EXISTS nutrient_criteria (
         }', applicability_conditions)
     )
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-CREATE INDEX ix_nutrient_criteria_condition
-    ON nutrient_criteria(health_condition_id, disease_stage_id, review_status);
-CREATE INDEX ix_nutrient_criteria_stage_fk
-    ON nutrient_criteria(disease_stage_id, health_condition_id);
+CREATE INDEX ix_nutrient_criteria_stage
+    ON nutrient_criteria(disease_stage_id, review_status);
 CREATE INDEX ix_nutrient_criteria_nutrient
-    ON nutrient_criteria(nutrient_id, health_condition_id);
+    ON nutrient_criteria(nutrient_id);
 
 CREATE TABLE IF NOT EXISTS indicator_criteria (
     indicator_criterion_id BIGINT AUTO_INCREMENT PRIMARY KEY,
@@ -741,11 +733,8 @@ CREATE TABLE IF NOT EXISTS indicator_criteria (
     -- stable identifier of the criterion within its source; the same code appears again in a newer release.
     criterion_code    VARCHAR(100) NOT NULL,
 
-    health_condition_id BIGINT NOT NULL,
-    FOREIGN KEY (health_condition_id) REFERENCES health_conditions(health_condition_id),
     disease_stage_id  BIGINT,
-    FOREIGN KEY (disease_stage_id, health_condition_id)
-        REFERENCES disease_stages(disease_stage_id, health_condition_id),
+    FOREIGN KEY (disease_stage_id) REFERENCES disease_stages(disease_stage_id),
 
     health_indicator_id BIGINT NOT NULL,
     value_kind        VARCHAR(12) NOT NULL CHECK (value_kind IN ('numeric','text')),
@@ -808,10 +797,8 @@ CREATE TABLE IF NOT EXISTS indicator_criteria (
     CONSTRAINT ic_state_implies_female CHECK (physiological_state IS NULL OR sex IS NULL OR sex = 'female'),
     CONSTRAINT ic_age_order CHECK (age_max_months IS NULL OR age_min_months IS NULL OR age_max_months >= age_min_months)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-CREATE INDEX ix_indicator_criteria_condition
-    ON indicator_criteria(health_condition_id, disease_stage_id, review_status);
-CREATE INDEX ix_indicator_criteria_stage_fk
-    ON indicator_criteria(disease_stage_id, health_condition_id);
+CREATE INDEX ix_indicator_criteria_stage
+    ON indicator_criteria(disease_stage_id, review_status);
 CREATE INDEX ix_indicator_criteria_indicator
     ON indicator_criteria(health_indicator_id, value_kind, indicator_purpose);
 
