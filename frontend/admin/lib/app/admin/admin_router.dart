@@ -10,6 +10,7 @@ import '../../features/admin/reference_data/data/food_item_repository.dart';
 import '../../features/admin/reference_data/data/nutrient_repository.dart';
 import '../../features/admin/reference_data/data/data_source_repository.dart';
 import '../../features/admin/reference_data/data/data_release_repository.dart';
+import '../../features/admin/reference_data/data/allergen_repository.dart';
 import '../../features/admin/reference_data/domain/food_group.dart';
 import '../../features/admin/reference_data/domain/measurement_unit.dart';
 import '../../features/admin/reference_data/presentation/measurement_unit_editor_screen.dart';
@@ -27,12 +28,15 @@ import '../../features/admin/reference_data/presentation/data_sources_screen.dar
 import '../../features/admin/reference_data/presentation/data_source_editor_screen.dart';
 import '../../features/admin/reference_data/presentation/data_releases_screen.dart';
 import '../../features/admin/reference_data/presentation/data_release_editor_screen.dart';
+import '../../features/admin/reference_data/presentation/allergens_screen.dart';
+import '../../features/admin/reference_data/presentation/allergen_editor_screen.dart';
 import '../../features/admin/governance/data/audit_event_repository.dart';
 import '../../features/admin/governance/presentation/audit_events_screen.dart';
 import '../../features/admin/reference_data/domain/dish.dart';
 import '../../features/admin/reference_data/domain/food_item.dart';
 import '../../features/admin/reference_data/domain/nutrient.dart';
 import '../../features/admin/reference_data/domain/data_source.dart';
+import '../../features/admin/reference_data/domain/allergen.dart';
 import '../../features/admin/reference_data/domain/data_release.dart';
 import 'admin_navigation_shell.dart';
 
@@ -105,6 +109,25 @@ class AdminRouter {
         builder: (context, state) => DataSourceEditorScreen(
           repository: DataSourceRepository(apiConsumer: providers.apiConsumer),
           source: state.extra as DataSource?,
+        ),
+      ),
+      GoRoute(
+        path: '/allergens',
+        builder: (context, state) => AllergensScreen(
+          repository: AllergenRepository(apiConsumer: providers.apiConsumer),
+        ),
+      ),
+      GoRoute(
+        path: '/allergens/new',
+        builder: (context, state) => AllergenEditorScreen(
+          repository: AllergenRepository(apiConsumer: providers.apiConsumer),
+        ),
+      ),
+      GoRoute(
+        path: '/allergens/edit',
+        builder: (context, state) => AllergenEditorScreen(
+          repository: AllergenRepository(apiConsumer: providers.apiConsumer),
+          allergen: state.extra as Allergen?,
         ),
       ),
       GoRoute(

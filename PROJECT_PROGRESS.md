@@ -103,6 +103,7 @@ These inputs do not block the repository study or planning work.
 
 ### 2026-12-20
 
+- Added an allergens master-catalog vertical slice across Laravel and Flutter: paginated/searchable list, show/create/update API, role configuration, routes, editor/list screens, and focused API/repository tests. No authoritative allergen records or facts are seeded.
 - Added server-enforced release submission/publication validation reports: required release/source metadata blockers and an approved-review requirement for publication. Submit and publish endpoints reject invalid releases; Flutter displays blockers and repository coverage verifies the validation contract. Live isolated-database verification passed for login, source/release creation, submission, approval, publication, and audit-event listing; temporary records/accounts were removed afterward.
 - Added audit-event browsing to the staff API and Flutter admin shell: paginated/filterable list and detail endpoints, reviewer/administrator read roles, actor and before/after snapshot exposure, and an Audit navigation destination. Focused audit API coverage passes; full Laravel and Flutter suites and the Flutter Web build pass.
 - Integrated data-release governance actions into the Flutter editor: draft submit, in-review decisions, rejected return-to-draft, approved publish, and published archive are exposed according to the stored account role. Session storage now preserves the login account role, and the release repository has focused lifecycle-route coverage.

@@ -22,6 +22,10 @@ return [
         'read' => ['data_editor', 'reviewer', 'administrator'],
         'write' => ['data_editor', 'administrator'],
     ],
+    'allergens' => [
+        'read' => ['data_editor', 'reviewer', 'administrator'],
+        'write' => ['data_editor', 'administrator'],
+    ],
     'data_sources' => [
         'read' => ['data_editor', 'reviewer', 'administrator'],
         'write' => ['data_editor', 'administrator'],

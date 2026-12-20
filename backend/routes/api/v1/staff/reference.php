@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\AllergenController;
 use App\Http\Controllers\Api\DishController;
 use App\Http\Controllers\Api\FoodGroupController;
 use App\Http\Controllers\Api\FoodItemController;
@@ -97,3 +98,15 @@ Route::post('reference/nutrients', [NutrientController::class, 'store'])
     ->middleware("role:{$nutrientWriteRoles}");
 Route::patch('reference/nutrients/{nutrient_id}', [NutrientController::class, 'update'])
     ->middleware("role:{$nutrientWriteRoles}");
+
+$allergenReadRoles = implode(',', config('roles.allergens.read'));
+$allergenWriteRoles = implode(',', config('roles.allergens.write'));
+
+Route::get('reference/allergens', [AllergenController::class, 'index'])
+    ->middleware("role:{$allergenReadRoles}");
+Route::get('reference/allergens/{allergen_id}', [AllergenController::class, 'show'])
+    ->middleware("role:{$allergenReadRoles}");
+Route::post('reference/allergens', [AllergenController::class, 'store'])
+    ->middleware("role:{$allergenWriteRoles}");
+Route::patch('reference/allergens/{allergen_id}', [AllergenController::class, 'update'])
+    ->middleware("role:{$allergenWriteRoles}");

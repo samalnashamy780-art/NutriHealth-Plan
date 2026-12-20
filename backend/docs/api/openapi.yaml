@@ -727,6 +727,126 @@ paths:
           $ref: '#/components/responses/NotFound'
         '422':
           $ref: '#/components/responses/Validation'
+  /staff/reference/allergens:
+    get:
+      tags: [Allergens]
+      operationId: listAllergens
+      summary: List allergens
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PerPage'
+        - name: search
+          in: query
+          schema:
+            type: string
+            maxLength: 150
+        - name: is_active
+          in: query
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: Paginated allergens
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    post:
+      tags: [Allergens]
+      operationId: createAllergen
+      summary: Create an allergen
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name_ar]
+              properties:
+                allergen_code:
+                  type: string
+                  maxLength: 80
+                name_ar:
+                  type: string
+                  maxLength: 150
+                name_en:
+                  type: string
+                  maxLength: 150
+                  nullable: true
+                description:
+                  type: string
+                  nullable: true
+                is_active:
+                  type: boolean
+      responses:
+        '201':
+          description: Allergen created
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/Validation'
+  /staff/reference/allergens/{allergen_id}:
+    parameters:
+      - name: allergen_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+    get:
+      tags: [Allergens]
+      operationId: getAllergen
+      summary: Get an allergen
+      responses:
+        '200':
+          description: Allergen
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      tags: [Allergens]
+      operationId: updateAllergen
+      summary: Update an allergen
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                allergen_code:
+                  type: string
+                  maxLength: 80
+                  nullable: true
+                name_ar:
+                  type: string
+                  maxLength: 150
+                name_en:
+                  type: string
+                  maxLength: 150
+                  nullable: true
+                description:
+                  type: string
+                  nullable: true
+                is_active:
+                  type: boolean
+      responses:
+        '200':
+          description: Allergen updated
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/Validation'
   /staff/reference/food-groups:
     get:
       tags: [Food Groups]

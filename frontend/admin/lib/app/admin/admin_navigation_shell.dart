@@ -23,14 +23,16 @@ class AdminNavigationShell extends StatelessWidget {
         ? 4
         : path.startsWith('/nutrients')
         ? 5
-        : path.startsWith('/data-sources')
+        : path.startsWith('/allergens')
         ? 6
-        : path.startsWith('/data-releases')
+        : path.startsWith('/data-sources')
         ? 7
-        : path.startsWith('/audit-events')
+        : path.startsWith('/data-releases')
         ? 8
-        : path == '/login'
+        : path.startsWith('/audit-events')
         ? 9
+        : path == '/login'
+        ? 10
         : 0;
 
     return Scaffold(
@@ -73,12 +75,14 @@ class AdminNavigationShell extends StatelessWidget {
                   } else if (index == 5) {
                     context.go('/nutrients');
                   } else if (index == 6) {
-                    context.go('/data-sources');
+                    context.go('/allergens');
                   } else if (index == 7) {
-                    context.go('/data-releases');
+                    context.go('/data-sources');
                   } else if (index == 8) {
-                    context.go('/audit-events');
+                    context.go('/data-releases');
                   } else if (index == 9) {
+                    context.go('/audit-events');
+                  } else if (index == 10) {
                     context.go('/login');
                   } else {
                     context.go('/');
@@ -108,6 +112,10 @@ class AdminNavigationShell extends StatelessWidget {
                   NavigationRailDestination(
                     icon: const Icon(Icons.science_outlined),
                     label: Text(AdminStrings.nutrients(locale)),
+                  ),
+                  NavigationRailDestination(
+                    icon: const Icon(Icons.coronavirus_outlined),
+                    label: const Text('Allergens'),
                   ),
                   NavigationRailDestination(
                     icon: const Icon(Icons.source_outlined),

@@ -1,0 +1,81 @@
+import '../../../../core/api/api_consumer.dart';
+import '../domain/allergen.dart';
+
+class AllergenRepository {
+  AllergenRepository({required this.apiConsumer});
+
+  final ApiConsumer apiConsumer;
+
+  Future<AllergenPage> list({
+    int page = 1,
+    int perPage = 25,
+    String? search,
+  }) async {
+    final query = <String, String>{
+      'page': '$page',
+      'per_page': '$perPage',
+      'search': ?search,
+    };
+    final response = await apiConsumer.send(
+      ApiRequest(
+        path: '/staff/reference/allergens?${Uri(queryParameters: query).query}',
+      ),
+    );
+    if (response.statusCode != 200) {
+      throw StateError('Allergens request failed: ${response.statusCode}');
+    }
+    final body = response.body;
+    if (body is! Map<String, dynamic> ||
+        body['data'] is! List ||
+        body['meta'] is! Map) {
+      throw const FormatException('Invalid allergens response.');
+    }
+    final meta = Map<String, dynamic>.from(body['meta'] as Map);
+    final items = body['data'] as List;
+
+    return AllergenPage(
+      allergens: items.map((item) {
+        if (item is! Map) {
+          throw const FormatException('Invalid allergen item.');
+        }
+        return Allergen.fromJson(Map<String, dynamic>.from(item));
+      }).toList(),
+      currentPage: meta['current_page'] as int,
+      lastPage: meta['last_page'] as int,
+      total: meta['total'] as int,
+    );
+  }
+
+  Future<Allergen> create(Map<String, Object?> payload) async {
+    final response = await apiConsumer.send(
+      ApiRequest(
+        path: '/staff/reference/allergens',
+        method: 'POST',
+        body: payload,
+      ),
+    );
+    return _parseOne(response, 201);
+  }
+
+  Future<Allergen> update(int allergenId, Map<String, Object?> payload) async {
+    final response = await apiConsumer.send(
+      ApiRequest(
+        path: '/staff/reference/allergens/$allergenId',
+        method: 'PATCH',
+        body: payload,
+      ),
+    );
+    return _parseOne(response, 200);
+  }
+
+  Allergen _parseOne(ApiResponse response, int successStatus) {
+    if (response.statusCode != successStatus) {
+      throw StateError('Allergen request failed: ${response.statusCode}');
+    }
+    final body = response.body;
+    if (body is! Map<String, dynamic> || body['data'] is! Map) {
+      throw const FormatException('Invalid allergen response.');
+    }
+    return Allergen.fromJson(Map<String, dynamic>.from(body['data'] as Map));
+  }
+}
