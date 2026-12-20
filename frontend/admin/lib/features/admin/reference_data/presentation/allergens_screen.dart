@@ -24,7 +24,9 @@ class _AllergensScreenState extends State<AllergensScreen> {
   }
 
   void _reload() {
-    setState(() => _page = widget.repository.list());
+    setState(() {
+      _page = widget.repository.list();
+    });
   }
 
   @override

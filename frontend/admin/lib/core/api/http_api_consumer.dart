@@ -73,6 +73,26 @@ class HttpApiConsumer implements ApiConsumer {
       );
       final body = response.body.isEmpty ? null : jsonDecode(response.body);
 
+      if (response.statusCode == 422 && body is Map) {
+        final errors = body['errors'];
+        final messages = <String>[];
+        if (errors is Map) {
+          for (final fieldErrors in errors.values) {
+            if (fieldErrors is List) {
+              messages.addAll(fieldErrors.whereType<String>());
+            }
+          }
+        }
+        if (body['message'] is String) {
+          messages.insert(0, body['message'] as String);
+        }
+        throw StateError(
+          messages.isEmpty
+              ? 'Request validation failed.'
+              : messages.toSet().join('\n'),
+        );
+      }
+
       return ApiResponse(statusCode: response.statusCode, body: body);
     } finally {
       client.close();

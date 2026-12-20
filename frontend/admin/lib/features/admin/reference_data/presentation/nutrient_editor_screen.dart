@@ -117,9 +117,7 @@ class _NutrientEditorScreenState extends State<NutrientEditorScreen> {
             return Center(
               child: Padding(
                 padding: const EdgeInsets.all(AdminTokens.spacingMd),
-                child: AdminSurfaceCard(
-                  child: Text(snapshot.error.toString()),
-                ),
+                child: AdminSurfaceCard(child: Text(snapshot.error.toString())),
               ),
             );
           }
@@ -155,8 +153,9 @@ class _NutrientEditorScreenState extends State<NutrientEditorScreen> {
                               if (value == null || value.trim().isEmpty) {
                                 return AdminStrings.required(locale);
                               }
-                              if (!RegExp(r'^[A-Z][A-Z0-9_]*$')
-                                  .hasMatch(value.trim())) {
+                              if (!RegExp(
+                                r'^[A-Z][A-Z0-9_]*$',
+                              ).hasMatch(value.trim())) {
                                 return AdminStrings.invalidNutrientCode(locale);
                               }
                               return null;
@@ -201,8 +200,9 @@ class _NutrientEditorScreenState extends State<NutrientEditorScreen> {
                                 .toList(),
                             onChanged: (value) =>
                                 setState(() => _group = value),
-                            validator: (value) =>
-                                value == null ? AdminStrings.required(locale) : null,
+                            validator: (value) => value == null
+                                ? AdminStrings.required(locale)
+                                : null,
                           ),
                           const SizedBox(height: AdminTokens.spacingMd),
                           DropdownButtonFormField<int>(
@@ -223,8 +223,9 @@ class _NutrientEditorScreenState extends State<NutrientEditorScreen> {
                                 .toList(),
                             onChanged: (value) =>
                                 setState(() => _unitId = value),
-                            validator: (value) =>
-                                value == null ? AdminStrings.required(locale) : null,
+                            validator: (value) => value == null
+                                ? AdminStrings.required(locale)
+                                : null,
                           ),
                           const SizedBox(height: AdminTokens.spacingMd),
                           TextFormField(
@@ -251,17 +252,30 @@ class _NutrientEditorScreenState extends State<NutrientEditorScreen> {
                             ),
                           ],
                           const SizedBox(height: AdminTokens.spacingMd),
-                          FilledButton(
-                            onPressed: _saving ? null : _save,
-                            child: Text(
-                              _saving
-                                  ? (locale == AdminLocale.ar
-                                        ? 'جارٍ الحفظ...'
-                                        : 'Saving...')
-                                  : (locale == AdminLocale.ar
-                                        ? 'حفظ'
-                                        : 'Save'),
-                            ),
+                          Row(
+                            children: [
+                              OutlinedButton(
+                                onPressed: _saving
+                                    ? null
+                                    : () => Navigator.of(context).pop(),
+                                child: Text(
+                                  locale == AdminLocale.ar ? 'إلغاء' : 'Cancel',
+                                ),
+                              ),
+                              const SizedBox(width: 12),
+                              FilledButton(
+                                onPressed: _saving ? null : _save,
+                                child: Text(
+                                  _saving
+                                      ? (locale == AdminLocale.ar
+                                            ? 'جارٍ الحفظ...'
+                                            : 'Saving...')
+                                      : (locale == AdminLocale.ar
+                                            ? 'حفظ'
+                                            : 'Save'),
+                                ),
+                              ),
+                            ],
                           ),
                         ],
                       ),

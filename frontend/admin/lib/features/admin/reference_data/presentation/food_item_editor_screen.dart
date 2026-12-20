@@ -45,6 +45,12 @@ class _FoodItemEditorScreenState extends State<FoodItemEditorScreen> {
   void initState() {
     super.initState();
     _lookups = widget.repository.lookups();
+    _lookups.then((lookups) {
+      if (!mounted || widget.item != null) return;
+      if (lookups.draftReleases.length == 1 && _releaseId == null) {
+        setState(() => _releaseId = lookups.draftReleases.single.dataReleaseId);
+      }
+    });
     final item = widget.item;
     _portions = item == null
         ? null
@@ -573,6 +579,9 @@ class _FoodItemEditorScreenState extends State<FoodItemEditorScreen> {
                           labelText: 'Draft data release',
                           prefixIcon: Icon(Icons.inventory_2_outlined),
                         ),
+                        hint: lookups.draftReleases.isEmpty
+                            ? const Text('No draft data releases')
+                            : null,
                         items: lookups.draftReleases
                             .map(
                               (release) => DropdownMenuItem<int>(
@@ -583,8 +592,12 @@ class _FoodItemEditorScreenState extends State<FoodItemEditorScreen> {
                               ),
                             )
                             .toList(),
-                        onChanged: (value) =>
-                            setState(() => _releaseId = value),
+                        onChanged: lookups.draftReleases.isEmpty
+                            ? null
+                            : (value) => setState(() => _releaseId = value),
+                        validator: (value) => value == null
+                            ? 'Select a draft data release.'
+                            : null,
                       )
                     else
                       InputDecorator(
@@ -676,18 +689,27 @@ class _FoodItemEditorScreenState extends State<FoodItemEditorScreen> {
                 ),
               ],
               SizedBox(height: sectionGap),
-              Align(
-                alignment: AlignmentDirectional.centerEnd,
-                child: AdminPrimaryButton(
-                  label: _saving ? 'Saving...' : 'Save',
-                  icon: Icons.save_outlined,
-                  onPressed:
-                      _saving ||
-                          !_canEdit ||
-                          (lookups.draftReleases.isEmpty && item == null)
-                      ? null
-                      : _save,
-                ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  OutlinedButton(
+                    onPressed: _saving
+                        ? null
+                        : () => Navigator.of(context).pop(),
+                    child: const Text('Cancel'),
+                  ),
+                  const SizedBox(width: AdminTokens.spacingSm),
+                  AdminPrimaryButton(
+                    label: _saving ? 'Saving...' : 'Save',
+                    icon: Icons.save_outlined,
+                    onPressed:
+                        _saving ||
+                            !_canEdit ||
+                            (lookups.draftReleases.isEmpty && item == null)
+                        ? null
+                        : _save,
+                  ),
+                ],
               ),
             ],
           ),

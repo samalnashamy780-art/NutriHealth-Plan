@@ -6,7 +6,9 @@ import '../../config/theme/admin_tokens.dart';
 import '../../shared/widgets/admin/design_system.dart';
 
 class AdminNavigationShell extends StatelessWidget {
-  const AdminNavigationShell({super.key});
+  const AdminNavigationShell({required this.child, super.key});
+
+  final Widget child;
 
   @override
   Widget build(BuildContext context) {
@@ -54,7 +56,7 @@ class AdminNavigationShell extends StatelessWidget {
           );
 
           if (constraints.maxWidth < 800) {
-            return foundation;
+            return path == '/' ? foundation : child;
           }
 
           return Row(
@@ -136,7 +138,7 @@ class AdminNavigationShell extends StatelessWidget {
                 ],
               ),
               const VerticalDivider(width: 1),
-              Expanded(child: foundation),
+              Expanded(child: path == '/' ? foundation : child),
             ],
           );
         },

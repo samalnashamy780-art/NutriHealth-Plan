@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/di/admin_providers.dart';
@@ -47,197 +48,240 @@ class AdminRouter {
 
   late final GoRouter router = GoRouter(
     routes: [
-      GoRoute(
-        path: '/',
-        builder: (context, state) => const AdminNavigationShell(),
-      ),
-      GoRoute(
-        path: '/login',
-        builder: (context, state) => LoginScreen(
-          repository: AuthRepository(
-            apiConsumer: providers.apiConsumer,
-            sessionStore: providers.sessionStore,
+      ShellRoute(
+        builder: (context, state, child) => AdminNavigationShell(child: child),
+        routes: [
+          GoRoute(
+            path: '/',
+            builder: (context, state) => const SizedBox.shrink(),
           ),
-        ),
-      ),
-      GoRoute(
-        path: '/measurement-units',
-        builder: (context, state) => MeasurementUnitsScreen(
-          repository: MeasurementUnitRepository(
-            apiConsumer: providers.apiConsumer,
+          GoRoute(
+            path: '/login',
+            builder: (context, state) => LoginScreen(
+              repository: AuthRepository(
+                apiConsumer: providers.apiConsumer,
+                sessionStore: providers.sessionStore,
+              ),
+            ),
           ),
-        ),
-      ),
-      GoRoute(
-        path: '/food-groups',
-        builder: (context, state) => FoodGroupsScreen(
-          repository: FoodGroupRepository(apiConsumer: providers.apiConsumer),
-        ),
-      ),
-      GoRoute(
-        path: '/dishes',
-        builder: (context, state) => DishesScreen(
-          repository: DishRepository(apiConsumer: providers.apiConsumer),
-        ),
-      ),
-      GoRoute(
-        path: '/food-items',
-        builder: (context, state) => FoodItemsScreen(
-          repository: FoodItemRepository(apiConsumer: providers.apiConsumer),
-        ),
-      ),
-      GoRoute(
-        path: '/nutrients',
-        builder: (context, state) => NutrientsScreen(
-          repository: NutrientRepository(apiConsumer: providers.apiConsumer),
-        ),
-      ),
-      GoRoute(
-        path: '/data-sources',
-        builder: (context, state) => DataSourcesScreen(
-          repository: DataSourceRepository(apiConsumer: providers.apiConsumer),
-        ),
-      ),
-      GoRoute(
-        path: '/data-sources/new',
-        builder: (context, state) => DataSourceEditorScreen(
-          repository: DataSourceRepository(apiConsumer: providers.apiConsumer),
-        ),
-      ),
-      GoRoute(
-        path: '/data-sources/edit',
-        builder: (context, state) => DataSourceEditorScreen(
-          repository: DataSourceRepository(apiConsumer: providers.apiConsumer),
-          source: state.extra as DataSource?,
-        ),
-      ),
-      GoRoute(
-        path: '/allergens',
-        builder: (context, state) => AllergensScreen(
-          repository: AllergenRepository(apiConsumer: providers.apiConsumer),
-        ),
-      ),
-      GoRoute(
-        path: '/allergens/new',
-        builder: (context, state) => AllergenEditorScreen(
-          repository: AllergenRepository(apiConsumer: providers.apiConsumer),
-        ),
-      ),
-      GoRoute(
-        path: '/allergens/edit',
-        builder: (context, state) => AllergenEditorScreen(
-          repository: AllergenRepository(apiConsumer: providers.apiConsumer),
-          allergen: state.extra as Allergen?,
-        ),
-      ),
-      GoRoute(
-        path: '/data-releases',
-        builder: (context, state) => DataReleasesScreen(
-          repository: DataReleaseRepository(apiConsumer: providers.apiConsumer),
-        ),
-      ),
-      GoRoute(
-        path: '/data-releases/new',
-        builder: (context, state) => DataReleaseEditorScreen(
-          repository: DataReleaseRepository(apiConsumer: providers.apiConsumer),
-          sourceRepository: DataSourceRepository(
-            apiConsumer: providers.apiConsumer,
+          GoRoute(
+            path: '/measurement-units',
+            builder: (context, state) => MeasurementUnitsScreen(
+              repository: MeasurementUnitRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+            ),
           ),
-        ),
-      ),
-      GoRoute(
-        path: '/data-releases/edit',
-        builder: (context, state) => DataReleaseEditorScreen(
-          repository: DataReleaseRepository(apiConsumer: providers.apiConsumer),
-          sessionStore: providers.sessionStore,
-          sourceRepository: DataSourceRepository(
-            apiConsumer: providers.apiConsumer,
+          GoRoute(
+            path: '/food-groups',
+            builder: (context, state) => FoodGroupsScreen(
+              repository: FoodGroupRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+            ),
           ),
-          release: state.extra as DataRelease?,
-        ),
-      ),
-      GoRoute(
-        path: '/audit-events',
-        builder: (context, state) => AuditEventsScreen(
-          repository: AuditEventRepository(apiConsumer: providers.apiConsumer),
-        ),
-      ),
-      GoRoute(
-        path: '/nutrients/new',
-        builder: (context, state) => NutrientEditorScreen(
-          repository: NutrientRepository(apiConsumer: providers.apiConsumer),
-        ),
-      ),
-      GoRoute(
-        path: '/nutrients/edit',
-        builder: (context, state) => NutrientEditorScreen(
-          repository: NutrientRepository(apiConsumer: providers.apiConsumer),
-          nutrient: state.extra as Nutrient?,
-        ),
-      ),
-      GoRoute(
-        path: '/food-items/new',
-        builder: (context, state) => FoodItemEditorScreen(
-          repository: FoodItemRepository(apiConsumer: providers.apiConsumer),
-        ),
-      ),
-      GoRoute(
-        path: '/food-items/edit',
-        builder: (context, state) => FoodItemEditorScreen(
-          repository: FoodItemRepository(apiConsumer: providers.apiConsumer),
-          item: state.extra as FoodItem?,
-        ),
-      ),
-      GoRoute(
-        path: '/dishes/new',
-        builder: (context, state) => DishEditorScreen(
-          repository: DishRepository(apiConsumer: providers.apiConsumer),
-        ),
-      ),
-      GoRoute(
-        path: '/dishes/edit',
-        builder: (context, state) => DishEditorScreen(
-          repository: DishRepository(apiConsumer: providers.apiConsumer),
-          dish: state.extra as Dish?,
-        ),
-      ),
-      GoRoute(
-        path: '/food-groups/new',
-        builder: (context, state) => FoodGroupEditorScreen(
-          repository: FoodGroupRepository(apiConsumer: providers.apiConsumer),
-        ),
-      ),
-      GoRoute(
-        path: '/food-groups/edit',
-        builder: (context, state) => FoodGroupEditorScreen(
-          repository: FoodGroupRepository(apiConsumer: providers.apiConsumer),
-          group: state.extra as FoodGroup?,
-        ),
-      ),
-      GoRoute(
-        path: '/measurement-units/new',
-        builder: (context, state) => MeasurementUnitEditorScreen(
-          repository: MeasurementUnitRepository(
-            apiConsumer: providers.apiConsumer,
+          GoRoute(
+            path: '/dishes',
+            builder: (context, state) => DishesScreen(
+              repository: DishRepository(apiConsumer: providers.apiConsumer),
+            ),
           ),
-        ),
-      ),
-      GoRoute(
-        path: '/measurement-units/edit',
-        builder: (context, state) => MeasurementUnitEditorScreen(
-          repository: MeasurementUnitRepository(
-            apiConsumer: providers.apiConsumer,
+          GoRoute(
+            path: '/food-items',
+            builder: (context, state) => FoodItemsScreen(
+              repository: FoodItemRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+            ),
           ),
-          unit: state.extra as MeasurementUnit?,
-        ),
-      ),
-      GoRoute(
-        path: '/measurement-units/import',
-        builder: (context, state) => MeasurementUnitImportScreen(
-          repository: MeasurementUnitRepository(
-            apiConsumer: providers.apiConsumer,
+          GoRoute(
+            path: '/nutrients',
+            builder: (context, state) => NutrientsScreen(
+              repository: NutrientRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+            ),
           ),
-        ),
+          GoRoute(
+            path: '/data-sources',
+            builder: (context, state) => DataSourcesScreen(
+              repository: DataSourceRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+            ),
+          ),
+          GoRoute(
+            path: '/data-sources/new',
+            builder: (context, state) => DataSourceEditorScreen(
+              repository: DataSourceRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+            ),
+          ),
+          GoRoute(
+            path: '/data-sources/edit',
+            builder: (context, state) => DataSourceEditorScreen(
+              repository: DataSourceRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+              source: state.extra as DataSource?,
+            ),
+          ),
+          GoRoute(
+            path: '/allergens',
+            builder: (context, state) => AllergensScreen(
+              repository: AllergenRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+            ),
+          ),
+          GoRoute(
+            path: '/allergens/new',
+            builder: (context, state) => AllergenEditorScreen(
+              repository: AllergenRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+            ),
+          ),
+          GoRoute(
+            path: '/allergens/edit',
+            builder: (context, state) => AllergenEditorScreen(
+              repository: AllergenRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+              allergen: state.extra as Allergen?,
+            ),
+          ),
+          GoRoute(
+            path: '/data-releases',
+            builder: (context, state) => DataReleasesScreen(
+              repository: DataReleaseRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+            ),
+          ),
+          GoRoute(
+            path: '/data-releases/new',
+            builder: (context, state) => DataReleaseEditorScreen(
+              repository: DataReleaseRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+              sourceRepository: DataSourceRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+            ),
+          ),
+          GoRoute(
+            path: '/data-releases/edit',
+            builder: (context, state) => DataReleaseEditorScreen(
+              repository: DataReleaseRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+              sessionStore: providers.sessionStore,
+              sourceRepository: DataSourceRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+              release: state.extra as DataRelease?,
+            ),
+          ),
+          GoRoute(
+            path: '/audit-events',
+            builder: (context, state) => AuditEventsScreen(
+              repository: AuditEventRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+            ),
+          ),
+          GoRoute(
+            path: '/nutrients/new',
+            builder: (context, state) => NutrientEditorScreen(
+              repository: NutrientRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+            ),
+          ),
+          GoRoute(
+            path: '/nutrients/edit',
+            builder: (context, state) => NutrientEditorScreen(
+              repository: NutrientRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+              nutrient: state.extra as Nutrient?,
+            ),
+          ),
+          GoRoute(
+            path: '/food-items/new',
+            builder: (context, state) => FoodItemEditorScreen(
+              repository: FoodItemRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+            ),
+          ),
+          GoRoute(
+            path: '/food-items/edit',
+            builder: (context, state) => FoodItemEditorScreen(
+              repository: FoodItemRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+              item: state.extra as FoodItem?,
+            ),
+          ),
+          GoRoute(
+            path: '/dishes/new',
+            builder: (context, state) => DishEditorScreen(
+              repository: DishRepository(apiConsumer: providers.apiConsumer),
+            ),
+          ),
+          GoRoute(
+            path: '/dishes/edit',
+            builder: (context, state) => DishEditorScreen(
+              repository: DishRepository(apiConsumer: providers.apiConsumer),
+              dish: state.extra as Dish?,
+            ),
+          ),
+          GoRoute(
+            path: '/food-groups/new',
+            builder: (context, state) => FoodGroupEditorScreen(
+              repository: FoodGroupRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+            ),
+          ),
+          GoRoute(
+            path: '/food-groups/edit',
+            builder: (context, state) => FoodGroupEditorScreen(
+              repository: FoodGroupRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+              group: state.extra as FoodGroup?,
+            ),
+          ),
+          GoRoute(
+            path: '/measurement-units/new',
+            builder: (context, state) => MeasurementUnitEditorScreen(
+              repository: MeasurementUnitRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+            ),
+          ),
+          GoRoute(
+            path: '/measurement-units/edit',
+            builder: (context, state) => MeasurementUnitEditorScreen(
+              repository: MeasurementUnitRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+              unit: state.extra as MeasurementUnit?,
+            ),
+          ),
+          GoRoute(
+            path: '/measurement-units/import',
+            builder: (context, state) => MeasurementUnitImportScreen(
+              repository: MeasurementUnitRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+            ),
+          ),
+        ],
       ),
     ],
   );

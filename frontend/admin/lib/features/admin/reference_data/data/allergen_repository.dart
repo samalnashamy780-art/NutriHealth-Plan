@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import '../../../../core/api/api_consumer.dart';
 import '../domain/allergen.dart';
 
@@ -70,7 +72,13 @@ class AllergenRepository {
 
   Allergen _parseOne(ApiResponse response, int successStatus) {
     if (response.statusCode != successStatus) {
-      throw StateError('Allergen request failed: ${response.statusCode}');
+      final body = response.body;
+      if (body is Map && body['message'] is String) {
+        throw StateError('${body['message']} (${response.statusCode})');
+      }
+      throw StateError(
+        'Allergen request failed: ${response.statusCode} ${body == null ? '' : jsonEncode(body)}',
+      );
     }
     final body = response.body;
     if (body is! Map<String, dynamic> || body['data'] is! Map) {

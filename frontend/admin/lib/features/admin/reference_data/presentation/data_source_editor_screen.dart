@@ -288,15 +288,28 @@ class _DataSourceEditorScreenState extends State<DataSourceEditorScreen> {
                         ),
                       ],
                       const SizedBox(height: AdminTokens.spacingMd),
-                      FilledButton(
-                        onPressed: _saving ? null : _save,
-                        child: Text(
-                          _saving
-                              ? (locale == AdminLocale.ar
-                                    ? 'جارٍ الحفظ...'
-                                    : 'Saving...')
-                              : (locale == AdminLocale.ar ? 'حفظ' : 'Save'),
-                        ),
+                      Row(
+                        children: [
+                          OutlinedButton(
+                            onPressed: _saving
+                                ? null
+                                : () => Navigator.of(context).pop(),
+                            child: Text(
+                              locale == AdminLocale.ar ? 'إلغاء' : 'Cancel',
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          FilledButton(
+                            onPressed: _saving ? null : _save,
+                            child: Text(
+                              _saving
+                                  ? (locale == AdminLocale.ar
+                                        ? 'جارٍ الحفظ...'
+                                        : 'Saving...')
+                                  : (locale == AdminLocale.ar ? 'حفظ' : 'Save'),
+                            ),
+                          ),
+                        ],
                       ),
                     ],
                   ),

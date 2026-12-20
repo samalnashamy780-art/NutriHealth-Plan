@@ -13,8 +13,11 @@ The project follows Presentation -> Domain -> Data -> Core boundaries.
   management. Nutrient values show their unit, food state, gram basis, and
   source/release lineage.
 - Nutrient catalog list, search/filter, and create/update.
+- Allergen catalog list, search/filter, create/update, and active-state management.
 - Data-source catalog with bilingual filters and source metadata editing.
-- Data-release catalog with draft creation and draft-only metadata updates.
+- Data-release catalog with draft creation, draft-only metadata updates,
+  review/publication actions, validation reports, and lifecycle audit events.
+- Staff audit-event browsing with release, event-type, decision, and entity filters.
 - Shared Material 3 light/dark theme, status badges, page headers, cards, and
   dialogs.
 
@@ -25,12 +28,45 @@ available.
 ## Browser preview
 
 Visual Studio's Windows C++ workload is not needed to preview the web target.
+
+### 1. Start the Laravel API
+
+Use the standalone PHP 8.5.13 runtime documented for this project. Start
+MariaDB/XAMPP only if it is not already running, and use the isolated
+`nutrition_platform_test` database for development and browser verification.
+Do not point this preview at the application database.
+
 From PowerShell:
+
+```powershell
+Set-Location 'D:\sam\university\L4\project\NutriHealth-Plan\backend'
+$env:DB_DATABASE = 'nutrition_platform_test'
+& 'C:\Users\User\AppData\Local\Programs\PHP\8.5\php.exe' artisan serve --host=127.0.0.1 --port=8000
+```
+
+If PHP 8.5.13 is already available on `PATH`, the final command can instead
+be:
+
+```powershell
+php artisan serve --host=127.0.0.1 --port=8000
+```
+
+Keep this terminal running. The API should be available at
+`http://127.0.0.1:8000/api/v1`.
+
+### 2. Start Flutter Web
+
+Open another PowerShell terminal and run:
 
 ```powershell
 Set-Location 'D:\sam\university\L4\project\NutriHealth-Plan\frontend\admin'
 flutter run -d web-server --web-hostname 127.0.0.1 --web-port 5300 --dart-define=API_BASE_URL=http://127.0.0.1:8000/api/v1
 ```
+
+Keep this terminal running and open
+`http://127.0.0.1:5300` in Chrome or Edge.
+
+### Page links
 
 Open the relevant screen directly:
 
@@ -40,16 +76,17 @@ Open the relevant screen directly:
 - Dishes: `http://127.0.0.1:5300/#/dishes`
 - Food items: `http://127.0.0.1:5300/#/food-items`
 - Nutrient catalog: `http://127.0.0.1:5300/#/nutrients`
+- Allergen catalog: `http://127.0.0.1:5300/#/allergens`
 - Data sources: `http://127.0.0.1:5300/#/data-sources`
 - Data releases: `http://127.0.0.1:5300/#/data-releases`
+- Audit events: `http://127.0.0.1:5300/#/audit-events`
 
 To browse food nutrient values, open Food items, select a food item in a draft
 release, choose Edit, then scroll to **Nutrient values**. Direct edit URLs need
 an item selected from the list, so open them through the screen.
 
-The Laravel API must be reachable at
-`http://127.0.0.1:8000/api/v1`; staff data operations also require a valid
-authenticated account. The browser build uses a browser-compatible HTTP client.
+Staff data operations require a valid authenticated account with the role
+allowed for that route. The browser build uses a browser-compatible HTTP client.
 CSV import from a local filesystem path is supported only in desktop builds;
 browser file-picker upload is not implemented yet.
 

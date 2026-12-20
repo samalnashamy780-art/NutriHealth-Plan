@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../data/allergen_repository.dart';
 import '../domain/allergen.dart';
@@ -75,6 +76,17 @@ class _AllergenEditorScreenState extends State<AllergenEditorScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        leading: IconButton(
+          tooltip: 'Back',
+          onPressed: () {
+            if (context.canPop()) {
+              context.pop();
+            } else {
+              context.go('/allergens');
+            }
+          },
+          icon: const Icon(Icons.arrow_back),
+        ),
         title: Text(
           widget.allergen == null ? 'Create allergen' : 'Edit allergen',
         ),
@@ -122,9 +134,20 @@ class _AllergenEditorScreenState extends State<AllergenEditorScreen> {
                     ),
                   ),
                 const SizedBox(height: 16),
-                FilledButton(
-                  onPressed: _saving ? null : _save,
-                  child: Text(_saving ? 'Saving...' : 'Save'),
+                Row(
+                  children: [
+                    OutlinedButton(
+                      onPressed: _saving
+                          ? null
+                          : () => Navigator.of(context).pop(),
+                      child: const Text('Cancel'),
+                    ),
+                    const SizedBox(width: 12),
+                    FilledButton(
+                      onPressed: _saving ? null : _save,
+                      child: Text(_saving ? 'Saving...' : 'Save'),
+                    ),
+                  ],
                 ),
               ],
             ),
