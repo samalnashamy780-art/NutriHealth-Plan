@@ -4,7 +4,8 @@ info:
   version: 0.1.0
   description: |
     Contract for the implemented authentication and staff reference-data endpoints:
-    measurement units, food groups, nutrients, dishes, and food items. Values use snake_case.
+    measurement units, food groups, nutrients, dishes, food items, and food nutrient values.
+    Values use snake_case.
 servers:
   - url: /api/v1
 tags:
@@ -752,6 +753,106 @@ paths:
           $ref: '#/components/responses/Conflict'
         '422':
           $ref: '#/components/responses/Validation'
+  /staff/reference/food-items/{food_item_id}/nutrient-values:
+    parameters:
+      - $ref: '#/components/parameters/FoodItemId'
+    get:
+      tags: [Food Items]
+      operationId: listFoodItemNutrientValues
+      summary: List nutrient values for a food item
+      responses:
+        '200':
+          description: Values with nutrient units and release ownership
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FoodNutrientValueList'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    post:
+      tags: [Food Items]
+      operationId: createFoodItemNutrientValue
+      summary: Create a nutrient value in the food item's draft release
+      description: >
+        The parent food item's draft release supplies the immutable
+        data_release_id. Only active nutrients may be selected. The tuple of food,
+        nutrient, state, basis, and release must be unique; changes are audited.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FoodNutrientValueCreate'
+      responses:
+        '201':
+          description: Food nutrient value created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FoodNutrientValueResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+  /staff/reference/food-items/{food_item_id}/nutrient-values/{food_nutrient_value_id}:
+    parameters:
+      - $ref: '#/components/parameters/FoodItemId'
+      - $ref: '#/components/parameters/FoodNutrientValueId'
+    get:
+      tags: [Food Items]
+      operationId: getFoodItemNutrientValue
+      summary: Get a nutrient value belonging to a food item
+      responses:
+        '200':
+          description: Food nutrient value and nutrient unit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FoodNutrientValueResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      tags: [Food Items]
+      operationId: updateFoodItemNutrientValue
+      summary: Update a nutrient value in its draft release
+      description: Changes are recorded with before and after snapshots in data_audit_events.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FoodNutrientValueUpdate'
+      responses:
+        '200':
+          description: Food nutrient value updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FoodNutrientValueResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
   /staff/reference/food-items/{food_item_id}/portions/{food_portion_id}:
     parameters:
       - $ref: '#/components/parameters/FoodItemId'
@@ -876,6 +977,14 @@ components:
         minimum: 1
     FoodPortionId:
       name: food_portion_id
+      in: path
+      required: true
+      schema:
+        type: integer
+        format: int64
+        minimum: 1
+    FoodNutrientValueId:
+      name: food_nutrient_value_id
       in: path
       required: true
       schema:
@@ -1839,6 +1948,137 @@ components:
           type: string
         dimension:
           type: string
+    FoodNutrientValueCreate:
+      type: object
+      required: [nutrient_id, food_state, nutrient_amount, basis_g]
+      properties:
+        nutrient_id:
+          type: integer
+          format: int64
+          minimum: 1
+          description: Must identify an active nutrient.
+        food_state:
+          type: string
+          enum: [raw, cooked, dried, frozen, canned, other]
+        nutrient_amount:
+          type: string
+          pattern: '^\d{1,10}(\.\d{1,8})?$'
+          description: Non-negative decimal amount in the selected nutrient's unit.
+        basis_g:
+          type: string
+          pattern: '^\d{1,7}(\.\d{1,3})?$'
+          description: Positive mass basis in grams.
+        quality_note:
+          type: string
+          nullable: true
+          maxLength: 16000
+    FoodNutrientValueUpdate:
+      type: object
+      properties:
+        nutrient_id:
+          type: integer
+          format: int64
+          minimum: 1
+          description: If supplied, must identify an active nutrient.
+        food_state:
+          type: string
+          enum: [raw, cooked, dried, frozen, canned, other]
+        nutrient_amount:
+          type: string
+          pattern: '^\d{1,10}(\.\d{1,8})?$'
+          description: Non-negative decimal amount in the selected nutrient's unit.
+        basis_g:
+          type: string
+          pattern: '^\d{1,7}(\.\d{1,3})?$'
+          description: Positive mass basis in grams.
+        quality_note:
+          type: string
+          nullable: true
+          maxLength: 16000
+    FoodNutrientValue:
+      type: object
+      required:
+        - food_nutrient_value_id
+        - food_item_id
+        - nutrient_id
+        - nutrient
+        - food_state
+        - nutrient_amount
+        - basis_g
+        - data_release_id
+        - data_release
+        - quality_note
+      properties:
+        food_nutrient_value_id:
+          type: integer
+          format: int64
+        food_item_id:
+          type: integer
+          format: int64
+        nutrient_id:
+          type: integer
+          format: int64
+        nutrient:
+          $ref: '#/components/schemas/Nutrient'
+        food_state:
+          type: string
+          enum: [raw, cooked, dried, frozen, canned, other]
+        nutrient_amount:
+          type: string
+          description: Decimal value serialized as a string to preserve precision.
+        basis_g:
+          type: string
+          description: Decimal gram basis serialized as a string to preserve precision.
+        data_release_id:
+          type: integer
+          format: int64
+          readOnly: true
+          description: Derived from the owning food item's data release.
+        data_release:
+          $ref: '#/components/schemas/FoodNutrientValueReleaseSummary'
+        quality_note:
+          type: string
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+    FoodNutrientValueReleaseSummary:
+      type: object
+      required: [data_release_id, version_label, release_status, data_source]
+      properties:
+        data_release_id:
+          type: integer
+          format: int64
+        version_label:
+          type: string
+        release_status:
+          type: string
+        data_source:
+          type: object
+          required: [data_source_id, source_code, source_name]
+          properties:
+            data_source_id:
+              type: integer
+              format: int64
+            source_code:
+              type: string
+              nullable: true
+            source_name:
+              type: string
+    FoodNutrientValueResponse:
+      type: object
+      required: [data]
+      properties:
+        data:
+          $ref: '#/components/schemas/FoodNutrientValue'
+    FoodNutrientValueList:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/FoodNutrientValue'
     FoodPortionResponse:
       type: object
       required: [data]

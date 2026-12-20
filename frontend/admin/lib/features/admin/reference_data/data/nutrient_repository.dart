@@ -50,6 +50,18 @@ class NutrientRepository {
     );
   }
 
+  Future<List<Nutrient>> listAll({bool? isActive}) async {
+    final firstPage = await list(perPage: 100, isActive: isActive);
+    final nutrients = [...firstPage.nutrients];
+
+    for (var page = 2; page <= firstPage.lastPage; page++) {
+      final result = await list(page: page, perPage: 100, isActive: isActive);
+      nutrients.addAll(result.nutrients);
+    }
+
+    return nutrients;
+  }
+
   Future<List<MeasurementUnit>> lookups() async {
     final response = await apiConsumer.send(
       const ApiRequest(path: '/staff/reference/nutrients/lookups'),
@@ -85,10 +97,7 @@ class NutrientRepository {
     return _parseOne(response, 201);
   }
 
-  Future<Nutrient> update(
-    int nutrientId,
-    Map<String, Object?> payload,
-  ) async {
+  Future<Nutrient> update(int nutrientId, Map<String, Object?> payload) async {
     final response = await apiConsumer.send(
       ApiRequest(
         path: '/staff/reference/nutrients/$nutrientId',
@@ -107,8 +116,6 @@ class NutrientRepository {
     if (body is! Map<String, dynamic> || body['data'] is! Map) {
       throw const FormatException('Invalid nutrient response.');
     }
-    return Nutrient.fromJson(
-      Map<String, dynamic>.from(body['data'] as Map),
-    );
+    return Nutrient.fromJson(Map<String, dynamic>.from(body['data'] as Map));
   }
 }

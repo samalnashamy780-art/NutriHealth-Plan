@@ -5,7 +5,10 @@ import '../../../../shared/widgets/admin/design_system.dart';
 import '../data/food_item_repository.dart';
 import '../domain/food_item.dart';
 import '../domain/food_item_lookups.dart';
+import '../domain/food_nutrient_value.dart';
 import '../domain/food_portion.dart';
+import '../domain/nutrient.dart';
+import 'food_nutrient_value_editor_dialog.dart';
 import 'food_portion_editor_dialog.dart';
 
 class FoodItemEditorScreen extends StatefulWidget {
@@ -25,7 +28,9 @@ class _FoodItemEditorScreenState extends State<FoodItemEditorScreen> {
   final _nameEn = TextEditingController();
   final _description = TextEditingController();
   late final Future<FoodItemLookups> _lookups;
-  late Future<List<FoodPortion>>? _portions;
+  Future<List<FoodPortion>>? _portions;
+  Future<List<FoodNutrientValue>>? _nutrientValues;
+  Future<List<Nutrient>>? _availableNutrients;
   int? _foodGroupId;
   int? _releaseId;
   bool _isActive = true;
@@ -44,6 +49,10 @@ class _FoodItemEditorScreenState extends State<FoodItemEditorScreen> {
     _portions = item == null
         ? null
         : widget.repository.portions(item.foodItemId);
+    if (item != null) {
+      _nutrientValues = widget.repository.nutrientValues(item.foodItemId);
+      _availableNutrients = widget.repository.activeNutrients();
+    }
     if (item != null) {
       _code.text = item.foodCode ?? '';
       _nameAr.text = item.nameAr;
@@ -187,6 +196,158 @@ class _FoodItemEditorScreenState extends State<FoodItemEditorScreen> {
     } catch (error) {
       if (mounted) setState(() => _portionError = error.toString());
     }
+  }
+
+  Future<void> _openNutrientValueEditor(
+    FoodItem item,
+    List<Nutrient> nutrients, {
+    FoodNutrientValue? value,
+  }) async {
+    final saved = await showDialog<bool>(
+      context: context,
+      builder: (context) => FoodNutrientValueEditorDialog(
+        foodItem: item,
+        repository: widget.repository,
+        nutrients: nutrients,
+        value: value,
+      ),
+    );
+    if (saved == true && mounted) {
+      setState(() {
+        _nutrientValues = widget.repository.nutrientValues(item.foodItemId);
+      });
+    }
+  }
+
+  Widget _buildNutrientValues(FoodItem item) {
+    return FutureBuilder<List<Nutrient>>(
+      future: _availableNutrients,
+      builder: (context, nutrientSnapshot) {
+        final nutrients = nutrientSnapshot.data ?? const <Nutrient>[];
+        return FutureBuilder<List<FoodNutrientValue>>(
+          future: _nutrientValues,
+          builder: (context, valueSnapshot) {
+            return AdminSurfaceCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  AdminSectionHeader(
+                    title: 'Nutrient values',
+                    action: _canEdit
+                        ? AdminSecondaryButton(
+                            label: 'Add value',
+                            icon: Icons.add,
+                            onPressed: nutrients.isEmpty
+                                ? null
+                                : () =>
+                                      _openNutrientValueEditor(item, nutrients),
+                          )
+                        : null,
+                  ),
+                  if (valueSnapshot.connectionState != ConnectionState.done ||
+                      nutrientSnapshot.connectionState !=
+                          ConnectionState.done) ...[
+                    const SizedBox(height: AdminTokens.spacingMd),
+                    const Center(child: CircularProgressIndicator()),
+                  ] else if (valueSnapshot.hasError) ...[
+                    const SizedBox(height: AdminTokens.spacingMd),
+                    Text(
+                      valueSnapshot.error.toString(),
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.error,
+                      ),
+                    ),
+                  ] else if (nutrientSnapshot.hasError) ...[
+                    const SizedBox(height: AdminTokens.spacingMd),
+                    Text(
+                      nutrientSnapshot.error.toString(),
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.error,
+                      ),
+                    ),
+                  ] else if (valueSnapshot.data?.isEmpty ?? true) ...[
+                    const SizedBox(height: AdminTokens.spacingMd),
+                    const Text('No nutrient values recorded.'),
+                  ] else ...[
+                    const SizedBox(height: AdminTokens.spacingSm),
+                    ...valueSnapshot.data!.asMap().entries.map((entry) {
+                      final index = entry.key;
+                      final value = entry.value;
+                      return Column(
+                        children: [
+                          if (index > 0)
+                            const Divider(height: AdminTokens.spacingLg),
+                          Row(
+                            children: [
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      value.nutrient.nameAr,
+                                      style: Theme.of(
+                                        context,
+                                      ).textTheme.titleSmall,
+                                    ),
+                                    const SizedBox(
+                                      height: AdminTokens.spacingXxs,
+                                    ),
+                                    Text(
+                                      '${value.nutrientAmount} '
+                                      '${value.nutrient.measurementUnit.symbol} '
+                                      'per ${value.basisG} g • '
+                                      '${value.foodState} • '
+                                      '${value.dataSourceName} '
+                                      '(${value.dataReleaseVersion})',
+                                      style: Theme.of(
+                                        context,
+                                      ).textTheme.bodySmall,
+                                    ),
+                                    if (value.qualityNote != null &&
+                                        value.qualityNote!.isNotEmpty) ...[
+                                      const SizedBox(
+                                        height: AdminTokens.spacingXxs,
+                                      ),
+                                      Text(
+                                        value.qualityNote!,
+                                        style: Theme.of(
+                                          context,
+                                        ).textTheme.bodySmall,
+                                      ),
+                                    ],
+                                  ],
+                                ),
+                              ),
+                              if (_canEdit)
+                                IconButton(
+                                  tooltip: 'Edit nutrient value',
+                                  icon: const Icon(Icons.edit_outlined),
+                                  onPressed: () => _openNutrientValueEditor(
+                                    item,
+                                    nutrients,
+                                    value: value,
+                                  ),
+                                ),
+                            ],
+                          ),
+                        ],
+                      );
+                    }),
+                  ],
+                  if (nutrientSnapshot.connectionState ==
+                          ConnectionState.done &&
+                      !nutrientSnapshot.hasError &&
+                      nutrients.isEmpty) ...[
+                    const SizedBox(height: AdminTokens.spacingSm),
+                    const Text('No active nutrients are available.'),
+                  ],
+                ],
+              ),
+            );
+          },
+        );
+      },
+    );
   }
 
   Widget _buildPortions(FoodItem item, FoodItemLookups lookups) {
@@ -470,6 +631,8 @@ class _FoodItemEditorScreenState extends State<FoodItemEditorScreen> {
               if (item != null) ...[
                 SizedBox(height: sectionGap),
                 _buildPortions(item, lookups),
+                SizedBox(height: sectionGap),
+                _buildNutrientValues(item),
               ],
               if (item == null && lookups.draftReleases.isEmpty) ...[
                 SizedBox(height: sectionGap),

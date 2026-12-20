@@ -1,9 +1,12 @@
 import '../../../../core/api/api_consumer.dart';
+import 'nutrient_repository.dart';
 import '../domain/food_group.dart';
+import '../domain/food_nutrient_value.dart';
 import '../domain/food_item.dart';
 import '../domain/food_item_lookups.dart';
 import '../domain/food_portion.dart';
 import '../domain/measurement_unit.dart';
+import '../domain/nutrient.dart';
 
 class FoodItemRepository {
   FoodItemRepository({required this.apiConsumer});
@@ -86,6 +89,80 @@ class FoodItemRepository {
               FoodPortion.fromJson(Map<String, dynamic>.from(item as Map)),
         )
         .toList();
+  }
+
+  Future<List<FoodNutrientValue>> nutrientValues(int foodItemId) async {
+    final response = await apiConsumer.send(
+      ApiRequest(
+        path: '/staff/reference/food-items/$foodItemId/nutrient-values',
+      ),
+    );
+    if (response.statusCode != 200) {
+      throw StateError(
+        'Food nutrient values request failed: ${response.statusCode}',
+      );
+    }
+    final body = response.body;
+    if (body is! Map<String, dynamic> || body['data'] is! List) {
+      throw const FormatException('Invalid food nutrient values response.');
+    }
+    return (body['data'] as List)
+        .map(
+          (item) => FoodNutrientValue.fromJson(
+            Map<String, dynamic>.from(item as Map),
+          ),
+        )
+        .toList();
+  }
+
+  Future<List<Nutrient>> activeNutrients() {
+    return NutrientRepository(apiConsumer: apiConsumer).listAll(isActive: true);
+  }
+
+  Future<FoodNutrientValue> createNutrientValue(
+    int foodItemId,
+    Map<String, Object?> payload,
+  ) async {
+    final response = await apiConsumer.send(
+      ApiRequest(
+        path: '/staff/reference/food-items/$foodItemId/nutrient-values',
+        method: 'POST',
+        body: payload,
+      ),
+    );
+    if (response.statusCode == 409) {
+      throw StateError('Food item release is not a draft.');
+    }
+    if (response.statusCode != 201) {
+      throw StateError(
+        'Create food nutrient value failed: ${response.statusCode}',
+      );
+    }
+    return _parseNutrientValue(response);
+  }
+
+  Future<FoodNutrientValue> updateNutrientValue(
+    int foodItemId,
+    int foodNutrientValueId,
+    Map<String, Object?> payload,
+  ) async {
+    final response = await apiConsumer.send(
+      ApiRequest(
+        path:
+            '/staff/reference/food-items/$foodItemId/nutrient-values/$foodNutrientValueId',
+        method: 'PATCH',
+        body: payload,
+      ),
+    );
+    if (response.statusCode == 409) {
+      throw StateError('Food item release is not a draft.');
+    }
+    if (response.statusCode != 200) {
+      throw StateError(
+        'Update food nutrient value failed: ${response.statusCode}',
+      );
+    }
+    return _parseNutrientValue(response);
   }
 
   Future<FoodPortion> createPortion(
@@ -196,5 +273,15 @@ class FoodItemRepository {
       throw const FormatException('Invalid food portion response.');
     }
     return FoodPortion.fromJson(Map<String, dynamic>.from(body['data'] as Map));
+  }
+
+  FoodNutrientValue _parseNutrientValue(ApiResponse response) {
+    final body = response.body;
+    if (body is! Map<String, dynamic> || body['data'] is! Map) {
+      throw const FormatException('Invalid food nutrient value response.');
+    }
+    return FoodNutrientValue.fromJson(
+      Map<String, dynamic>.from(body['data'] as Map),
+    );
   }
 }

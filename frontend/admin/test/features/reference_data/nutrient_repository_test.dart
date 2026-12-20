@@ -18,6 +18,35 @@ class FixtureApiConsumer implements ApiConsumer {
   }
 }
 
+class PaginatedApiConsumer implements ApiConsumer {
+  final requests = <ApiRequest>[];
+
+  @override
+  void setAccessToken(String token) {}
+
+  @override
+  Future<ApiResponse> send(ApiRequest request) async {
+    requests.add(request);
+    final page = Uri.parse(request.path).queryParameters['page'];
+    final item = Map<String, dynamic>.from(nutrient)
+      ..['nutrient_id'] = page == '1' ? 8 : 9
+      ..['nutrient_code'] = page == '1' ? 'VITAMIN_C' : 'VITAMIN_D';
+
+    return ApiResponse(
+      statusCode: 200,
+      body: {
+        'data': [item],
+        'meta': {
+          'current_page': int.parse(page!),
+          'last_page': 2,
+          'total': 101,
+          'per_page': 100,
+        },
+      },
+    );
+  }
+}
+
 const unit = {
   'unit_id': 3,
   'unit_code': 'MG',
@@ -59,9 +88,7 @@ void main() {
       ),
     );
 
-    final page = await NutrientRepository(
-      apiConsumer: apiConsumer,
-    ).list(
+    final page = await NutrientRepository(apiConsumer: apiConsumer).list(
       page: 2,
       search: 'vitamin c',
       nutrientGroup: 'vitamin',
@@ -90,12 +117,23 @@ void main() {
       ),
     );
 
-    final units = await NutrientRepository(
-      apiConsumer: apiConsumer,
-    ).lookups();
+    final units = await NutrientRepository(apiConsumer: apiConsumer).lookups();
 
     expect(apiConsumer.lastRequest?.path, '/staff/reference/nutrients/lookups');
     expect(units.single.unitId, 3);
     expect(units.single.isActive, isTrue);
+  });
+
+  test('loads all active nutrients across result pages', () async {
+    final apiConsumer = PaginatedApiConsumer();
+
+    final nutrients = await NutrientRepository(
+      apiConsumer: apiConsumer,
+    ).listAll(isActive: true);
+
+    expect(nutrients.map((item) => item.nutrientId), [8, 9]);
+    expect(apiConsumer.requests, hasLength(2));
+    expect(apiConsumer.requests[0].path, contains('per_page=100'));
+    expect(apiConsumer.requests[1].path, contains('page=2'));
   });
 }

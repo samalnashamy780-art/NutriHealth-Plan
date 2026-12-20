@@ -47,4 +47,9 @@ class FoodItem extends Model
     {
         return $this->hasMany(FoodPortion::class, 'food_item_id', 'food_item_id');
     }
+
+    public function nutrientValues(): HasMany
+    {
+        return $this->hasMany(FoodNutrientValue::class, 'food_item_id', 'food_item_id');
+    }
 }

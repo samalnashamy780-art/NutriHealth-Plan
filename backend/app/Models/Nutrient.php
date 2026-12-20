@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Nutrient extends Model
 {
@@ -32,5 +33,10 @@ class Nutrient extends Model
     public function unit(): BelongsTo
     {
         return $this->belongsTo(MeasurementUnit::class, 'unit_id', 'unit_id');
+    }
+
+    public function foodNutrientValues(): HasMany
+    {
+        return $this->hasMany(FoodNutrientValue::class, 'nutrient_id', 'nutrient_id');
     }
 }
