@@ -25,16 +25,18 @@ class AdminNavigationShell extends StatelessWidget {
         ? 4
         : path.startsWith('/nutrients')
         ? 5
-        : path.startsWith('/allergens')
+        : path.startsWith('/health-indicators')
         ? 6
-        : path.startsWith('/data-sources')
+        : path.startsWith('/allergens')
         ? 7
-        : path.startsWith('/data-releases')
+        : path.startsWith('/data-sources')
         ? 8
-        : path.startsWith('/audit-events')
+        : path.startsWith('/data-releases')
         ? 9
-        : path == '/login'
+        : path.startsWith('/audit-events')
         ? 10
+        : path == '/login'
+        ? 11
         : 0;
 
     return Scaffold(
@@ -77,14 +79,16 @@ class AdminNavigationShell extends StatelessWidget {
                   } else if (index == 5) {
                     context.go('/nutrients');
                   } else if (index == 6) {
-                    context.go('/allergens');
+                    context.go('/health-indicators');
                   } else if (index == 7) {
-                    context.go('/data-sources');
+                    context.go('/allergens');
                   } else if (index == 8) {
-                    context.go('/data-releases');
+                    context.go('/data-sources');
                   } else if (index == 9) {
-                    context.go('/audit-events');
+                    context.go('/data-releases');
                   } else if (index == 10) {
+                    context.go('/audit-events');
+                  } else if (index == 11) {
                     context.go('/login');
                   } else {
                     context.go('/');
@@ -114,6 +118,10 @@ class AdminNavigationShell extends StatelessWidget {
                   NavigationRailDestination(
                     icon: const Icon(Icons.science_outlined),
                     label: Text(AdminStrings.nutrients(locale)),
+                  ),
+                  NavigationRailDestination(
+                    icon: const Icon(Icons.monitor_heart_outlined),
+                    label: const Text('Health indicators'),
                   ),
                   NavigationRailDestination(
                     icon: const Icon(Icons.coronavirus_outlined),

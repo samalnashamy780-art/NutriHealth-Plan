@@ -33,6 +33,10 @@ import '../../features/admin/reference_data/presentation/allergens_screen.dart';
 import '../../features/admin/reference_data/presentation/allergen_editor_screen.dart';
 import '../../features/admin/governance/data/audit_event_repository.dart';
 import '../../features/admin/governance/presentation/audit_events_screen.dart';
+import '../../features/admin/medical/data/health_indicator_repository.dart';
+import '../../features/admin/medical/domain/health_indicator.dart';
+import '../../features/admin/medical/presentation/health_indicator_editor_screen.dart';
+import '../../features/admin/medical/presentation/health_indicators_screen.dart';
 import '../../features/admin/reference_data/domain/dish.dart';
 import '../../features/admin/reference_data/domain/food_item.dart';
 import '../../features/admin/reference_data/domain/nutrient.dart';
@@ -100,6 +104,37 @@ class AdminRouter {
               repository: NutrientRepository(
                 apiConsumer: providers.apiConsumer,
               ),
+            ),
+          ),
+          GoRoute(
+            path: '/health-indicators',
+            builder: (context, state) => HealthIndicatorsScreen(
+              repository: HealthIndicatorRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+            ),
+          ),
+          GoRoute(
+            path: '/health-indicators/new',
+            builder: (context, state) => HealthIndicatorEditorScreen(
+              repository: HealthIndicatorRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+              unitRepository: MeasurementUnitRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+            ),
+          ),
+          GoRoute(
+            path: '/health-indicators/edit',
+            builder: (context, state) => HealthIndicatorEditorScreen(
+              repository: HealthIndicatorRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+              unitRepository: MeasurementUnitRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+              indicator: state.extra as HealthIndicator?,
             ),
           ),
           GoRoute(

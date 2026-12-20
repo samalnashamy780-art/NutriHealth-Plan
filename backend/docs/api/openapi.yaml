@@ -12,6 +12,10 @@ servers:
 tags:
   - name: Authentication
     description: Staff authentication and account session
+  - name: Member Profile
+    description: Authenticated member nutrition profile
+  - name: Health Indicators
+    description: Health indicator catalog
   - name: Data Sources
     description: Traceable source metadata used by data releases
   - name: Data Releases
@@ -109,6 +113,65 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/Forbidden'
+  /member/profile/nutrition:
+    get:
+      tags: [Member Profile]
+      operationId: getNutritionProfile
+      summary: Get the authenticated member nutrition profile
+      responses:
+        '200':
+          description: Nutrition profile or null
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+    put:
+      tags: [Member Profile]
+      operationId: upsertNutritionProfile
+      summary: Create or update the authenticated member nutrition profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                date_of_birth:
+                  type: string
+                  format: date
+                  nullable: true
+                sex:
+                  type: string
+                  enum: [female, male, unspecified]
+                activity_level:
+                  type: string
+                  enum: [sedentary, light, moderate, active, very_active]
+                physiological_state:
+                  type: string
+                  enum: [none, pregnancy, lactation]
+                nutrition_goal:
+                  type: string
+                  enum: [balanced, maintain, weight_loss, weight_gain, therapeutic, other]
+                dietary_pattern:
+                  type: string
+                  enum: [omnivore, vegetarian, vegan, pescatarian, flexitarian, other]
+                  nullable: true
+                preferred_meals_per_day:
+                  type: integer
+                  minimum: 2
+                  maximum: 8
+                  nullable: true
+                profile_notes:
+                  type: string
+                  maxLength: 10000
+                  nullable: true
+      responses:
+        '200':
+          description: Nutrition profile updated
+        '201':
+          description: Nutrition profile created
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '422':
+          $ref: '#/components/responses/Validation'
         '422':
           $ref: '#/components/responses/Validation'
     post:
@@ -600,6 +663,123 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/Forbidden'
+  /staff/medical/health-indicators:
+    get:
+      tags: [Health Indicators]
+      operationId: listHealthIndicators
+      summary: List health indicators
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PerPage'
+        - name: search
+          in: query
+          schema:
+            type: string
+            maxLength: 150
+        - name: indicator_type
+          in: query
+          schema:
+            type: string
+            enum: [laboratory, vital_sign, anthropometric, other]
+        - name: value_kind
+          in: query
+          schema:
+            type: string
+            enum: [numeric, text]
+        - name: is_active
+          in: query
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: Paginated health indicators
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    post:
+      tags: [Health Indicators]
+      operationId: createHealthIndicator
+      summary: Create a health indicator
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [indicator_code, name_ar, indicator_type, value_kind]
+              properties:
+                indicator_code:
+                  type: string
+                  maxLength: 80
+                name_ar:
+                  type: string
+                  maxLength: 180
+                name_en:
+                  type: string
+                  maxLength: 180
+                  nullable: true
+                indicator_type:
+                  type: string
+                  enum: [laboratory, vital_sign, anthropometric, other]
+                default_unit_id:
+                  type: integer
+                  format: int64
+                  nullable: true
+                value_kind:
+                  type: string
+                  enum: [numeric, text]
+                description:
+                  type: string
+                  nullable: true
+                is_active:
+                  type: boolean
+      responses:
+        '201':
+          description: Health indicator created
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/Validation'
+  /staff/medical/health-indicators/{health_indicator_id}:
+    parameters:
+      - name: health_indicator_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+    get:
+      tags: [Health Indicators]
+      operationId: getHealthIndicator
+      summary: Get a health indicator
+      responses:
+        '200':
+          description: Health indicator
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      tags: [Health Indicators]
+      operationId: updateHealthIndicator
+      summary: Update a health indicator
+      responses:
+        '200':
+          description: Health indicator updated
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/Validation'
   /staff/reference/nutrients/lookups:
     get:
       tags: [Nutrients]
