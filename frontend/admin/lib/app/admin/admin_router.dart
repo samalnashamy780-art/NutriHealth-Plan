@@ -8,6 +8,7 @@ import '../../features/admin/reference_data/data/food_group_repository.dart';
 import '../../features/admin/reference_data/data/dish_repository.dart';
 import '../../features/admin/reference_data/data/food_item_repository.dart';
 import '../../features/admin/reference_data/data/nutrient_repository.dart';
+import '../../features/admin/reference_data/data/data_source_repository.dart';
 import '../../features/admin/reference_data/domain/food_group.dart';
 import '../../features/admin/reference_data/domain/measurement_unit.dart';
 import '../../features/admin/reference_data/presentation/measurement_unit_editor_screen.dart';
@@ -21,9 +22,12 @@ import '../../features/admin/reference_data/presentation/food_items_screen.dart'
 import '../../features/admin/reference_data/presentation/food_item_editor_screen.dart';
 import '../../features/admin/reference_data/presentation/nutrients_screen.dart';
 import '../../features/admin/reference_data/presentation/nutrient_editor_screen.dart';
+import '../../features/admin/reference_data/presentation/data_sources_screen.dart';
+import '../../features/admin/reference_data/presentation/data_source_editor_screen.dart';
 import '../../features/admin/reference_data/domain/dish.dart';
 import '../../features/admin/reference_data/domain/food_item.dart';
 import '../../features/admin/reference_data/domain/nutrient.dart';
+import '../../features/admin/reference_data/domain/data_source.dart';
 import 'admin_navigation_shell.dart';
 
 class AdminRouter {
@@ -76,6 +80,25 @@ class AdminRouter {
         path: '/nutrients',
         builder: (context, state) => NutrientsScreen(
           repository: NutrientRepository(apiConsumer: providers.apiConsumer),
+        ),
+      ),
+      GoRoute(
+        path: '/data-sources',
+        builder: (context, state) => DataSourcesScreen(
+          repository: DataSourceRepository(apiConsumer: providers.apiConsumer),
+        ),
+      ),
+      GoRoute(
+        path: '/data-sources/new',
+        builder: (context, state) => DataSourceEditorScreen(
+          repository: DataSourceRepository(apiConsumer: providers.apiConsumer),
+        ),
+      ),
+      GoRoute(
+        path: '/data-sources/edit',
+        builder: (context, state) => DataSourceEditorScreen(
+          repository: DataSourceRepository(apiConsumer: providers.apiConsumer),
+          source: state.extra as DataSource?,
         ),
       ),
       GoRoute(

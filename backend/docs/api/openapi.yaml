@@ -4,13 +4,16 @@ info:
   version: 0.1.0
   description: |
     Contract for the implemented authentication and staff reference-data endpoints:
-    measurement units, food groups, nutrients, dishes, food items, and food nutrient values.
+    data sources, measurement units, food groups, nutrients, dishes, food items,
+    and food nutrient values.
     Values use snake_case.
 servers:
   - url: /api/v1
 tags:
   - name: Authentication
     description: Staff authentication and account session
+  - name: Data Sources
+    description: Traceable source metadata used by data releases
   - name: Measurement Units
     description: Reference measurement-unit catalog
   - name: Food Groups
@@ -71,6 +74,111 @@ paths:
                 $ref: '#/components/schemas/AccountResponse'
         '401':
           $ref: '#/components/responses/Unauthorized'
+  /staff/governance/data-sources:
+    get:
+      tags: [Data Sources]
+      operationId: listDataSources
+      summary: List data sources
+      description: Readers may be data editors, reviewers, or administrators.
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PerPage'
+        - name: search
+          in: query
+          schema:
+            type: string
+            maxLength: 150
+        - name: publisher_type
+          in: query
+          schema:
+            $ref: '#/components/schemas/DataSourcePublisherType'
+        - name: source_type
+          in: query
+          schema:
+            $ref: '#/components/schemas/DataSourceType'
+      responses:
+        '200':
+          description: Paginated data sources
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DataSourcePage'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/Validation'
+    post:
+      tags: [Data Sources]
+      operationId: createDataSource
+      summary: Create a data source
+      description: Source metadata changes are audited; data sources cannot be deleted.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DataSourceCreate'
+      responses:
+        '201':
+          description: Data source created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DataSourceResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/Validation'
+  /staff/governance/data-sources/{data_source_id}:
+    parameters:
+      - $ref: '#/components/parameters/DataSourceId'
+    get:
+      tags: [Data Sources]
+      operationId: getDataSource
+      summary: Get a data source
+      responses:
+        '200':
+          description: Data source
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DataSourceResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      tags: [Data Sources]
+      operationId: updateDataSource
+      summary: Update data source metadata
+      description: Metadata updates are audited so existing release lineage remains traceable.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DataSourceUpdate'
+      responses:
+        '200':
+          description: Data source updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DataSourceResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/Validation'
   /staff/reference/measurement-units:
     get:
       tags: [Measurement Units]
@@ -975,6 +1083,14 @@ components:
         type: integer
         format: int64
         minimum: 1
+    DataSourceId:
+      name: data_source_id
+      in: path
+      required: true
+      schema:
+        type: integer
+        format: int64
+        minimum: 1
     FoodPortionId:
       name: food_portion_id
       in: path
@@ -1238,6 +1354,194 @@ components:
             rejected_rows:
               type: integer
               enum: [0]
+    DataSourcePublisherType:
+      type: string
+      enum:
+        - government
+        - international_body
+        - professional_society
+        - academic
+        - commercial
+        - internal
+        - other
+    DataSourceType:
+      type: string
+      enum:
+        - food_database
+        - nutrient_reference
+        - guideline
+        - literature
+        - other
+    DataSourceCreate:
+      type: object
+      required: [source_name]
+      properties:
+        source_code:
+          type: string
+          nullable: true
+          maxLength: 80
+        source_name:
+          type: string
+          minLength: 1
+          maxLength: 220
+        publisher:
+          type: string
+          nullable: true
+          maxLength: 220
+        publisher_type:
+          allOf:
+            - $ref: '#/components/schemas/DataSourcePublisherType'
+          default: other
+        description:
+          type: string
+          nullable: true
+          maxLength: 10000
+        source_type:
+          allOf:
+            - $ref: '#/components/schemas/DataSourceType'
+          default: other
+        publication_year:
+          type: integer
+          minimum: 1900
+          maximum: 2100
+          nullable: true
+        source_url:
+          type: string
+          format: uri
+          maxLength: 2048
+          nullable: true
+        citation_text:
+          type: string
+          nullable: true
+          maxLength: 10000
+        accessed_on:
+          type: string
+          format: date
+          nullable: true
+        license_note:
+          type: string
+          nullable: true
+          maxLength: 10000
+    DataSourceUpdate:
+      type: object
+      properties:
+        source_code:
+          type: string
+          nullable: true
+          maxLength: 80
+        source_name:
+          type: string
+          minLength: 1
+          maxLength: 220
+        publisher:
+          type: string
+          nullable: true
+          maxLength: 220
+        publisher_type:
+          $ref: '#/components/schemas/DataSourcePublisherType'
+        description:
+          type: string
+          nullable: true
+          maxLength: 10000
+        source_type:
+          $ref: '#/components/schemas/DataSourceType'
+        publication_year:
+          type: integer
+          minimum: 1900
+          maximum: 2100
+          nullable: true
+        source_url:
+          type: string
+          format: uri
+          maxLength: 2048
+          nullable: true
+        citation_text:
+          type: string
+          nullable: true
+          maxLength: 10000
+        accessed_on:
+          type: string
+          format: date
+          nullable: true
+        license_note:
+          type: string
+          nullable: true
+          maxLength: 10000
+    DataSource:
+      type: object
+      required:
+        - data_source_id
+        - source_code
+        - source_name
+        - publisher
+        - publisher_type
+        - description
+        - source_type
+        - publication_year
+        - source_url
+        - citation_text
+        - accessed_on
+        - license_note
+        - created_at
+        - updated_at
+      properties:
+        data_source_id:
+          type: integer
+          format: int64
+        source_code:
+          type: string
+          nullable: true
+        source_name:
+          type: string
+        publisher:
+          type: string
+          nullable: true
+        publisher_type:
+          $ref: '#/components/schemas/DataSourcePublisherType'
+        description:
+          type: string
+          nullable: true
+        source_type:
+          $ref: '#/components/schemas/DataSourceType'
+        publication_year:
+          type: integer
+          nullable: true
+        source_url:
+          type: string
+          format: uri
+          nullable: true
+        citation_text:
+          type: string
+          nullable: true
+        accessed_on:
+          type: string
+          format: date
+          nullable: true
+        license_note:
+          type: string
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    DataSourceResponse:
+      type: object
+      required: [data]
+      properties:
+        data:
+          $ref: '#/components/schemas/DataSource'
+    DataSourcePage:
+      type: object
+      required: [data, meta]
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/DataSource'
+        meta:
+          $ref: '#/components/schemas/PageMeta'
     NutrientGroup:
       type: string
       enum:
