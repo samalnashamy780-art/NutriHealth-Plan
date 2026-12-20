@@ -14,6 +14,8 @@ tags:
     description: Staff authentication and account session
   - name: Data Sources
     description: Traceable source metadata used by data releases
+  - name: Data Releases
+    description: Source-bound draft releases; review and publication require separate governance workflows
   - name: Measurement Units
     description: Reference measurement-unit catalog
   - name: Food Groups
@@ -177,6 +179,118 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/Validation'
+  /staff/governance/data-releases:
+    get:
+      tags: [Data Releases]
+      operationId: listDataReleases
+      summary: List data releases
+      description: Readers may be data editors, reviewers, or administrators.
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PerPage'
+        - name: search
+          in: query
+          description: Search version label, source code, or source name.
+          schema:
+            type: string
+            maxLength: 150
+        - name: data_source_id
+          in: query
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+        - name: release_status
+          in: query
+          schema:
+            $ref: '#/components/schemas/DataReleaseStatus'
+      responses:
+        '200':
+          description: Paginated data releases
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DataReleasePage'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/Validation'
+    post:
+      tags: [Data Releases]
+      operationId: createDraftDataRelease
+      summary: Create a draft data release
+      description: >
+        New releases always start in draft. Clients cannot set release_status or
+        published_at, and source lineage cannot be changed after creation.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DataReleaseCreate'
+      responses:
+        '201':
+          description: Draft data release created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DataReleaseResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/Validation'
+  /staff/governance/data-releases/{data_release_id}:
+    parameters:
+      - $ref: '#/components/parameters/DataReleaseId'
+    get:
+      tags: [Data Releases]
+      operationId: getDataRelease
+      summary: Get a data release
+      responses:
+        '200':
+          description: Data release with source summary
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DataReleaseResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      tags: [Data Releases]
+      operationId: updateDraftDataRelease
+      summary: Update draft release metadata
+      description: Only draft metadata can be edited. Status transitions are not exposed by this operation.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DataReleaseUpdate'
+      responses:
+        '200':
+          description: Draft data release updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DataReleaseResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          description: The release is no longer a draft
         '422':
           $ref: '#/components/responses/Validation'
   /staff/reference/measurement-units:
@@ -1091,6 +1205,14 @@ components:
         type: integer
         format: int64
         minimum: 1
+    DataReleaseId:
+      name: data_release_id
+      in: path
+      required: true
+      schema:
+        type: integer
+        format: int64
+        minimum: 1
     FoodPortionId:
       name: food_portion_id
       in: path
@@ -1540,6 +1662,109 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/DataSource'
+        meta:
+          $ref: '#/components/schemas/PageMeta'
+    DataReleaseStatus:
+      type: string
+      enum: [draft, in_review, approved, published, rejected, archived]
+    DataReleaseCreate:
+      type: object
+      required: [data_source_id, version_label]
+      properties:
+        data_source_id:
+          type: integer
+          format: int64
+          minimum: 1
+        version_label:
+          type: string
+          minLength: 1
+          maxLength: 100
+        release_date:
+          type: string
+          format: date
+          nullable: true
+        notes:
+          type: string
+          nullable: true
+          maxLength: 10000
+    DataReleaseUpdate:
+      type: object
+      properties:
+        version_label:
+          type: string
+          minLength: 1
+          maxLength: 100
+        release_date:
+          type: string
+          format: date
+          nullable: true
+        notes:
+          type: string
+          nullable: true
+          maxLength: 10000
+    DataRelease:
+      type: object
+      required:
+        - data_release_id
+        - data_source_id
+        - data_source
+        - version_label
+        - release_date
+        - imported_at
+        - release_status
+        - notes
+        - published_at
+      properties:
+        data_release_id:
+          type: integer
+          format: int64
+        data_source_id:
+          type: integer
+          format: int64
+        data_source:
+          type: object
+          required: [data_source_id, source_code, source_name]
+          properties:
+            data_source_id:
+              type: integer
+              format: int64
+            source_code:
+              type: string
+              nullable: true
+            source_name:
+              type: string
+        version_label:
+          type: string
+        release_date:
+          type: string
+          format: date
+          nullable: true
+        imported_at:
+          type: string
+          format: date-time
+        release_status:
+          $ref: '#/components/schemas/DataReleaseStatus'
+        notes:
+          type: string
+          nullable: true
+        published_at:
+          type: string
+          format: date-time
+          nullable: true
+    DataReleaseResponse:
+      type: object
+      required: [data]
+      properties:
+        data:
+          $ref: '#/components/schemas/DataRelease'
+    DataReleasePage:
+      type: object
+      required: [data, meta]
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/DataRelease'
         meta:
           $ref: '#/components/schemas/PageMeta'
     NutrientGroup:

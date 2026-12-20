@@ -25,8 +25,10 @@ class AdminNavigationShell extends StatelessWidget {
         ? 5
         : path.startsWith('/data-sources')
         ? 6
-        : path == '/login'
+        : path.startsWith('/data-releases')
         ? 7
+        : path == '/login'
+        ? 8
         : 0;
 
     return Scaffold(
@@ -56,6 +58,7 @@ class AdminNavigationShell extends StatelessWidget {
               NavigationRail(
                 selectedIndex: selectedIndex,
                 labelType: NavigationRailLabelType.all,
+                scrollable: true,
                 onDestinationSelected: (index) {
                   if (index == 1) {
                     context.go('/measurement-units');
@@ -70,6 +73,8 @@ class AdminNavigationShell extends StatelessWidget {
                   } else if (index == 6) {
                     context.go('/data-sources');
                   } else if (index == 7) {
+                    context.go('/data-releases');
+                  } else if (index == 8) {
                     context.go('/login');
                   } else {
                     context.go('/');
@@ -103,6 +108,10 @@ class AdminNavigationShell extends StatelessWidget {
                   NavigationRailDestination(
                     icon: const Icon(Icons.source_outlined),
                     label: Text(AdminStrings.dataSources(locale)),
+                  ),
+                  NavigationRailDestination(
+                    icon: const Icon(Icons.inventory_2_outlined),
+                    label: Text(AdminStrings.dataReleases(locale)),
                   ),
                   NavigationRailDestination(
                     icon: const Icon(Icons.login),

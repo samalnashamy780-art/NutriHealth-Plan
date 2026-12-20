@@ -1,0 +1,87 @@
+import '../../../../core/api/api_consumer.dart';
+import '../domain/data_release.dart';
+
+class DataReleaseRepository {
+  DataReleaseRepository({required this.apiConsumer});
+
+  final ApiConsumer apiConsumer;
+
+  Future<DataReleasePage> list({
+    int page = 1,
+    int perPage = 25,
+    String? search,
+    int? dataSourceId,
+    String? releaseStatus,
+  }) async {
+    final query = <String, String>{
+      'page': '$page',
+      'per_page': '$perPage',
+      'search': ?search,
+      'data_source_id': ?dataSourceId?.toString(),
+      'release_status': ?releaseStatus,
+    };
+    final path =
+        '/staff/governance/data-releases?${Uri(queryParameters: query).query}';
+    final response = await apiConsumer.send(ApiRequest(path: path));
+    if (response.statusCode != 200) {
+      throw StateError('Data releases request failed: ${response.statusCode}');
+    }
+
+    final body = response.body;
+    if (body is! Map<String, dynamic> ||
+        body['data'] is! List ||
+        body['meta'] is! Map) {
+      throw const FormatException('Invalid data releases response.');
+    }
+    final meta = Map<String, dynamic>.from(body['meta'] as Map);
+    final items = body['data'] as List;
+
+    return DataReleasePage(
+      releases: items.map((item) {
+        if (item is! Map) {
+          throw const FormatException('Invalid data release item.');
+        }
+        return DataRelease.fromJson(Map<String, dynamic>.from(item));
+      }).toList(),
+      currentPage: meta['current_page'] as int,
+      lastPage: meta['last_page'] as int,
+      total: meta['total'] as int,
+    );
+  }
+
+  Future<DataRelease> create(Map<String, Object?> payload) async {
+    final response = await apiConsumer.send(
+      ApiRequest(
+        path: '/staff/governance/data-releases',
+        method: 'POST',
+        body: payload,
+      ),
+    );
+    return _parseOne(response, 201);
+  }
+
+  Future<DataRelease> update(
+    int dataReleaseId,
+    Map<String, Object?> payload,
+  ) async {
+    final response = await apiConsumer.send(
+      ApiRequest(
+        path: '/staff/governance/data-releases/$dataReleaseId',
+        method: 'PATCH',
+        body: payload,
+      ),
+    );
+    return _parseOne(response, 200);
+  }
+
+  DataRelease _parseOne(ApiResponse response, int successStatus) {
+    if (response.statusCode != successStatus) {
+      throw StateError('Data release request failed: ${response.statusCode}');
+    }
+    final body = response.body;
+    if (body is! Map<String, dynamic> || body['data'] is! Map) {
+      throw const FormatException('Invalid data release response.');
+    }
+    return DataRelease.fromJson(Map<String, dynamic>.from(body['data'] as Map));
+  }
+}

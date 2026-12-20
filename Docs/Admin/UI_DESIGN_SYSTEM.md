@@ -70,12 +70,13 @@ The route source is
 | Dishes | `/dishes` | List and management; create via `/dishes/new`. |
 | Food items | `/food-items` | List and management; create via `/food-items/new`. |
 | Data sources | `/data-sources` | Search/filter and audited metadata editing; create via `/data-sources/new`. |
+| Data releases | `/data-releases` | Search/filter; create draft via `/data-releases/new`; only draft metadata can be edited. |
 | Food portions | In the food-item editor | Open a draft food item and scroll to its portions section. |
 
 Edit routes (`/measurement-units/edit`, `/food-groups/edit`, `/dishes/edit`,
-`/food-items/edit`, and `/data-sources/edit`) receive the selected record
-through router state. Open them from their list rather than pasting the route
-into the address bar.
+`/food-items/edit`, `/data-sources/edit`, and `/data-releases/edit`) receive the
+selected record through router state. Open them from their list rather than
+pasting the route into the address bar.
 
 ## Data-heavy screens
 

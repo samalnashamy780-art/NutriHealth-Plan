@@ -26,4 +26,8 @@ return [
         'read' => ['data_editor', 'reviewer', 'administrator'],
         'write' => ['data_editor', 'administrator'],
     ],
+    'data_releases' => [
+        'read' => ['data_editor', 'reviewer', 'administrator'],
+        'write' => ['data_editor', 'administrator'],
+    ],
 ];

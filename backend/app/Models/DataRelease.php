@@ -13,6 +13,23 @@ class DataRelease extends Model
 
     public $timestamps = false;
 
+    protected $fillable = [
+        'data_source_id',
+        'version_label',
+        'release_date',
+        'notes',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'data_source_id' => 'integer',
+            'release_date' => 'date:Y-m-d',
+            'imported_at' => 'datetime',
+            'published_at' => 'datetime',
+        ];
+    }
+
     public function dataSource(): BelongsTo
     {
         return $this->belongsTo(DataSource::class, 'data_source_id', 'data_source_id');

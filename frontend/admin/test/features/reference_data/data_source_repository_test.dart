@@ -86,4 +86,44 @@ void main() {
     expect(apiConsumer.requests[1].path, '/staff/governance/data-sources/12');
     expect(apiConsumer.requests[1].method, 'PATCH');
   });
+
+  test('loads source options across all pages', () async {
+    final apiConsumer = FixtureApiConsumer([
+      const ApiResponse(
+        statusCode: 200,
+        body: {
+          'data': [source],
+          'meta': {
+            'current_page': 1,
+            'last_page': 2,
+            'total': 101,
+            'per_page': 100,
+          },
+        },
+      ),
+      ApiResponse(
+        statusCode: 200,
+        body: {
+          'data': [
+            {...source, 'data_source_id': 13, 'source_code': 'SECOND-SOURCE'},
+          ],
+          'meta': {
+            'current_page': 2,
+            'last_page': 2,
+            'total': 101,
+            'per_page': 100,
+          },
+        },
+      ),
+    ]);
+
+    final sources = await DataSourceRepository(
+      apiConsumer: apiConsumer,
+    ).listAll();
+
+    expect(sources.map((item) => item.dataSourceId), [12, 13]);
+    expect(apiConsumer.requests, hasLength(2));
+    expect(apiConsumer.requests.first.path, contains('per_page=100'));
+    expect(apiConsumer.requests.last.path, contains('page=2'));
+  });
 }

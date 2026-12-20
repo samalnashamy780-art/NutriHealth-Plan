@@ -29,6 +29,115 @@ abstract final class AdminStrings {
     };
   }
 
+  static String dataReleases(AdminLocale locale) {
+    return switch (locale) {
+      AdminLocale.ar => 'إصدارات البيانات',
+      AdminLocale.en => 'Data releases',
+    };
+  }
+
+  static String dataReleaseCreate(AdminLocale locale) {
+    return switch (locale) {
+      AdminLocale.ar => 'إنشاء إصدار مسودة',
+      AdminLocale.en => 'Create draft release',
+    };
+  }
+
+  static String dataReleaseEdit(AdminLocale locale) {
+    return switch (locale) {
+      AdminLocale.ar => 'تعديل بيانات المسودة',
+      AdminLocale.en => 'Edit draft metadata',
+    };
+  }
+
+  static String dataReleaseVersion(AdminLocale locale) {
+    return switch (locale) {
+      AdminLocale.ar => 'معرّف الإصدار',
+      AdminLocale.en => 'Version label',
+    };
+  }
+
+  static String dataReleaseSource(AdminLocale locale) {
+    return switch (locale) {
+      AdminLocale.ar => 'مصدر البيانات',
+      AdminLocale.en => 'Data source',
+    };
+  }
+
+  static String dataReleaseDate(AdminLocale locale) {
+    return switch (locale) {
+      AdminLocale.ar => 'تاريخ الإصدار (YYYY-MM-DD)',
+      AdminLocale.en => 'Release date (YYYY-MM-DD)',
+    };
+  }
+
+  static String dataReleaseNotes(AdminLocale locale) {
+    return switch (locale) {
+      AdminLocale.ar => 'ملاحظات الإصدار',
+      AdminLocale.en => 'Release notes',
+    };
+  }
+
+  static String allReleaseStatuses(AdminLocale locale) {
+    return switch (locale) {
+      AdminLocale.ar => 'كل الحالات',
+      AdminLocale.en => 'All statuses',
+    };
+  }
+
+  static String searchDataReleases(AdminLocale locale) {
+    return switch (locale) {
+      AdminLocale.ar => 'ابحث بالإصدار أو المصدر',
+      AdminLocale.en => 'Search version or source',
+    };
+  }
+
+  static String noDataReleases(AdminLocale locale) {
+    return switch (locale) {
+      AdminLocale.ar => 'لا توجد إصدارات بيانات',
+      AdminLocale.en => 'No data releases found',
+    };
+  }
+
+  static String onlyDraftReleaseEditable(AdminLocale locale) {
+    return switch (locale) {
+      AdminLocale.ar =>
+        'هذا الإصدار ليس مسودة؛ بياناته للقراءة فقط ولا يمكن تعديلها.',
+      AdminLocale.en =>
+        'This release is not a draft. Its metadata is read-only.',
+    };
+  }
+
+  static String releaseStatusName(AdminLocale locale, String status) {
+    if (locale == AdminLocale.ar) {
+      return switch (status) {
+        'draft' => 'مسودة',
+        'in_review' => 'قيد المراجعة',
+        'approved' => 'معتمد',
+        'published' => 'منشور',
+        'rejected' => 'مرفوض',
+        'archived' => 'مؤرشف',
+        _ => status,
+      };
+    }
+    return switch (status) {
+      'draft' => 'Draft',
+      'in_review' => 'In review',
+      'approved' => 'Approved',
+      'published' => 'Published',
+      'rejected' => 'Rejected',
+      'archived' => 'Archived',
+      _ => status,
+    };
+  }
+
+  static String invalidReleaseDate(AdminLocale locale) {
+    return switch (locale) {
+      AdminLocale.ar => 'أدخل التاريخ بصيغة YYYY-MM-DD',
+      AdminLocale.en => 'Enter the date as YYYY-MM-DD',
+    };
+  }
+
   static String dataSourceCreate(AdminLocale locale) {
     return switch (locale) {
       AdminLocale.ar => 'إضافة مصدر بيانات',

@@ -49,6 +49,18 @@ class DataSourceRepository {
     );
   }
 
+  Future<List<DataSource>> listAll() async {
+    final firstPage = await list(perPage: 100);
+    final sources = [...firstPage.sources];
+
+    for (var page = 2; page <= firstPage.lastPage; page++) {
+      final result = await list(page: page, perPage: 100);
+      sources.addAll(result.sources);
+    }
+
+    return sources;
+  }
+
   Future<DataSource> create(Map<String, Object?> payload) async {
     final response = await apiConsumer.send(
       ApiRequest(

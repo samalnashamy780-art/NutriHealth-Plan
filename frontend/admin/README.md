@@ -13,6 +13,8 @@ The project follows Presentation -> Domain -> Data -> Core boundaries.
   management. Nutrient values show their unit, food state, gram basis, and
   source/release lineage.
 - Nutrient catalog list, search/filter, and create/update.
+- Data-source catalog with bilingual filters and source metadata editing.
+- Data-release catalog with draft creation and draft-only metadata updates.
 - Shared Material 3 light/dark theme, status badges, page headers, cards, and
   dialogs.
 
@@ -38,6 +40,8 @@ Open the relevant screen directly:
 - Dishes: `http://127.0.0.1:5300/#/dishes`
 - Food items: `http://127.0.0.1:5300/#/food-items`
 - Nutrient catalog: `http://127.0.0.1:5300/#/nutrients`
+- Data sources: `http://127.0.0.1:5300/#/data-sources`
+- Data releases: `http://127.0.0.1:5300/#/data-releases`
 
 To browse food nutrient values, open Food items, select a food item in a draft
 release, choose Edit, then scroll to **Nutrient values**. Direct edit URLs need

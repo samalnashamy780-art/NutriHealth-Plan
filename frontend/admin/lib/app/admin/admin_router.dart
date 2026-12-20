@@ -9,6 +9,7 @@ import '../../features/admin/reference_data/data/dish_repository.dart';
 import '../../features/admin/reference_data/data/food_item_repository.dart';
 import '../../features/admin/reference_data/data/nutrient_repository.dart';
 import '../../features/admin/reference_data/data/data_source_repository.dart';
+import '../../features/admin/reference_data/data/data_release_repository.dart';
 import '../../features/admin/reference_data/domain/food_group.dart';
 import '../../features/admin/reference_data/domain/measurement_unit.dart';
 import '../../features/admin/reference_data/presentation/measurement_unit_editor_screen.dart';
@@ -24,10 +25,13 @@ import '../../features/admin/reference_data/presentation/nutrients_screen.dart';
 import '../../features/admin/reference_data/presentation/nutrient_editor_screen.dart';
 import '../../features/admin/reference_data/presentation/data_sources_screen.dart';
 import '../../features/admin/reference_data/presentation/data_source_editor_screen.dart';
+import '../../features/admin/reference_data/presentation/data_releases_screen.dart';
+import '../../features/admin/reference_data/presentation/data_release_editor_screen.dart';
 import '../../features/admin/reference_data/domain/dish.dart';
 import '../../features/admin/reference_data/domain/food_item.dart';
 import '../../features/admin/reference_data/domain/nutrient.dart';
 import '../../features/admin/reference_data/domain/data_source.dart';
+import '../../features/admin/reference_data/domain/data_release.dart';
 import 'admin_navigation_shell.dart';
 
 class AdminRouter {
@@ -99,6 +103,31 @@ class AdminRouter {
         builder: (context, state) => DataSourceEditorScreen(
           repository: DataSourceRepository(apiConsumer: providers.apiConsumer),
           source: state.extra as DataSource?,
+        ),
+      ),
+      GoRoute(
+        path: '/data-releases',
+        builder: (context, state) => DataReleasesScreen(
+          repository: DataReleaseRepository(apiConsumer: providers.apiConsumer),
+        ),
+      ),
+      GoRoute(
+        path: '/data-releases/new',
+        builder: (context, state) => DataReleaseEditorScreen(
+          repository: DataReleaseRepository(apiConsumer: providers.apiConsumer),
+          sourceRepository: DataSourceRepository(
+            apiConsumer: providers.apiConsumer,
+          ),
+        ),
+      ),
+      GoRoute(
+        path: '/data-releases/edit',
+        builder: (context, state) => DataReleaseEditorScreen(
+          repository: DataReleaseRepository(apiConsumer: providers.apiConsumer),
+          sourceRepository: DataSourceRepository(
+            apiConsumer: providers.apiConsumer,
+          ),
+          release: state.extra as DataRelease?,
         ),
       ),
       GoRoute(
