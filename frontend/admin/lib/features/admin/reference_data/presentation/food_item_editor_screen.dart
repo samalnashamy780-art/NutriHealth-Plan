@@ -5,6 +5,8 @@ import '../../../../shared/widgets/admin/design_system.dart';
 import '../data/food_item_repository.dart';
 import '../domain/food_item.dart';
 import '../domain/food_item_lookups.dart';
+import '../domain/food_portion.dart';
+import 'food_portion_editor_dialog.dart';
 
 class FoodItemEditorScreen extends StatefulWidget {
   const FoodItemEditorScreen({required this.repository, this.item, super.key});
@@ -23,11 +25,13 @@ class _FoodItemEditorScreenState extends State<FoodItemEditorScreen> {
   final _nameEn = TextEditingController();
   final _description = TextEditingController();
   late final Future<FoodItemLookups> _lookups;
+  late Future<List<FoodPortion>>? _portions;
   int? _foodGroupId;
   int? _releaseId;
   bool _isActive = true;
   bool _saving = false;
   String? _error;
+  String? _portionError;
 
   bool get _canEdit =>
       widget.item == null || widget.item!.releaseStatus == 'draft';
@@ -37,6 +41,9 @@ class _FoodItemEditorScreenState extends State<FoodItemEditorScreen> {
     super.initState();
     _lookups = widget.repository.lookups();
     final item = widget.item;
+    _portions = item == null
+        ? null
+        : widget.repository.portions(item.foodItemId);
     if (item != null) {
       _code.text = item.foodCode ?? '';
       _nameAr.text = item.nameAr;
@@ -141,6 +148,155 @@ class _FoodItemEditorScreenState extends State<FoodItemEditorScreen> {
           ),
         ),
       ),
+    );
+  }
+
+  Future<void> _openPortionEditor(
+    FoodItem item,
+    FoodItemLookups lookups, {
+    FoodPortion? portion,
+  }) async {
+    final saved = await showDialog<bool>(
+      context: context,
+      builder: (context) => FoodPortionEditorDialog(
+        foodItem: item,
+        repository: widget.repository,
+        lookups: lookups,
+        portion: portion,
+      ),
+    );
+    if (saved == true && mounted) {
+      setState(() {
+        _portions = widget.repository.portions(item.foodItemId);
+      });
+    }
+  }
+
+  Future<void> _setDefaultPortion(FoodItem item, FoodPortion portion) async {
+    setState(() => _portionError = null);
+    try {
+      await widget.repository.setDefaultPortion(
+        item.foodItemId,
+        portion.foodPortionId,
+      );
+      if (mounted) {
+        setState(() {
+          _portions = widget.repository.portions(item.foodItemId);
+        });
+      }
+    } catch (error) {
+      if (mounted) setState(() => _portionError = error.toString());
+    }
+  }
+
+  Widget _buildPortions(FoodItem item, FoodItemLookups lookups) {
+    return FutureBuilder<List<FoodPortion>>(
+      future: _portions,
+      builder: (context, snapshot) {
+        return AdminSurfaceCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              AdminSectionHeader(
+                title: 'Food portions',
+                action: _canEdit
+                    ? AdminSecondaryButton(
+                        label: 'Add portion',
+                        icon: Icons.add,
+                        onPressed: lookups.measurementUnits.isEmpty
+                            ? null
+                            : () => _openPortionEditor(item, lookups),
+                      )
+                    : null,
+              ),
+              if (snapshot.connectionState != ConnectionState.done) ...[
+                const SizedBox(height: AdminTokens.spacingMd),
+                const Center(child: CircularProgressIndicator()),
+              ] else if (snapshot.hasError) ...[
+                const SizedBox(height: AdminTokens.spacingMd),
+                Text(
+                  snapshot.error.toString(),
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+                ),
+              ] else if (snapshot.hasData && snapshot.data!.isEmpty) ...[
+                const SizedBox(height: AdminTokens.spacingMd),
+                const Text('No portions recorded.'),
+              ] else if (snapshot.hasData) ...[
+                const SizedBox(height: AdminTokens.spacingSm),
+                ...snapshot.data!.asMap().entries.map((entry) {
+                  final index = entry.key;
+                  final portion = entry.value;
+                  return Column(
+                    children: [
+                      if (index > 0)
+                        const Divider(height: AdminTokens.spacingLg),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  portion.portionLabelAr,
+                                  style: Theme.of(context).textTheme.titleSmall,
+                                ),
+                                const SizedBox(height: AdminTokens.spacingXxs),
+                                Text(
+                                  '${portion.portionQuantity} '
+                                  '${portion.measurementUnit.symbol} • '
+                                  '${portion.foodState} • '
+                                  '${portion.gramsEquivalent} g',
+                                  style: Theme.of(context).textTheme.bodySmall,
+                                ),
+                                if (portion.isDefault) ...[
+                                  const SizedBox(height: AdminTokens.spacingXs),
+                                  const AdminStatusBadge(
+                                    label: 'Default',
+                                    icon: Icons.star_outline,
+                                    tone: AdminStatusTone.success,
+                                  ),
+                                ],
+                              ],
+                            ),
+                          ),
+                          if (_canEdit && !portion.isDefault)
+                            IconButton(
+                              tooltip: 'Set as default',
+                              icon: const Icon(Icons.star_outline),
+                              onPressed: () =>
+                                  _setDefaultPortion(item, portion),
+                            ),
+                          if (_canEdit)
+                            IconButton(
+                              tooltip: 'Edit portion',
+                              icon: const Icon(Icons.edit_outlined),
+                              onPressed: () => _openPortionEditor(
+                                item,
+                                lookups,
+                                portion: portion,
+                              ),
+                            ),
+                        ],
+                      ),
+                    ],
+                  );
+                }),
+              ],
+              if (lookups.measurementUnits.isEmpty) ...[
+                const SizedBox(height: AdminTokens.spacingSm),
+                const Text('No measurement units are available.'),
+              ],
+              if (_portionError != null) ...[
+                const SizedBox(height: AdminTokens.spacingSm),
+                Text(
+                  _portionError!,
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+                ),
+              ],
+            ],
+          ),
+        );
+      },
     );
   }
 
@@ -311,6 +467,10 @@ class _FoodItemEditorScreenState extends State<FoodItemEditorScreen> {
                   ],
                 ),
               ),
+              if (item != null) ...[
+                SizedBox(height: sectionGap),
+                _buildPortions(item, lookups),
+              ],
               if (item == null && lookups.draftReleases.isEmpty) ...[
                 SizedBox(height: sectionGap),
                 const AdminSurfaceCard(

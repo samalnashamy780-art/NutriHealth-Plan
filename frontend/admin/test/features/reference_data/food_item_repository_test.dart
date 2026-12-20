@@ -40,7 +40,50 @@ class FixtureApiConsumer implements ApiConsumer {
                 'source_name': 'Test source',
               },
             ],
+            'measurement_units': [
+              {
+                'unit_id': 3,
+                'unit_code': 'g',
+                'name_ar': 'غرام',
+                'name_en': 'Gram',
+                'symbol': 'g',
+                'dimension': 'mass',
+                'factor_to_base': '1.00000000',
+                'base_unit_code': 'g',
+                'is_active': true,
+              },
+            ],
           },
+        },
+      );
+    }
+    if (request.path.contains('/portions')) {
+      final portion = <String, Object?>{
+        'food_portion_id': 21,
+        'food_item_id': 12,
+        'unit_id': 3,
+        'measurement_unit': {
+          'unit_id': 3,
+          'unit_code': 'g',
+          'name_ar': 'غرام',
+          'symbol': 'g',
+          'dimension': 'mass',
+        },
+        'portion_label_ar': 'حصة اختبارية',
+        'portion_label_en': 'Test portion',
+        'portion_quantity': '1.0000',
+        'food_state': 'raw',
+        'grams_equivalent': '100.0000',
+        'data_release_id': 7,
+        'is_default': request.path.endsWith('/default'),
+      };
+      return ApiResponse(
+        statusCode:
+            request.method == 'POST' && request.path.endsWith('/portions')
+            ? 201
+            : 200,
+        body: {
+          'data': request.method == 'GET' ? [portion] : portion,
         },
       );
     }
@@ -98,6 +141,52 @@ void main() {
     expect(lookups.foodGroups.single.foodGroupId, 4);
     expect(lookups.draftReleases.single.dataReleaseId, 7);
     expect(lookups.draftReleases.single.sourceName, 'Test source');
+    expect(lookups.measurementUnits.single.unitId, 3);
+  });
+
+  test('maps food portions and sends nested write requests', () async {
+    final api = FixtureApiConsumer();
+    final repository = FoodItemRepository(apiConsumer: api);
+
+    final portions = await repository.portions(12);
+    expect(portions.single.foodPortionId, 21);
+    expect(portions.single.portionQuantity, 1);
+    expect(portions.single.measurementUnit.symbol, 'g');
+
+    final payload = <String, Object?>{
+      'unit_id': 3,
+      'portion_label_ar': 'حصة اختبارية',
+      'portion_quantity': 1,
+      'food_state': 'raw',
+      'grams_equivalent': 100,
+    };
+    await repository.createPortion(12, payload);
+    await repository.setDefaultPortion(12, 21);
+
+    expect(api.requests[0].path, '/staff/reference/food-items/12/portions');
+    expect(api.requests[1].method, 'POST');
+    expect(api.requests[1].path, '/staff/reference/food-items/12/portions');
+    expect(
+      api.requests[2].path,
+      '/staff/reference/food-items/12/portions/21/default',
+    );
+  });
+
+  testWidgets('food-item list shows release and activity status badges', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: FoodItemsScreen(
+          repository: FoodItemRepository(apiConsumer: FixtureApiConsumer()),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('draft-v1 · draft'), findsOneWidget);
+    expect(find.text('Active'), findsOneWidget);
+    expect(find.byIcon(Icons.check_circle_outline), findsOneWidget);
   });
 
   testWidgets('food-item editor navigation returns to the list', (
@@ -174,5 +263,90 @@ void main() {
       find.byType(DropdownButtonFormField<int?>),
     );
     expect(foodGroupField.onChanged, isNull);
+
+    await tester.drag(find.byType(ListView), const Offset(0, -1800));
+    await tester.pumpAndSettle();
+    expect(find.text('Food portions'), findsOneWidget);
+  });
+
+  testWidgets('food-item editor creates a portion through the repository', (
+    tester,
+  ) async {
+    final api = FixtureApiConsumer();
+    final item = FoodItem(
+      foodItemId: 12,
+      foodCode: 'TEST-FOOD',
+      nameAr: 'عنصر اختباري',
+      nameEn: null,
+      foodGroupId: 4,
+      foodGroupNameAr: 'مجموعة اختبار',
+      description: null,
+      dataReleaseId: 7,
+      dataReleaseVersion: 'draft-v1',
+      releaseStatus: 'draft',
+      isActive: true,
+    );
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: FoodItemEditorScreen(
+          repository: FoodItemRepository(apiConsumer: api),
+          item: item,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.drag(find.byType(ListView), const Offset(0, -1800));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Add portion'));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'Arabic portion label'),
+      'ملعقة',
+    );
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'Portion quantity'),
+      '1.5',
+    );
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'Grams equivalent'),
+      '30',
+    );
+    final unitDropdown = find.byType(DropdownButtonFormField<int>);
+    await tester.ensureVisible(unitDropdown);
+    await tester.pumpAndSettle();
+    await tester.tap(unitDropdown);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('غرام (g)').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Save portion'));
+    await tester.pumpAndSettle();
+
+    final createRequest = api.requests.singleWhere(
+      (request) =>
+          request.method == 'POST' && request.path.endsWith('/portions'),
+    );
+    expect(createRequest.path, '/staff/reference/food-items/12/portions');
+    expect(createRequest.body, {
+      'unit_id': 3,
+      'portion_label_ar': 'ملعقة',
+      'portion_label_en': null,
+      'portion_quantity': 1.5,
+      'food_state': 'raw',
+      'grams_equivalent': 30,
+      'is_default': false,
+    });
+
+    await tester.tap(find.byTooltip('Set as default'));
+    await tester.pumpAndSettle();
+    expect(
+      api.requests.any(
+        (request) =>
+            request.method == 'POST' &&
+            request.path.endsWith('/portions/21/default'),
+      ),
+      isTrue,
+    );
   });
 }

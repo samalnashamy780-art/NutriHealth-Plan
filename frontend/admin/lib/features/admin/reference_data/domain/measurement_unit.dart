@@ -20,4 +20,18 @@ class MeasurementUnit {
   final String factorToBase;
   final String baseUnitCode;
   final bool isActive;
+
+  static MeasurementUnit fromJson(Map<String, dynamic> map) {
+    return MeasurementUnit(
+      unitId: map['unit_id'] as int,
+      unitCode: map['unit_code'] as String,
+      nameAr: map['name_ar'] as String,
+      nameEn: map['name_en'] as String?,
+      symbol: map['symbol'] as String,
+      dimension: map['dimension'] as String,
+      factorToBase: map['factor_to_base'] as String,
+      baseUnitCode: map['base_unit_code'] as String,
+      isActive: map['is_active'] as bool,
+    );
+  }
 }

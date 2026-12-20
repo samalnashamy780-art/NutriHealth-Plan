@@ -1,14 +1,23 @@
 import 'dart:convert';
-import 'dart:io';
+
+import 'package:flutter/foundation.dart';
+import 'package:http/http.dart' as http;
 
 import 'api_consumer.dart';
 
 class HttpApiConsumer implements ApiConsumer {
-  HttpApiConsumer({required this.baseUrl, required String accessToken})
-    : _accessToken = accessToken;
+  HttpApiConsumer({
+    required this.baseUrl,
+    required String accessToken,
+    http.Client Function()? clientFactory,
+  }) : _accessToken = accessToken,
+       _clientFactory = clientFactory ?? _createClient;
 
   final String baseUrl;
+  final http.Client Function() _clientFactory;
   String _accessToken;
+
+  static http.Client _createClient() => http.Client();
 
   @override
   void setAccessToken(String token) {
@@ -22,56 +31,51 @@ class HttpApiConsumer implements ApiConsumer {
     }
 
     final uri = Uri.parse('$baseUrl${request.path}');
-    final client = HttpClient();
+    final headers = <String, String>{
+      'Accept': 'application/json',
+      if (_accessToken.isNotEmpty) 'Authorization': 'Bearer $_accessToken',
+      ...request.headers,
+    };
 
+    late final http.BaseRequest outgoingRequest;
+    if (request.multipartFilePath != null) {
+      if (kIsWeb) {
+        throw UnsupportedError(
+          'Uploading a local file path is not supported in the browser.',
+        );
+      }
+
+      final multipartRequest = http.MultipartRequest(request.method, uri)
+        ..headers.addAll(headers)
+        ..files.add(
+          await http.MultipartFile.fromPath(
+            request.multipartFieldName,
+            request.multipartFilePath!,
+            contentType: http.MediaType('text', 'csv'),
+          ),
+        );
+      outgoingRequest = multipartRequest;
+    } else {
+      final jsonRequest = http.Request(request.method, uri)
+        ..headers.addAll(headers);
+      if (request.body != null) {
+        jsonRequest
+          ..headers['Content-Type'] = 'application/json; charset=utf-8'
+          ..body = jsonEncode(request.body);
+      }
+      outgoingRequest = jsonRequest;
+    }
+
+    final client = _clientFactory();
     try {
-      final httpRequest = await client.openUrl(request.method, uri);
-      httpRequest.headers.set(HttpHeaders.acceptHeader, 'application/json');
-      if (_accessToken.isNotEmpty) {
-        httpRequest.headers.set(
-          HttpHeaders.authorizationHeader,
-          'Bearer $_accessToken',
-        );
-      }
-      request.headers.forEach((name, value) {
-        httpRequest.headers.set(name, value);
-      });
-      if (request.multipartFilePath != null) {
-        final file = File(request.multipartFilePath!);
-        final bytes = await file.readAsBytes();
-        final boundary =
-            'flutter-${DateTime.now().microsecondsSinceEpoch.toString()}';
-        httpRequest.headers.set(
-          HttpHeaders.contentTypeHeader,
-          'multipart/form-data; boundary=$boundary',
-        );
-        final filename = file.uri.pathSegments.last;
-        httpRequest.write('--$boundary\r\n');
-        httpRequest.write(
-          'Content-Disposition: form-data; name="${request.multipartFieldName}"; filename="$filename"\r\n',
-        );
-        httpRequest.write('Content-Type: text/csv\r\n\r\n');
-        httpRequest.add(bytes);
-        httpRequest.write('\r\n--$boundary--\r\n');
-      } else if (request.body != null) {
-        httpRequest.headers.contentType = ContentType(
-          'application',
-          'json',
-          charset: 'utf-8',
-        );
-        httpRequest.write(jsonEncode(request.body));
-      }
+      final response = await http.Response.fromStream(
+        await client.send(outgoingRequest),
+      );
+      final body = response.body.isEmpty ? null : jsonDecode(response.body);
 
-      final httpResponse = await httpRequest.close();
-      final text = await utf8.decoder.bind(httpResponse).join();
-      Object? body;
-      if (text.isNotEmpty) {
-        body = jsonDecode(text);
-      }
-
-      return ApiResponse(statusCode: httpResponse.statusCode, body: body);
+      return ApiResponse(statusCode: response.statusCode, body: body);
     } finally {
-      client.close(force: true);
+      client.close();
     }
   }
 }

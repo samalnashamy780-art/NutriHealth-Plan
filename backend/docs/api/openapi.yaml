@@ -573,6 +573,131 @@ paths:
           $ref: '#/components/responses/Conflict'
         '422':
           $ref: '#/components/responses/Validation'
+  /staff/reference/food-items/{food_item_id}/portions:
+    parameters:
+      - $ref: '#/components/parameters/FoodItemId'
+    get:
+      tags: [Food Items]
+      operationId: listFoodItemPortions
+      summary: List portions for a food item
+      responses:
+        '200':
+          description: Portions ordered with the default portion first
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FoodPortionList'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    post:
+      tags: [Food Items]
+      operationId: createFoodItemPortion
+      summary: Create a portion for a food item in a draft release
+      description: >
+        The parent food item's draft release supplies the immutable
+        data_release_id. The mutation is recorded in data_audit_events.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FoodPortionCreate'
+      responses:
+        '201':
+          description: Food portion created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FoodPortionResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+  /staff/reference/food-items/{food_item_id}/portions/{food_portion_id}:
+    parameters:
+      - $ref: '#/components/parameters/FoodItemId'
+      - $ref: '#/components/parameters/FoodPortionId'
+    get:
+      tags: [Food Items]
+      operationId: getFoodItemPortion
+      summary: Get a portion belonging to a food item
+      responses:
+        '200':
+          description: Food portion and measurement-unit summary
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FoodPortionResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      tags: [Food Items]
+      operationId: updateFoodItemPortion
+      summary: Update a portion in its draft release
+      description: Changes are recorded with before and after snapshots in data_audit_events.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FoodPortionUpdate'
+      responses:
+        '200':
+          description: Food portion updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FoodPortionResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+  /staff/reference/food-items/{food_item_id}/portions/{food_portion_id}/default:
+    parameters:
+      - $ref: '#/components/parameters/FoodItemId'
+      - $ref: '#/components/parameters/FoodPortionId'
+    post:
+      tags: [Food Items]
+      operationId: setDefaultFoodItemPortion
+      summary: Set a portion as the food item's default
+      description: >
+        Replaces any existing default within the same draft release atomically.
+        Both changed portions are recorded in data_audit_events.
+      responses:
+        '200':
+          description: Default portion selected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FoodPortionResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
 components:
   securitySchemes:
     sanctum:
@@ -606,6 +731,14 @@ components:
         minimum: 1
     FoodItemId:
       name: food_item_id
+      in: path
+      required: true
+      schema:
+        type: integer
+        format: int64
+        minimum: 1
+    FoodPortionId:
+      name: food_portion_id
       in: path
       required: true
       schema:
@@ -1270,12 +1403,16 @@ components:
       properties:
         data:
           type: object
-          required: [food_groups, draft_releases]
+          required: [food_groups, draft_releases, measurement_units]
           properties:
             food_groups:
               type: array
               items:
                 $ref: '#/components/schemas/FoodGroup'
+            measurement_units:
+              type: array
+              items:
+                $ref: '#/components/schemas/MeasurementUnit'
             draft_releases:
               type: array
               items:
@@ -1300,6 +1437,147 @@ components:
                     nullable: true
                   source_name:
                     type: string
+    FoodPortionCreate:
+      type: object
+      required:
+        - unit_id
+        - portion_label_ar
+        - portion_quantity
+        - food_state
+        - grams_equivalent
+      properties:
+        unit_id:
+          type: integer
+          format: int64
+          minimum: 1
+        portion_label_ar:
+          type: string
+          minLength: 1
+          maxLength: 120
+        portion_label_en:
+          type: string
+          nullable: true
+          maxLength: 120
+        portion_quantity:
+          type: number
+          format: double
+          minimum: 0.0001
+          maximum: 99999999.9999
+        food_state:
+          type: string
+          enum: [raw, cooked, dried, frozen, canned, other]
+        grams_equivalent:
+          type: number
+          format: double
+          minimum: 0.0001
+          maximum: 99999999.9999
+        is_default:
+          type: boolean
+          default: false
+    FoodPortionUpdate:
+      type: object
+      properties:
+        unit_id:
+          type: integer
+          format: int64
+          minimum: 1
+        portion_label_ar:
+          type: string
+          minLength: 1
+          maxLength: 120
+        portion_label_en:
+          type: string
+          nullable: true
+          maxLength: 120
+        portion_quantity:
+          type: number
+          format: double
+          minimum: 0.0001
+          maximum: 99999999.9999
+        food_state:
+          type: string
+          enum: [raw, cooked, dried, frozen, canned, other]
+        grams_equivalent:
+          type: number
+          format: double
+          minimum: 0.0001
+          maximum: 99999999.9999
+        is_default:
+          type: boolean
+    FoodPortion:
+      type: object
+      required:
+        - food_portion_id
+        - food_item_id
+        - unit_id
+        - measurement_unit
+        - portion_label_ar
+        - portion_label_en
+        - portion_quantity
+        - food_state
+        - grams_equivalent
+        - data_release_id
+        - is_default
+      properties:
+        food_portion_id:
+          type: integer
+          format: int64
+        food_item_id:
+          type: integer
+          format: int64
+        unit_id:
+          type: integer
+          format: int64
+        measurement_unit:
+          $ref: '#/components/schemas/MeasurementUnitSummary'
+        portion_label_ar:
+          type: string
+        portion_label_en:
+          type: string
+          nullable: true
+        portion_quantity:
+          type: string
+          description: Decimal value serialized as a string to preserve precision.
+        food_state:
+          type: string
+          enum: [raw, cooked, dried, frozen, canned, other]
+        grams_equivalent:
+          type: string
+          description: Decimal value serialized as a string to preserve precision.
+        data_release_id:
+          type: integer
+          format: int64
+        is_default:
+          type: boolean
+    MeasurementUnitSummary:
+      type: object
+      required: [unit_id, unit_code, name_ar, symbol, dimension]
+      properties:
+        unit_id:
+          type: integer
+          format: int64
+        unit_code:
+          type: string
+        name_ar:
+          type: string
+        symbol:
+          type: string
+        dimension:
+          type: string
+    FoodPortionResponse:
+      type: object
+      required: [data]
+      properties:
+        data:
+          $ref: '#/components/schemas/FoodPortion'
+    FoodPortionList:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/FoodPortion'
     Error:
       type: object
       required: [message]

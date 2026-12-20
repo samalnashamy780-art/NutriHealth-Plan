@@ -4,8 +4,10 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Resources\FoodGroupResource;
 use App\Http\Resources\FoodItemResource;
+use App\Http\Resources\MeasurementUnitResource;
 use App\Models\FoodGroup;
 use App\Models\FoodItem;
+use App\Models\MeasurementUnit;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -58,6 +60,9 @@ class FoodItemController
             ->orderBy('display_order')
             ->orderBy('food_group_id')
             ->get();
+        $units = MeasurementUnit::query()
+            ->orderBy('unit_code')
+            ->get();
 
         $draftReleases = DB::table('data_releases')
             ->join('data_sources', 'data_sources.data_source_id', '=', 'data_releases.data_source_id')
@@ -75,6 +80,7 @@ class FoodItemController
         return response()->json([
             'data' => [
                 'food_groups' => FoodGroupResource::collection($groups)->resolve($request),
+                'measurement_units' => MeasurementUnitResource::collection($units)->resolve($request),
                 'draft_releases' => $draftReleases,
             ],
         ]);

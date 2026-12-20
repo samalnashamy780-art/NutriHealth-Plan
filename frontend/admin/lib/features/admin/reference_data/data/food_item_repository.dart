@@ -2,6 +2,8 @@ import '../../../../core/api/api_consumer.dart';
 import '../domain/food_group.dart';
 import '../domain/food_item.dart';
 import '../domain/food_item_lookups.dart';
+import '../domain/food_portion.dart';
+import '../domain/measurement_unit.dart';
 
 class FoodItemRepository {
   FoodItemRepository({required this.apiConsumer});
@@ -38,7 +40,9 @@ class FoodItemRepository {
       throw const FormatException('Invalid food item lookups response.');
     }
     final data = Map<String, dynamic>.from(body['data'] as Map);
-    if (data['food_groups'] is! List || data['draft_releases'] is! List) {
+    if (data['food_groups'] is! List ||
+        data['draft_releases'] is! List ||
+        data['measurement_units'] is! List) {
       throw const FormatException('Invalid food item lookup data.');
     }
     return FoodItemLookups(
@@ -55,7 +59,96 @@ class FoodItemRepository {
             ),
           )
           .toList(),
+      measurementUnits: (data['measurement_units'] as List)
+          .map(
+            (item) => MeasurementUnit.fromJson(
+              Map<String, dynamic>.from(item as Map),
+            ),
+          )
+          .toList(),
     );
+  }
+
+  Future<List<FoodPortion>> portions(int foodItemId) async {
+    final response = await apiConsumer.send(
+      ApiRequest(path: '/staff/reference/food-items/$foodItemId/portions'),
+    );
+    if (response.statusCode != 200) {
+      throw StateError('Food portions request failed: ${response.statusCode}');
+    }
+    final body = response.body;
+    if (body is! Map<String, dynamic> || body['data'] is! List) {
+      throw const FormatException('Invalid food portions response.');
+    }
+    return (body['data'] as List)
+        .map(
+          (item) =>
+              FoodPortion.fromJson(Map<String, dynamic>.from(item as Map)),
+        )
+        .toList();
+  }
+
+  Future<FoodPortion> createPortion(
+    int foodItemId,
+    Map<String, Object?> payload,
+  ) async {
+    final response = await apiConsumer.send(
+      ApiRequest(
+        path: '/staff/reference/food-items/$foodItemId/portions',
+        method: 'POST',
+        body: payload,
+      ),
+    );
+    if (response.statusCode == 409) {
+      throw StateError('Food item release is not a draft.');
+    }
+    if (response.statusCode != 201) {
+      throw StateError('Create food portion failed: ${response.statusCode}');
+    }
+    return _parsePortion(response);
+  }
+
+  Future<FoodPortion> updatePortion(
+    int foodItemId,
+    int foodPortionId,
+    Map<String, Object?> payload,
+  ) async {
+    final response = await apiConsumer.send(
+      ApiRequest(
+        path: '/staff/reference/food-items/$foodItemId/portions/$foodPortionId',
+        method: 'PATCH',
+        body: payload,
+      ),
+    );
+    if (response.statusCode == 409) {
+      throw StateError('Food item release is not a draft.');
+    }
+    if (response.statusCode != 200) {
+      throw StateError('Update food portion failed: ${response.statusCode}');
+    }
+    return _parsePortion(response);
+  }
+
+  Future<FoodPortion> setDefaultPortion(
+    int foodItemId,
+    int foodPortionId,
+  ) async {
+    final response = await apiConsumer.send(
+      ApiRequest(
+        path:
+            '/staff/reference/food-items/$foodItemId/portions/$foodPortionId/default',
+        method: 'POST',
+      ),
+    );
+    if (response.statusCode == 409) {
+      throw StateError('Food item release is not a draft.');
+    }
+    if (response.statusCode != 200) {
+      throw StateError(
+        'Set default food portion failed: ${response.statusCode}',
+      );
+    }
+    return _parsePortion(response);
   }
 
   Future<FoodItem> create(Map<String, Object?> payload) async {
@@ -95,5 +188,13 @@ class FoodItemRepository {
       throw const FormatException('Invalid food item response.');
     }
     return FoodItem.fromJson(Map<String, dynamic>.from(body['data'] as Map));
+  }
+
+  FoodPortion _parsePortion(ApiResponse response) {
+    final body = response.body;
+    if (body is! Map<String, dynamic> || body['data'] is! Map) {
+      throw const FormatException('Invalid food portion response.');
+    }
+    return FoodPortion.fromJson(Map<String, dynamic>.from(body['data'] as Map));
   }
 }

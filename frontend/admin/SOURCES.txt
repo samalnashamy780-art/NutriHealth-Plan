@@ -6,3 +6,27 @@ Source commit: cbf7ed1bdcede961cfabe97f4a4aceba1a43c42b
 
 The adaptation was authorized by the project owner and is tailored to the
 Nutrition Platform administration app.
+
+Additional user-supplied UI reference received on 2026-12-20:
+
+Certificate Studio shared themes and widgets
+Repository: https://github.com/Emran025/Certificate-Studio
+Source commit: cbf7ed1bdcede961cfabe97f4a4aceba1a43c42b
+
+Reference table styling:
+Repository: https://github.com/Emran025/shafeea_teach
+Source commit: c19b15cd82dcbeeeb66d1f000c9d0f6a7e5356d9
+File: lib/features/StudentsManagement/presentation/ui/screens/follow_up_report_dialog.dart
+
+Qayd AppBar:
+Repository: https://github.com/Emran025/qayd
+Source commit: ce05e9244f1459e486101bd806b6cbbf690a1a09
+File: lib/presentation/components/atomic/qayd_app_bar.dart
+
+The supplied archive contains semantic color/theme tokens and reusable
+responsive table/card, AppBar, search/filter bar, and filter-dialog patterns.
+This project keeps its existing Nutrition Platform green palette and
+`AdminTokens`/`AdminTheme` implementation instead of copying the archive's
+brand colors or font assumptions. See `../../Docs/Admin/UI_DESIGN_SYSTEM.md`
+for the adapted guidance. Check source-repository licensing before copying any
+third-party implementation code into this project.

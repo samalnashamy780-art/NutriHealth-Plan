@@ -1,8 +1,10 @@
 # Flutter Administration Architecture Adoption
 
-Status (2026-12-20): architecture adopted; foundation and reference-data slices implemented.
+Status (2026-12-20): architecture adopted; foundation and reference-data slices implemented, including food-portion management.
 
 This document records the original architecture decision and its gates. The foundation and initial feature gates have since been approved and implemented; current runtime status is maintained in the bilingual project progress files.
+
+The current theme tokens, reusable components, and design rules are documented in the bilingual [Admin UI Design System](./UI_DESIGN_SYSTEM.md) and [مرجع نظام تصميم واجهات الإدارة](./UI_DESIGN_SYSTEM_AR.md).
 
 ## Decision
 
@@ -61,5 +63,17 @@ The original planned sequence was:
 
 - The supplied theme template is adapted to the project's `config/theme` token set and `lib/shared/widgets/admin/` structure. `AdminApp` uses the shared light/dark Material 3 themes; the application shell uses the shared card component.
 - Theme tokens cover nutrition-oriented brand colors, surfaces, text, statuses, spacing, radii, and responsive breakpoints. Status badges retain both text and an icon, not color alone. No bundled font was included, so the app keeps platform font fallback.
-- Theme and editor tests cover Material 3 configuration, primary-color contrast in both brightness modes, status-badge content, and read-only food-item controls. The food-item editor uses the shared cards, section headings, status badges, and spacing. `flutter analyze` is clean and all 18 Flutter tests pass.
+- Theme and food-item screen tests cover Material 3 configuration, primary-color contrast in both brightness modes, status-badge content, list statuses, and read-only editor controls. The food-item list and editor use the shared design widgets. `flutter analyze` is clean and all 24 Flutter tests pass.
 - The adaptation source repository and commit are recorded in `frontend/admin/SOURCES.txt`. Backend layers and API contracts were not changed for this frontend foundation task.
+
+## Status update — 2026-12-20: Food portions
+
+- The food-item editor now loads measurement-unit options and supports listing, creating, updating, and selecting a default food portion through the Laravel API.
+- Portion writes are restricted to draft releases and the UI keeps non-draft food items read-only. Focused Flutter tests cover portion mapping, creation, and default selection.
+- `flutter analyze` is clean and all 24 Flutter tests pass. Live browser verification passed for sign-in and food-item/portion writes against the isolated test database; verification of other slices remains outstanding.
+
+## Status update — 2026-12-20: UI reference
+
+- Reviewed the user-supplied theme/widget archive and recorded its source repositories and commits in `frontend/admin/SOURCES.txt`.
+- Added English and Arabic UI design references covering the existing Material 3 themes, color/spacing/radius tokens, shared widgets, implemented routes, responsive-table/search/filter guidance, accessibility, and localization.
+- Retained the platform's existing green palette and components rather than duplicating the archive's color system or copying third-party widget implementations.

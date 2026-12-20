@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class FoodItem extends Model
 {
@@ -40,5 +41,10 @@ class FoodItem extends Model
     public function release(): BelongsTo
     {
         return $this->belongsTo(DataRelease::class, 'data_release_id', 'data_release_id');
+    }
+
+    public function portions(): HasMany
+    {
+        return $this->hasMany(FoodPortion::class, 'food_item_id', 'food_item_id');
     }
 }

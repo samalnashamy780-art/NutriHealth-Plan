@@ -1,3 +1,4 @@
+import 'measurement_unit.dart';
 import 'food_group.dart';
 
 class DraftDataRelease {
@@ -24,8 +25,10 @@ class FoodItemLookups {
   const FoodItemLookups({
     required this.foodGroups,
     required this.draftReleases,
+    required this.measurementUnits,
   });
 
   final List<FoodGroup> foodGroups;
   final List<DraftDataRelease> draftReleases;
+  final List<MeasurementUnit> measurementUnits;
 }
