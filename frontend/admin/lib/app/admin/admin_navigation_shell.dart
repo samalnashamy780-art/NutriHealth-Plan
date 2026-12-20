@@ -12,6 +12,20 @@ class AdminNavigationShell extends StatelessWidget {
   Widget build(BuildContext context) {
     final languageCode = Localizations.localeOf(context).languageCode;
     final locale = languageCode == 'ar' ? AdminLocale.ar : AdminLocale.en;
+    final path = GoRouterState.of(context).uri.path;
+    final selectedIndex = path.startsWith('/measurement-units')
+        ? 1
+        : path.startsWith('/food-groups')
+        ? 2
+        : path.startsWith('/dishes')
+        ? 3
+        : path.startsWith('/food-items')
+        ? 4
+        : path.startsWith('/nutrients')
+        ? 5
+        : path == '/login'
+        ? 6
+        : 0;
 
     return Scaffold(
       appBar: AppBar(title: Text(AdminStrings.appTitle(locale))),
@@ -38,7 +52,7 @@ class AdminNavigationShell extends StatelessWidget {
           return Row(
             children: [
               NavigationRail(
-                selectedIndex: 0,
+                selectedIndex: selectedIndex,
                 labelType: NavigationRailLabelType.all,
                 onDestinationSelected: (index) {
                   if (index == 1) {
@@ -50,6 +64,8 @@ class AdminNavigationShell extends StatelessWidget {
                   } else if (index == 4) {
                     context.go('/food-items');
                   } else if (index == 5) {
+                    context.go('/nutrients');
+                  } else if (index == 6) {
                     context.go('/login');
                   } else {
                     context.go('/');
@@ -75,6 +91,10 @@ class AdminNavigationShell extends StatelessWidget {
                   NavigationRailDestination(
                     icon: const Icon(Icons.lunch_dining_outlined),
                     label: const Text('Food items'),
+                  ),
+                  NavigationRailDestination(
+                    icon: const Icon(Icons.science_outlined),
+                    label: Text(AdminStrings.nutrients(locale)),
                   ),
                   NavigationRailDestination(
                     icon: const Icon(Icons.login),

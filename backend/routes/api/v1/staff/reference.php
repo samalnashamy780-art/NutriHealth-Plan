@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\FoodGroupController;
 use App\Http\Controllers\Api\FoodItemController;
 use App\Http\Controllers\Api\FoodPortionController;
 use App\Http\Controllers\Api\MeasurementUnitController;
+use App\Http\Controllers\Api\NutrientController;
 use Illuminate\Support\Facades\Route;
 
 $readRoles = implode(',', config('roles.measurement_units.read'));
@@ -72,3 +73,17 @@ Route::patch('reference/food-items/{food_item_id}/portions/{food_portion_id}', [
     ->middleware("role:{$foodItemWriteRoles}");
 Route::post('reference/food-items/{food_item_id}/portions/{food_portion_id}/default', [FoodPortionController::class, 'setDefault'])
     ->middleware("role:{$foodItemWriteRoles}");
+
+$nutrientReadRoles = implode(',', config('roles.nutrients.read'));
+$nutrientWriteRoles = implode(',', config('roles.nutrients.write'));
+
+Route::get('reference/nutrients/lookups', [NutrientController::class, 'lookups'])
+    ->middleware("role:{$nutrientReadRoles}");
+Route::get('reference/nutrients', [NutrientController::class, 'index'])
+    ->middleware("role:{$nutrientReadRoles}");
+Route::get('reference/nutrients/{nutrient_id}', [NutrientController::class, 'show'])
+    ->middleware("role:{$nutrientReadRoles}");
+Route::post('reference/nutrients', [NutrientController::class, 'store'])
+    ->middleware("role:{$nutrientWriteRoles}");
+Route::patch('reference/nutrients/{nutrient_id}', [NutrientController::class, 'update'])
+    ->middleware("role:{$nutrientWriteRoles}");

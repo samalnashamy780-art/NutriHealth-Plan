@@ -18,4 +18,8 @@ return [
         'read' => ['data_editor', 'reviewer', 'administrator'],
         'write' => ['data_editor', 'administrator'],
     ],
+    'nutrients' => [
+        'read' => ['data_editor', 'reviewer', 'administrator'],
+        'write' => ['data_editor', 'administrator'],
+    ],
 ];

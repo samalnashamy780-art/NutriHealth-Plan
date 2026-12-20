@@ -7,6 +7,7 @@ import '../../features/admin/reference_data/data/measurement_unit_repository.dar
 import '../../features/admin/reference_data/data/food_group_repository.dart';
 import '../../features/admin/reference_data/data/dish_repository.dart';
 import '../../features/admin/reference_data/data/food_item_repository.dart';
+import '../../features/admin/reference_data/data/nutrient_repository.dart';
 import '../../features/admin/reference_data/domain/food_group.dart';
 import '../../features/admin/reference_data/domain/measurement_unit.dart';
 import '../../features/admin/reference_data/presentation/measurement_unit_editor_screen.dart';
@@ -18,8 +19,11 @@ import '../../features/admin/reference_data/presentation/dishes_screen.dart';
 import '../../features/admin/reference_data/presentation/dish_editor_screen.dart';
 import '../../features/admin/reference_data/presentation/food_items_screen.dart';
 import '../../features/admin/reference_data/presentation/food_item_editor_screen.dart';
+import '../../features/admin/reference_data/presentation/nutrients_screen.dart';
+import '../../features/admin/reference_data/presentation/nutrient_editor_screen.dart';
 import '../../features/admin/reference_data/domain/dish.dart';
 import '../../features/admin/reference_data/domain/food_item.dart';
+import '../../features/admin/reference_data/domain/nutrient.dart';
 import 'admin_navigation_shell.dart';
 
 class AdminRouter {
@@ -66,6 +70,25 @@ class AdminRouter {
         path: '/food-items',
         builder: (context, state) => FoodItemsScreen(
           repository: FoodItemRepository(apiConsumer: providers.apiConsumer),
+        ),
+      ),
+      GoRoute(
+        path: '/nutrients',
+        builder: (context, state) => NutrientsScreen(
+          repository: NutrientRepository(apiConsumer: providers.apiConsumer),
+        ),
+      ),
+      GoRoute(
+        path: '/nutrients/new',
+        builder: (context, state) => NutrientEditorScreen(
+          repository: NutrientRepository(apiConsumer: providers.apiConsumer),
+        ),
+      ),
+      GoRoute(
+        path: '/nutrients/edit',
+        builder: (context, state) => NutrientEditorScreen(
+          repository: NutrientRepository(apiConsumer: providers.apiConsumer),
+          nutrient: state.extra as Nutrient?,
         ),
       ),
       GoRoute(

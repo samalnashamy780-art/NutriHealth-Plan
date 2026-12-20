@@ -4,7 +4,7 @@ info:
   version: 0.1.0
   description: |
     Contract for the implemented authentication and staff reference-data endpoints:
-    measurement units, food groups, dishes, and food items. Values use snake_case.
+    measurement units, food groups, nutrients, dishes, and food items. Values use snake_case.
 servers:
   - url: /api/v1
 tags:
@@ -14,6 +14,8 @@ tags:
     description: Reference measurement-unit catalog
   - name: Food Groups
     description: Hierarchical food-group catalog
+  - name: Nutrients
+    description: Nutrient reference catalog
   - name: Dishes
     description: Dish catalog and read-only rating aggregates
   - name: Food Items
@@ -185,6 +187,133 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/Forbidden'
+  /staff/reference/nutrients/lookups:
+    get:
+      tags: [Nutrients]
+      operationId: getNutrientLookups
+      summary: Get active measurement units for nutrient forms
+      responses:
+        '200':
+          description: Active measurement units
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NutrientLookupsResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /staff/reference/nutrients:
+    get:
+      tags: [Nutrients]
+      operationId: listNutrients
+      summary: List nutrients
+      description: Readers may be data editors, reviewers, or administrators.
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PerPage'
+        - name: search
+          in: query
+          schema:
+            type: string
+            maxLength: 150
+        - name: nutrient_group
+          in: query
+          schema:
+            $ref: '#/components/schemas/NutrientGroup'
+        - name: unit_id
+          in: query
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+        - name: is_active
+          in: query
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: Paginated nutrients
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NutrientPage'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/Validation'
+    post:
+      tags: [Nutrients]
+      operationId: createNutrient
+      summary: Create a nutrient
+      description: Writes are limited to data editors and administrators. The selected unit must be active.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NutrientCreate'
+      responses:
+        '201':
+          description: Nutrient created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NutrientResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/Validation'
+  /staff/reference/nutrients/{nutrient_id}:
+    parameters:
+      - $ref: '#/components/parameters/NutrientId'
+    get:
+      tags: [Nutrients]
+      operationId: getNutrient
+      summary: Get a nutrient
+      responses:
+        '200':
+          description: Nutrient
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NutrientResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      tags: [Nutrients]
+      operationId: updateNutrient
+      summary: Update a nutrient
+      description: Writes are limited to data editors and administrators. A newly selected unit must be active.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NutrientUpdate'
+      responses:
+        '200':
+          description: Nutrient updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NutrientResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/Validation'
   /staff/reference/food-groups:
     get:
       tags: [Food Groups]
@@ -737,6 +866,14 @@ components:
         type: integer
         format: int64
         minimum: 1
+    NutrientId:
+      name: nutrient_id
+      in: path
+      required: true
+      schema:
+        type: integer
+        format: int64
+        minimum: 1
     FoodPortionId:
       name: food_portion_id
       in: path
@@ -992,6 +1129,144 @@ components:
             rejected_rows:
               type: integer
               enum: [0]
+    NutrientGroup:
+      type: string
+      enum:
+        - energy
+        - protein
+        - carbohydrate
+        - fat
+        - fiber
+        - vitamin
+        - mineral
+        - electrolyte
+        - water_fluid
+        - other
+    NutrientCreate:
+      type: object
+      required: [nutrient_code, name_ar, nutrient_group, unit_id]
+      properties:
+        nutrient_code:
+          type: string
+          pattern: '^[A-Z][A-Z0-9_]*$'
+          maxLength: 80
+        name_ar:
+          type: string
+          minLength: 1
+          maxLength: 150
+        name_en:
+          type: string
+          nullable: true
+          maxLength: 150
+        nutrient_group:
+          $ref: '#/components/schemas/NutrientGroup'
+        unit_id:
+          type: integer
+          format: int64
+          minimum: 1
+        description:
+          type: string
+          nullable: true
+        is_active:
+          type: boolean
+          default: true
+    NutrientUpdate:
+      type: object
+      properties:
+        nutrient_code:
+          type: string
+          pattern: '^[A-Z][A-Z0-9_]*$'
+          maxLength: 80
+        name_ar:
+          type: string
+          minLength: 1
+          maxLength: 150
+        name_en:
+          type: string
+          nullable: true
+          maxLength: 150
+        nutrient_group:
+          $ref: '#/components/schemas/NutrientGroup'
+        unit_id:
+          type: integer
+          format: int64
+          minimum: 1
+        description:
+          type: string
+          nullable: true
+        is_active:
+          type: boolean
+    Nutrient:
+      type: object
+      required:
+        - nutrient_id
+        - nutrient_code
+        - name_ar
+        - name_en
+        - nutrient_group
+        - unit_id
+        - measurement_unit
+        - description
+        - is_active
+        - created_at
+        - updated_at
+      properties:
+        nutrient_id:
+          type: integer
+          format: int64
+        nutrient_code:
+          type: string
+        name_ar:
+          type: string
+        name_en:
+          type: string
+          nullable: true
+        nutrient_group:
+          $ref: '#/components/schemas/NutrientGroup'
+        unit_id:
+          type: integer
+          format: int64
+        measurement_unit:
+          $ref: '#/components/schemas/MeasurementUnit'
+        description:
+          type: string
+          nullable: true
+        is_active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    NutrientResponse:
+      type: object
+      required: [data]
+      properties:
+        data:
+          $ref: '#/components/schemas/Nutrient'
+    NutrientPage:
+      type: object
+      required: [data, meta]
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/Nutrient'
+        meta:
+          $ref: '#/components/schemas/PageMeta'
+    NutrientLookupsResponse:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: object
+          required: [measurement_units]
+          properties:
+            measurement_units:
+              type: array
+              items:
+                $ref: '#/components/schemas/MeasurementUnit'
     FoodGroupCreate:
       type: object
       required: [group_code, name_ar]
