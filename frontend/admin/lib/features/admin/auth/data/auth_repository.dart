@@ -35,6 +35,13 @@ class AuthRepository {
       throw const FormatException('Login response did not include a token.');
     }
     await sessionStore.writeToken(token);
+    final account = map['account'];
+    if (account is Map) {
+      final role = account['account_role'];
+      if (role is String && role.isNotEmpty) {
+        await sessionStore.writeRole(role);
+      }
+    }
     apiConsumer.setAccessToken(token);
     return map;
   }

@@ -27,6 +27,8 @@ import '../../features/admin/reference_data/presentation/data_sources_screen.dar
 import '../../features/admin/reference_data/presentation/data_source_editor_screen.dart';
 import '../../features/admin/reference_data/presentation/data_releases_screen.dart';
 import '../../features/admin/reference_data/presentation/data_release_editor_screen.dart';
+import '../../features/admin/governance/data/audit_event_repository.dart';
+import '../../features/admin/governance/presentation/audit_events_screen.dart';
 import '../../features/admin/reference_data/domain/dish.dart';
 import '../../features/admin/reference_data/domain/food_item.dart';
 import '../../features/admin/reference_data/domain/nutrient.dart';
@@ -124,10 +126,17 @@ class AdminRouter {
         path: '/data-releases/edit',
         builder: (context, state) => DataReleaseEditorScreen(
           repository: DataReleaseRepository(apiConsumer: providers.apiConsumer),
+          sessionStore: providers.sessionStore,
           sourceRepository: DataSourceRepository(
             apiConsumer: providers.apiConsumer,
           ),
           release: state.extra as DataRelease?,
+        ),
+      ),
+      GoRoute(
+        path: '/audit-events',
+        builder: (context, state) => AuditEventsScreen(
+          repository: AuditEventRepository(apiConsumer: providers.apiConsumer),
         ),
       ),
       GoRoute(

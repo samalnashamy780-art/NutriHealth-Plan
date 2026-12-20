@@ -82,4 +82,76 @@ void main() {
     expect(apiConsumer.requests[1].path, '/staff/governance/data-releases/41');
     expect(apiConsumer.requests[1].method, 'PATCH');
   });
+
+  test('sends release lifecycle governance actions', () async {
+    final apiConsumer = FixtureApiConsumer([
+      const ApiResponse(statusCode: 200, body: {'data': release}),
+      const ApiResponse(statusCode: 200, body: {'data': release}),
+      const ApiResponse(statusCode: 200, body: {'data': release}),
+      const ApiResponse(statusCode: 200, body: {'data': release}),
+      const ApiResponse(statusCode: 200, body: {'data': release}),
+    ]);
+    final repository = DataReleaseRepository(apiConsumer: apiConsumer);
+
+    await repository.submit(41);
+    await repository.review(
+      dataReleaseId: 41,
+      decision: 'approved',
+      comments: 'Passed review.',
+    );
+    await repository.returnToDraft(41);
+    await repository.publish(41);
+    await repository.archive(41);
+
+    expect(apiConsumer.requests.map((request) => request.path), [
+      '/staff/governance/data-releases/41/submit',
+      '/staff/governance/data-releases/41/review',
+      '/staff/governance/data-releases/41/return-to-draft',
+      '/staff/governance/data-releases/41/publish',
+      '/staff/governance/data-releases/41/archive',
+    ]);
+    expect(
+      apiConsumer.requests.every((request) => request.method == 'POST'),
+      isTrue,
+    );
+    expect(apiConsumer.requests[1].body, {
+      'decision': 'approved',
+      'comments': 'Passed review.',
+    });
+  });
+
+  test('loads release validation reports', () async {
+    final apiConsumer = FixtureApiConsumer([
+      const ApiResponse(
+        statusCode: 200,
+        body: {
+          'data': {
+            'data_release_id': 41,
+            'release_status': 'draft',
+            'submission': {'valid': true, 'blockers': <Map<String, Object>>[]},
+            'publication': {
+              'valid': false,
+              'blockers': [
+                {
+                  'code': 'approved_review_missing',
+                  'message': 'Approval is missing.',
+                },
+              ],
+            },
+          },
+        },
+      ),
+    ]);
+
+    final report = await DataReleaseRepository(
+      apiConsumer: apiConsumer,
+    ).validation(41);
+
+    expect(
+      apiConsumer.requests.single.path,
+      '/staff/governance/data-releases/41/validation',
+    );
+    expect(report['submission']['valid'], isTrue);
+    expect(report['publication']['valid'], isFalse);
+  });
 }

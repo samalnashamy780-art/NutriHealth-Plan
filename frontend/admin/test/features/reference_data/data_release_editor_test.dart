@@ -12,6 +12,19 @@ class FixtureApiConsumer implements ApiConsumer {
 
   @override
   Future<ApiResponse> send(ApiRequest request) async {
+    if (request.path.endsWith('/validation')) {
+      return const ApiResponse(
+        statusCode: 200,
+        body: {
+          'data': {
+            'data_release_id': 41,
+            'release_status': 'approved',
+            'submission': {'valid': true, 'blockers': []},
+            'publication': {'valid': true, 'blockers': []},
+          },
+        },
+      );
+    }
     return const ApiResponse(
       statusCode: 200,
       body: {

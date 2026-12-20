@@ -29,5 +29,12 @@ return [
     'data_releases' => [
         'read' => ['data_editor', 'reviewer', 'administrator'],
         'write' => ['data_editor', 'administrator'],
+        'submit' => ['data_editor', 'administrator'],
+        'review' => ['reviewer', 'administrator'],
+        'publish' => ['reviewer', 'administrator'],
+        'archive' => ['administrator'],
+    ],
+    'audit' => [
+        'read' => ['reviewer', 'administrator'],
     ],
 ];

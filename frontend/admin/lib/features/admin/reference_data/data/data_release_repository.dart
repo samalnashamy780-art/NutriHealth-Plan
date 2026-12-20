@@ -74,6 +74,64 @@ class DataReleaseRepository {
     return _parseOne(response, 200);
   }
 
+  Future<DataRelease> submit(int dataReleaseId) =>
+      _governanceAction(dataReleaseId, 'submit');
+
+  Future<Map<String, dynamic>> validation(int dataReleaseId) async {
+    final response = await apiConsumer.send(
+      ApiRequest(
+        path: '/staff/governance/data-releases/$dataReleaseId/validation',
+      ),
+    );
+    if (response.statusCode != 200) {
+      throw StateError(
+        'Data release validation request failed: ${response.statusCode}',
+      );
+    }
+    final body = response.body;
+    if (body is! Map<String, dynamic> || body['data'] is! Map) {
+      throw const FormatException('Invalid data release validation response.');
+    }
+    return Map<String, dynamic>.from(body['data'] as Map);
+  }
+
+  Future<DataRelease> review({
+    required int dataReleaseId,
+    required String decision,
+    required String comments,
+  }) async {
+    final response = await apiConsumer.send(
+      ApiRequest(
+        path: '/staff/governance/data-releases/$dataReleaseId/review',
+        method: 'POST',
+        body: {'decision': decision, 'comments': comments},
+      ),
+    );
+    return _parseOne(response, 200);
+  }
+
+  Future<DataRelease> returnToDraft(int dataReleaseId) =>
+      _governanceAction(dataReleaseId, 'return-to-draft');
+
+  Future<DataRelease> publish(int dataReleaseId) =>
+      _governanceAction(dataReleaseId, 'publish');
+
+  Future<DataRelease> archive(int dataReleaseId) =>
+      _governanceAction(dataReleaseId, 'archive');
+
+  Future<DataRelease> _governanceAction(
+    int dataReleaseId,
+    String action,
+  ) async {
+    final response = await apiConsumer.send(
+      ApiRequest(
+        path: '/staff/governance/data-releases/$dataReleaseId/$action',
+        method: 'POST',
+      ),
+    );
+    return _parseOne(response, 200);
+  }
+
   DataRelease _parseOne(ApiResponse response, int successStatus) {
     if (response.statusCode != successStatus) {
       throw StateError('Data release request failed: ${response.statusCode}');

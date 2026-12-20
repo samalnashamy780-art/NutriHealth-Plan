@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../config/localization/admin_strings.dart';
 import '../../../../config/theme/admin_tokens.dart';
+import '../../../../core/session/session_ports.dart';
 import '../../../../shared/widgets/admin/design_system.dart';
 import '../data/data_release_repository.dart';
 import '../data/data_source_repository.dart';
@@ -12,12 +13,14 @@ class DataReleaseEditorScreen extends StatefulWidget {
   const DataReleaseEditorScreen({
     required this.repository,
     required this.sourceRepository,
+    this.sessionStore,
     this.release,
     super.key,
   });
 
   final DataReleaseRepository repository;
   final DataSourceRepository sourceRepository;
+  final SessionStore? sessionStore;
   final DataRelease? release;
 
   @override
@@ -34,12 +37,18 @@ class _DataReleaseEditorScreenState extends State<DataReleaseEditorScreen> {
   int? _sourceId;
   bool _saving = false;
   String? _error;
+  Future<String?>? _roleFuture;
+  Future<Map<String, dynamic>>? _validationFuture;
 
   @override
   void initState() {
     super.initState();
     _sources = widget.sourceRepository.listAll();
+    _roleFuture = widget.sessionStore?.readRole();
     final release = widget.release;
+    if (release != null) {
+      _validationFuture = widget.repository.validation(release.dataReleaseId);
+    }
     if (release != null) {
       _version.text = release.versionLabel;
       _releaseDate.text = release.releaseDate ?? '';
@@ -90,6 +99,146 @@ class _DataReleaseEditorScreenState extends State<DataReleaseEditorScreen> {
     } finally {
       if (mounted) setState(() => _saving = false);
     }
+  }
+
+  Future<void> _runAction(Future<DataRelease> Function() action) async {
+    setState(() {
+      _saving = true;
+      _error = null;
+    });
+    try {
+      await action();
+      if (!mounted) return;
+      Navigator.of(context).pop(true);
+    } catch (error) {
+      if (!mounted) return;
+      setState(() => _error = error.toString());
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  Future<void> _review(String role) async {
+    final decision = await showDialog<String>(
+      context: context,
+      builder: (context) => SimpleDialog(
+        title: const Text('Review decision'),
+        children: [
+          SimpleDialogOption(
+            onPressed: () => Navigator.pop(context, 'approved'),
+            child: const Text('Approve'),
+          ),
+          SimpleDialogOption(
+            onPressed: () => Navigator.pop(context, 'rejected'),
+            child: const Text('Reject'),
+          ),
+          SimpleDialogOption(
+            onPressed: () => Navigator.pop(context, 'needs_changes'),
+            child: const Text('Needs changes'),
+          ),
+        ],
+      ),
+    );
+    if (decision == null || !mounted) return;
+
+    final commentsController = TextEditingController();
+    final comments = await showDialog<String>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Review comments'),
+        content: TextField(
+          controller: commentsController,
+          maxLines: 4,
+          decoration: const InputDecoration(hintText: 'Comments'),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, commentsController.text),
+            child: const Text('Record'),
+          ),
+        ],
+      ),
+    );
+    commentsController.dispose();
+    if (comments == null || comments.trim().length < 3) return;
+    await _runAction(
+      () => widget.repository.review(
+        dataReleaseId: widget.release!.dataReleaseId,
+        decision: decision,
+        comments: comments.trim(),
+      ),
+    );
+  }
+
+  Widget _governanceActions(DataRelease release) {
+    if (_roleFuture == null) return const SizedBox.shrink();
+    return FutureBuilder<String?>(
+      future: _roleFuture,
+      builder: (context, snapshot) {
+        final role = snapshot.data;
+        if (role == null) return const SizedBox.shrink();
+        final isEditor = role == 'data_editor' || role == 'administrator';
+        final isReviewer = role == 'reviewer' || role == 'administrator';
+
+        final actions = <Widget>[
+          if (release.isDraft && isEditor)
+            FilledButton(
+              onPressed: _saving
+                  ? null
+                  : () => _runAction(
+                      () => widget.repository.submit(release.dataReleaseId),
+                    ),
+              child: const Text('Submit for review'),
+            ),
+          if (release.releaseStatus == 'rejected' && isEditor)
+            FilledButton(
+              onPressed: _saving
+                  ? null
+                  : () => _runAction(
+                      () => widget.repository.returnToDraft(
+                        release.dataReleaseId,
+                      ),
+                    ),
+              child: const Text('Return to draft'),
+            ),
+          if (release.releaseStatus == 'in_review' && isReviewer)
+            FilledButton(
+              onPressed: _saving ? null : () => _review(role),
+              child: const Text('Review'),
+            ),
+          if (release.releaseStatus == 'approved' && isReviewer)
+            FilledButton(
+              onPressed: _saving
+                  ? null
+                  : () => _runAction(
+                      () => widget.repository.publish(release.dataReleaseId),
+                    ),
+              child: const Text('Publish'),
+            ),
+          if (release.releaseStatus == 'published' && role == 'administrator')
+            FilledButton(
+              onPressed: _saving
+                  ? null
+                  : () => _runAction(
+                      () => widget.repository.archive(release.dataReleaseId),
+                    ),
+              child: const Text('Archive'),
+            ),
+        ];
+        if (actions.isEmpty) return const SizedBox.shrink();
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const SizedBox(height: AdminTokens.spacingMd),
+            ...actions,
+          ],
+        );
+      },
+    );
   }
 
   @override
@@ -240,6 +389,64 @@ class _DataReleaseEditorScreenState extends State<DataReleaseEditorScreen> {
                               ),
                             ),
                           ),
+                          if (_validationFuture != null)
+                            FutureBuilder<Map<String, dynamic>>(
+                              future: _validationFuture,
+                              builder: (context, snapshot) {
+                                if (snapshot.hasError) {
+                                  return Padding(
+                                    padding: const EdgeInsets.only(
+                                      top: AdminTokens.spacingMd,
+                                    ),
+                                    child: Text(
+                                      snapshot.error.toString(),
+                                      style: TextStyle(
+                                        color: Theme.of(
+                                          context,
+                                        ).colorScheme.error,
+                                      ),
+                                    ),
+                                  );
+                                }
+                                if (!snapshot.hasData) {
+                                  return const Padding(
+                                    padding: EdgeInsets.only(
+                                      top: AdminTokens.spacingMd,
+                                    ),
+                                    child: LinearProgressIndicator(),
+                                  );
+                                }
+                                final submission =
+                                    snapshot.data!['submission'] as Map;
+                                final blockers =
+                                    (submission['blockers'] as List)
+                                        .cast<Map>();
+                                if (blockers.isEmpty) {
+                                  return const SizedBox.shrink();
+                                }
+                                return Padding(
+                                  padding: const EdgeInsets.only(
+                                    top: AdminTokens.spacingMd,
+                                  ),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.stretch,
+                                    children: blockers
+                                        .map(
+                                          (blocker) => Text(
+                                            blocker['message'] as String,
+                                            style: TextStyle(
+                                              color: Theme.of(
+                                                context,
+                                              ).colorScheme.error,
+                                            ),
+                                          ),
+                                        )
+                                        .toList(),
+                                  ),
+                                );
+                              },
+                            ),
                           if (release == null && sources.isEmpty) ...[
                             const SizedBox(height: AdminTokens.spacingMd),
                             Text(AdminStrings.noDataSources(locale)),
@@ -272,6 +479,7 @@ class _DataReleaseEditorScreenState extends State<DataReleaseEditorScreen> {
                               ),
                             ),
                           ],
+                          if (release != null) _governanceActions(release),
                         ],
                       ),
                     ),
