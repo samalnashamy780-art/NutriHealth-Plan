@@ -9,7 +9,10 @@ The project follows Presentation -> Domain -> Data -> Core boundaries.
 - Measurement-unit list, create/update, and CSV import.
 - Food-group list and management.
 - Dish list and management.
-- Food-item list and editor, including draft-only food-portion management.
+- Food-item list and editor, including draft-only food-portion and nutrient-value
+  management. Nutrient values show their unit, food state, gram basis, and
+  source/release lineage.
+- Nutrient catalog list, search/filter, and create/update.
 - Shared Material 3 light/dark theme, status badges, page headers, cards, and
   dialogs.
 
@@ -27,7 +30,20 @@ Set-Location 'D:\sam\university\L4\project\NutriHealth-Plan\frontend\admin'
 flutter run -d web-server --web-hostname 127.0.0.1 --web-port 5300 --dart-define=API_BASE_URL=http://127.0.0.1:8000/api/v1
 ```
 
-Open `http://127.0.0.1:5300`. The Laravel API must be reachable at
+Open the relevant screen directly:
+
+- Sign-in: `http://127.0.0.1:5300/#/login`
+- Measurement units: `http://127.0.0.1:5300/#/measurement-units`
+- Food groups: `http://127.0.0.1:5300/#/food-groups`
+- Dishes: `http://127.0.0.1:5300/#/dishes`
+- Food items: `http://127.0.0.1:5300/#/food-items`
+- Nutrient catalog: `http://127.0.0.1:5300/#/nutrients`
+
+To browse food nutrient values, open Food items, select a food item in a draft
+release, choose Edit, then scroll to **Nutrient values**. Direct edit URLs need
+an item selected from the list, so open them through the screen.
+
+The Laravel API must be reachable at
 `http://127.0.0.1:8000/api/v1`; staff data operations also require a valid
 authenticated account. The browser build uses a browser-compatible HTTP client.
 CSV import from a local filesystem path is supported only in desktop builds;
