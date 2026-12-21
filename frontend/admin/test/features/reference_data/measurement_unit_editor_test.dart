@@ -37,11 +37,33 @@ void main() {
     final api = EditorApiConsumer();
     await tester.pumpWidget(
       MaterialApp(
-        home: MeasurementUnitEditorScreen(
-          repository: MeasurementUnitRepository(apiConsumer: api),
+        home: Builder(
+          builder: (context) => Scaffold(
+            body: Column(
+              children: [
+                const Text('Measurement units'),
+                TextButton(
+                  onPressed: () {
+                    Navigator.of(context).push<void>(
+                      MaterialPageRoute(
+                        builder: (_) => MeasurementUnitEditorScreen(
+                          repository: MeasurementUnitRepository(
+                            apiConsumer: api,
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                  child: const Text('Open editor'),
+                ),
+              ],
+            ),
+          ),
         ),
       ),
     );
+    await tester.tap(find.text('Open editor'));
+    await tester.pumpAndSettle();
 
     final fields = find.byType(TextFormField);
     await tester.enterText(fields.at(0), 'kg');
@@ -53,5 +75,6 @@ void main() {
 
     expect(api.lastRequest?.method, 'POST');
     expect(api.lastRequest?.body, isA<Map<String, Object?>>());
+    expect(find.text('Measurement units'), findsOneWidget);
   });
 }

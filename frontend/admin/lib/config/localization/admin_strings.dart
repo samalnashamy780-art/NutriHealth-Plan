@@ -411,10 +411,21 @@ abstract final class AdminStrings {
     };
   }
 
-  static String invalidNutrientCode(AdminLocale locale) {
+  static String catalogCodeFormatHint(AdminLocale locale) {
     return switch (locale) {
-      AdminLocale.ar => 'استخدم أحرفًا إنجليزية كبيرة وأرقامًا وشرطة سفلية',
-      AdminLocale.en => 'Use uppercase letters, digits, and underscores',
+      AdminLocale.ar =>
+        'إذا أُدخل الرمز، فابدأ بحرف إنجليزي كبير ثم استخدم أحرفًا كبيرة أو أرقامًا أو شرطة سفلية (_) فقط، بحد أقصى 80 حرفًا، مثل BMI_1',
+      AdminLocale.en =>
+        'If provided, start with an uppercase letter; use only uppercase letters, digits, and underscores (max 80 characters, e.g. BMI_1).',
+    };
+  }
+
+  static String invalidCatalogCodeFormat(AdminLocale locale) {
+    return switch (locale) {
+      AdminLocale.ar =>
+        'صيغة الرمز غير صحيحة. ابدأ بحرف إنجليزي كبير واستخدم أحرفًا كبيرة أو أرقامًا أو شرطة سفلية (_) فقط، بحد أقصى 80 حرفًا.',
+      AdminLocale.en =>
+        'Invalid code format. Start with an uppercase letter, use only uppercase letters, digits, and underscores, and use no more than 80 characters.',
     };
   }
 

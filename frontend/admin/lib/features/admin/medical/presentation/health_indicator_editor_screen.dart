@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../config/localization/admin_strings.dart';
+import '../../../../shared/validation/catalog_code.dart';
 import '../../reference_data/data/measurement_unit_repository.dart';
 import '../../reference_data/domain/measurement_unit.dart';
 import '../data/health_indicator_repository.dart';
@@ -95,6 +97,9 @@ class _HealthIndicatorEditorScreenState
 
   @override
   Widget build(BuildContext context) {
+    final locale = Localizations.localeOf(context).languageCode == 'ar'
+        ? AdminLocale.ar
+        : AdminLocale.en;
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
@@ -128,11 +133,18 @@ class _HealthIndicatorEditorScreenState
                   children: [
                     TextFormField(
                       controller: _code,
-                      decoration: const InputDecoration(labelText: 'Code'),
-                      validator: (value) =>
-                          value == null || value.trim().isEmpty
-                          ? 'Required'
-                          : null,
+                      decoration: InputDecoration(
+                        labelText: 'Code',
+                        helperText: AdminStrings.catalogCodeFormatHint(locale),
+                      ),
+                      validator: (value) {
+                        if (value == null || value.trim().isEmpty) {
+                          return AdminStrings.required(locale);
+                        }
+                        return hasValidCatalogCodeFormat(value)
+                            ? null
+                            : AdminStrings.invalidCatalogCodeFormat(locale);
+                      },
                     ),
                     const SizedBox(height: 16),
                     TextFormField(

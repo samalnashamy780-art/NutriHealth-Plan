@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../config/localization/admin_strings.dart';
 import '../../../../config/theme/admin_tokens.dart';
+import '../../../../shared/validation/catalog_code.dart';
 import '../../../../shared/widgets/admin/design_system.dart';
 import '../data/nutrient_repository.dart';
 import '../domain/measurement_unit.dart';
@@ -148,15 +149,18 @@ class _NutrientEditorScreenState extends State<NutrientEditorScreen> {
                             controller: _code,
                             decoration: InputDecoration(
                               labelText: AdminStrings.nutrientCode(locale),
+                              helperText: AdminStrings.catalogCodeFormatHint(
+                                locale,
+                              ),
                             ),
                             validator: (value) {
                               if (value == null || value.trim().isEmpty) {
                                 return AdminStrings.required(locale);
                               }
-                              if (!RegExp(
-                                r'^[A-Z][A-Z0-9_]*$',
-                              ).hasMatch(value.trim())) {
-                                return AdminStrings.invalidNutrientCode(locale);
+                              if (!hasValidCatalogCodeFormat(value)) {
+                                return AdminStrings.invalidCatalogCodeFormat(
+                                  locale,
+                                );
                               }
                               return null;
                             },
