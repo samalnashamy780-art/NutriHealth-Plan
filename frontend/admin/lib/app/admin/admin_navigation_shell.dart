@@ -21,22 +21,27 @@ class AdminNavigationShell extends StatelessWidget {
         ? 2
         : path.startsWith('/dishes')
         ? 3
-        : path.startsWith('/food-items')
+        : path.startsWith('/recipes')
         ? 4
-        : path.startsWith('/nutrients')
+        : path.startsWith('/food-items')
         ? 5
-        : path.startsWith('/health-indicators')
+        : path.startsWith('/nutrients')
         ? 6
-        : path.startsWith('/allergens')
+        : path.startsWith('/health-indicators')
         ? 7
-        : path.startsWith('/data-sources')
+        : path.startsWith('/health-conditions') ||
+              path.startsWith('/disease-stages')
         ? 8
-        : path.startsWith('/data-releases')
+        : path.startsWith('/allergens')
         ? 9
-        : path.startsWith('/audit-events')
+        : path.startsWith('/data-sources')
         ? 10
-        : path == '/login'
+        : path.startsWith('/data-releases')
         ? 11
+        : path.startsWith('/audit-events')
+        ? 12
+        : path == '/login'
+        ? 13
         : 0;
 
     return Scaffold(
@@ -75,20 +80,24 @@ class AdminNavigationShell extends StatelessWidget {
                   } else if (index == 3) {
                     context.go('/dishes');
                   } else if (index == 4) {
-                    context.go('/food-items');
+                    context.go('/recipes');
                   } else if (index == 5) {
-                    context.go('/nutrients');
+                    context.go('/food-items');
                   } else if (index == 6) {
-                    context.go('/health-indicators');
+                    context.go('/nutrients');
                   } else if (index == 7) {
-                    context.go('/allergens');
+                    context.go('/health-indicators');
                   } else if (index == 8) {
-                    context.go('/data-sources');
+                    context.go('/health-conditions');
                   } else if (index == 9) {
-                    context.go('/data-releases');
+                    context.go('/allergens');
                   } else if (index == 10) {
-                    context.go('/audit-events');
+                    context.go('/data-sources');
                   } else if (index == 11) {
+                    context.go('/data-releases');
+                  } else if (index == 12) {
+                    context.go('/audit-events');
+                  } else if (index == 13) {
                     context.go('/login');
                   } else {
                     context.go('/');
@@ -112,6 +121,10 @@ class AdminNavigationShell extends StatelessWidget {
                     label: const Text('Dishes'),
                   ),
                   NavigationRailDestination(
+                    icon: const Icon(Icons.menu_book_outlined),
+                    label: const Text('Recipes'),
+                  ),
+                  NavigationRailDestination(
                     icon: const Icon(Icons.lunch_dining_outlined),
                     label: const Text('Food items'),
                   ),
@@ -122,6 +135,10 @@ class AdminNavigationShell extends StatelessWidget {
                   NavigationRailDestination(
                     icon: const Icon(Icons.monitor_heart_outlined),
                     label: const Text('Health indicators'),
+                  ),
+                  NavigationRailDestination(
+                    icon: const Icon(Icons.medical_services_outlined),
+                    label: const Text('Health conditions'),
                   ),
                   NavigationRailDestination(
                     icon: const Icon(Icons.coronavirus_outlined),

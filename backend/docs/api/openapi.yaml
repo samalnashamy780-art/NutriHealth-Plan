@@ -5,7 +5,7 @@ info:
   description: |
     Contract for the implemented authentication and staff reference-data endpoints:
     data sources, measurement units, food groups, nutrients, dishes, food items,
-    and food nutrient values.
+    food nutrient values, and recipes.
     Values use snake_case.
 servers:
   - url: /api/v1
@@ -16,6 +16,8 @@ tags:
     description: Authenticated member nutrition profile
   - name: Health Indicators
     description: Health indicator catalog
+  - name: Health Conditions
+    description: Health condition and disease-stage catalogs
   - name: Data Sources
     description: Traceable source metadata used by data releases
   - name: Data Releases
@@ -28,6 +30,8 @@ tags:
     description: Nutrient reference catalog
   - name: Dishes
     description: Dish catalog and read-only rating aggregates
+  - name: Recipes
+    description: Draft-release recipes and ordered food ingredients
   - name: Food Items
     description: Food item catalog within draft data releases
 security:
@@ -113,6 +117,30 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/Forbidden'
+    post:
+      tags: [Data Sources]
+      operationId: createDataSource
+      summary: Create a data source
+      description: Source metadata changes are audited; data sources cannot be deleted.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DataSourceCreate'
+      responses:
+        '201':
+          description: Data source created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DataSourceResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/Validation'
   /member/profile/nutrition:
     get:
       tags: [Member Profile]
@@ -172,32 +200,96 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '422':
           $ref: '#/components/responses/Validation'
-        '422':
-          $ref: '#/components/responses/Validation'
+  /member/profile/health-observations:
+    get:
+      tags: [Member Profile]
+      operationId: listHealthObservations
+      summary: List observations for the authenticated member
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PerPage'
+        - name: health_indicator_id
+          in: query
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Paginated health observations
+        '401':
+          $ref: '#/components/responses/Unauthorized'
     post:
-      tags: [Data Sources]
-      operationId: createDataSource
-      summary: Create a data source
-      description: Source metadata changes are audited; data sources cannot be deleted.
+      tags: [Member Profile]
+      operationId: createHealthObservation
+      summary: Create an observation for the authenticated member
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/DataSourceCreate'
+              type: object
+              required: [health_indicator_id, measured_at]
+              properties:
+                health_indicator_id:
+                  type: integer
+                  format: int64
+                value_numeric:
+                  type: number
+                  nullable: true
+                value_text:
+                  type: string
+                  nullable: true
+                unit_id:
+                  type: integer
+                  format: int64
+                  nullable: true
+                measured_at:
+                  type: string
+                  format: date-time
+                observation_source:
+                  type: string
+                  enum: [user, laboratory, practitioner, imported, other]
+                notes:
+                  type: string
+                  nullable: true
       responses:
         '201':
-          description: Data source created
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/DataSourceResponse'
+          description: Health observation created
         '401':
           $ref: '#/components/responses/Unauthorized'
-        '403':
-          $ref: '#/components/responses/Forbidden'
         '422':
           $ref: '#/components/responses/Validation'
+  /member/profile/health-observations/{observation_id}:
+    parameters:
+      - name: observation_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+    get:
+      tags: [Member Profile]
+      operationId: getHealthObservation
+      summary: Get one member health observation
+      responses:
+        '200':
+          description: Health observation
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    delete:
+      tags: [Member Profile]
+      operationId: deleteHealthObservation
+      summary: Delete one member health observation
+      responses:
+        '204':
+          description: Health observation deleted
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
   /staff/governance/data-sources/{data_source_id}:
     parameters:
       - $ref: '#/components/parameters/DataSourceId'
@@ -780,6 +872,138 @@ paths:
           $ref: '#/components/responses/NotFound'
         '422':
           $ref: '#/components/responses/Validation'
+  /staff/medical/health-conditions:
+    get:
+      tags: [Health Conditions]
+      operationId: listHealthConditions
+      summary: List health conditions
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PerPage'
+        - name: search
+          in: query
+          schema:
+            type: string
+            maxLength: 150
+        - name: condition_category
+          in: query
+          schema:
+            type: string
+            enum: [allergy, metabolic, endocrine, cardiovascular, renal, hepatic, gastrointestinal, musculoskeletal, hematological, oncological, nutritional_deficiency, other]
+        - name: is_active
+          in: query
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: Paginated health conditions
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    post:
+      tags: [Health Conditions]
+      operationId: createHealthCondition
+      summary: Create a health condition
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name_ar, condition_category]
+              properties:
+                condition_code:
+                  type: string
+                  nullable: true
+                name_ar:
+                  type: string
+                name_en:
+                  type: string
+                  nullable: true
+                condition_category:
+                  type: string
+                  enum: [allergy, metabolic, endocrine, cardiovascular, renal, hepatic, gastrointestinal, musculoskeletal, hematological, oncological, nutritional_deficiency, other]
+                description:
+                  type: string
+                  nullable: true
+                is_active:
+                  type: boolean
+      responses:
+        '201':
+          description: Health condition created
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/Validation'
+  /staff/medical/disease-stages:
+    get:
+      tags: [Health Conditions]
+      operationId: listDiseaseStages
+      summary: List disease stages
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PerPage'
+        - name: health_condition_id
+          in: query
+          schema:
+            type: integer
+            format: int64
+        - name: data_source_id
+          in: query
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Paginated disease stages
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    post:
+      tags: [Health Conditions]
+      operationId: createDiseaseStage
+      summary: Create a disease stage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [health_condition_id, classification_system, stage_code, name_ar, data_source_id]
+              properties:
+                health_condition_id:
+                  type: integer
+                  format: int64
+                classification_system:
+                  type: string
+                stage_code:
+                  type: string
+                name_ar:
+                  type: string
+                name_en:
+                  type: string
+                  nullable: true
+                stage_definition_notes:
+                  type: string
+                  nullable: true
+                display_order:
+                  type: integer
+                data_source_id:
+                  type: integer
+                  format: int64
+      responses:
+        '201':
+          description: Disease stage created
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/Validation'
   /staff/reference/nutrients/lookups:
     get:
       tags: [Nutrients]
@@ -1279,6 +1503,123 @@ paths:
           $ref: '#/components/responses/NotFound'
         '409':
           $ref: '#/components/responses/Conflict'
+  /staff/recipes:
+    get:
+      tags: [Recipes]
+      operationId: listRecipes
+      summary: List recipes
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PerPage'
+        - name: search
+          in: query
+          schema:
+            type: string
+            maxLength: 180
+        - name: dish_id
+          in: query
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+        - name: approval_status
+          in: query
+          schema:
+            type: string
+            enum: [draft, in_review, approved, rejected]
+      responses:
+        '200':
+          description: Paginated recipes
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RecipePage'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/Validation'
+    post:
+      tags: [Recipes]
+      operationId: createRecipe
+      summary: Create a draft recipe
+      description: >
+        Recipes belong to a draft data release. Approval status is assigned by
+        the server. Dish and version number must be unique; ingredient sequence
+        numbers must be unique within the recipe.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RecipeCreate'
+      responses:
+        '201':
+          description: Recipe created with ordered ingredients
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RecipeResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+  /staff/recipes/{recipe_id}:
+    parameters:
+      - $ref: '#/components/parameters/RecipeId'
+    get:
+      tags: [Recipes]
+      operationId: getRecipe
+      summary: Get a recipe and its ordered ingredients
+      responses:
+        '200':
+          description: Recipe and ingredients ordered by sequence number
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RecipeResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      tags: [Recipes]
+      operationId: updateRecipe
+      summary: Update a draft recipe
+      description: >
+        Only draft recipes can be edited. Supplying ingredients replaces the
+        complete ordered ingredient list; omitting ingredients leaves it
+        unchanged.         The dish association, recipe release, and approval status cannot be changed.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RecipeUpdate'
+      responses:
+        '200':
+          description: Recipe updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RecipeResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
   /staff/reference/food-items/lookups:
     get:
       tags: [Food Items]
@@ -1665,6 +2006,14 @@ components:
         minimum: 1
     DishId:
       name: dish_id
+      in: path
+      required: true
+      schema:
+        type: integer
+        format: int64
+        minimum: 1
+    RecipeId:
+      name: recipe_id
       in: path
       required: true
       schema:
@@ -2637,6 +2986,191 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Dish'
+        meta:
+          $ref: '#/components/schemas/PageMeta'
+    RecipeCreate:
+      type: object
+      required: [dish_id, recipe_title_ar, yield_servings, data_release_id]
+      properties:
+        dish_id:
+          type: integer
+          format: int64
+          minimum: 1
+        recipe_title_ar:
+          type: string
+          minLength: 1
+          maxLength: 200
+        recipe_title_en:
+          type: string
+          nullable: true
+          maxLength: 200
+        version_no:
+          type: integer
+          minimum: 1
+          default: 1
+        yield_servings:
+          type: number
+          exclusiveMinimum: 0
+        yield_weight_g:
+          type: number
+          exclusiveMinimum: 0
+          nullable: true
+        preparation_text:
+          type: string
+          nullable: true
+        data_release_id:
+          type: integer
+          format: int64
+          minimum: 1
+        is_active:
+          type: boolean
+        ingredients:
+          type: array
+          items:
+            $ref: '#/components/schemas/RecipeIngredientInput'
+    RecipeUpdate:
+      type: object
+      description: data_release_id and approval_status are immutable and rejected if supplied.
+      properties:
+        recipe_title_ar:
+          type: string
+          minLength: 1
+          maxLength: 200
+        recipe_title_en:
+          type: string
+          nullable: true
+          maxLength: 200
+        version_no:
+          type: integer
+          minimum: 1
+        yield_servings:
+          type: number
+          exclusiveMinimum: 0
+        yield_weight_g:
+          type: number
+          exclusiveMinimum: 0
+          nullable: true
+        preparation_text:
+          type: string
+          nullable: true
+        is_active:
+          type: boolean
+        ingredients:
+          type: array
+          items:
+            $ref: '#/components/schemas/RecipeIngredientInput'
+    RecipeIngredientInput:
+      type: object
+      required: [sequence_no, food_item_id, quantity, unit_id, weight_g, food_state]
+      properties:
+        sequence_no:
+          type: integer
+          minimum: 1
+          description: Unique within this recipe; ingredients are returned in this order.
+        food_item_id:
+          type: integer
+          format: int64
+          minimum: 1
+        quantity:
+          type: number
+          exclusiveMinimum: 0
+        unit_id:
+          type: integer
+          format: int64
+          minimum: 1
+        weight_g:
+          type: number
+          exclusiveMinimum: 0
+        food_state:
+          type: string
+          enum: [raw, cooked, dried, frozen, canned, other]
+        preparation_note:
+          type: string
+          nullable: true
+    Recipe:
+      type: object
+      required:
+        - recipe_id
+        - dish_id
+        - recipe_title_ar
+        - recipe_title_en
+        - version_no
+        - yield_servings
+        - yield_weight_g
+        - preparation_text
+        - data_release_id
+        - approval_status
+        - is_active
+        - created_at
+        - updated_at
+      properties:
+        recipe_id:
+          type: integer
+          format: int64
+        dish_id:
+          type: integer
+          format: int64
+        recipe_title_ar:
+          type: string
+        recipe_title_en:
+          type: string
+          nullable: true
+        version_no:
+          type: integer
+        yield_servings:
+          type: string
+          pattern: '^[0-9]+(\.[0-9]+)?$'
+        yield_weight_g:
+          type: string
+          nullable: true
+          pattern: '^[0-9]+(\.[0-9]+)?$'
+        preparation_text:
+          type: string
+          nullable: true
+        data_release_id:
+          type: integer
+          format: int64
+        approval_status:
+          type: string
+          enum: [draft, in_review, approved, rejected]
+        is_active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+        ingredients:
+          type: array
+          items:
+            $ref: '#/components/schemas/RecipeIngredient'
+    RecipeIngredient:
+      allOf:
+        - $ref: '#/components/schemas/RecipeIngredientInput'
+        - type: object
+          required: [recipe_ingredient_id, recipe_id]
+          properties:
+            recipe_ingredient_id:
+              type: integer
+              format: int64
+            recipe_id:
+              type: integer
+              format: int64
+    RecipeResponse:
+      type: object
+      required: [data]
+      properties:
+        data:
+          $ref: '#/components/schemas/Recipe'
+    RecipePage:
+      type: object
+      required: [data, meta]
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/Recipe'
         meta:
           $ref: '#/components/schemas/PageMeta'
     PageMeta:

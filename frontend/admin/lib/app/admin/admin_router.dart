@@ -37,6 +37,14 @@ import '../../features/admin/medical/data/health_indicator_repository.dart';
 import '../../features/admin/medical/domain/health_indicator.dart';
 import '../../features/admin/medical/presentation/health_indicator_editor_screen.dart';
 import '../../features/admin/medical/presentation/health_indicators_screen.dart';
+import '../../features/admin/medical/data/health_condition_repository.dart';
+import '../../features/admin/medical/domain/health_condition.dart';
+import '../../features/admin/medical/presentation/health_conditions_screen.dart';
+import '../../features/admin/medical/presentation/health_condition_editor_screen.dart';
+import '../../features/admin/medical/presentation/disease_stage_editor_screen.dart';
+import '../../features/admin/recipes/data/recipe_repository.dart';
+import '../../features/admin/recipes/presentation/recipes_screen.dart';
+import '../../features/admin/recipes/presentation/recipe_editor_screen.dart';
 import '../../features/admin/reference_data/domain/dish.dart';
 import '../../features/admin/reference_data/domain/food_item.dart';
 import '../../features/admin/reference_data/domain/nutrient.dart';
@@ -91,6 +99,19 @@ class AdminRouter {
             ),
           ),
           GoRoute(
+            path: '/recipes',
+            builder: (context, state) => RecipesScreen(
+              repository: RecipeRepository(apiConsumer: providers.apiConsumer),
+            ),
+          ),
+          GoRoute(
+            path: '/recipes/new',
+            builder: (context, state) => RecipeEditorScreen(
+              repository: RecipeRepository(apiConsumer: providers.apiConsumer),
+              apiConsumer: providers.apiConsumer,
+            ),
+          ),
+          GoRoute(
             path: '/food-items',
             builder: (context, state) => FoodItemsScreen(
               repository: FoodItemRepository(
@@ -135,6 +156,63 @@ class AdminRouter {
                 apiConsumer: providers.apiConsumer,
               ),
               indicator: state.extra as HealthIndicator?,
+            ),
+          ),
+          GoRoute(
+            path: '/health-conditions',
+            builder: (context, state) => HealthConditionsScreen(
+              conditionRepository: HealthConditionRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+              stageRepository: DiseaseStageRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+            ),
+          ),
+          GoRoute(
+            path: '/health-conditions/new',
+            builder: (context, state) => HealthConditionEditorScreen(
+              repository: HealthConditionRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+            ),
+          ),
+          GoRoute(
+            path: '/health-conditions/edit',
+            builder: (context, state) => HealthConditionEditorScreen(
+              repository: HealthConditionRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+              condition: state.extra as HealthCondition?,
+            ),
+          ),
+          GoRoute(
+            path: '/disease-stages/new',
+            builder: (context, state) => DiseaseStageEditorScreen(
+              repository: DiseaseStageRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+              conditionRepository: HealthConditionRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+              sourceRepository: DataSourceRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+            ),
+          ),
+          GoRoute(
+            path: '/disease-stages/edit',
+            builder: (context, state) => DiseaseStageEditorScreen(
+              repository: DiseaseStageRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+              conditionRepository: HealthConditionRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+              sourceRepository: DataSourceRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+              stage: state.extra as DiseaseStage?,
             ),
           ),
           GoRoute(
