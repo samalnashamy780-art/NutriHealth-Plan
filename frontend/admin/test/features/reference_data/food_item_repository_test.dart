@@ -16,6 +16,67 @@ class FixtureApiConsumer implements ApiConsumer {
   @override
   Future<ApiResponse> send(ApiRequest request) async {
     requests.add(request);
+    final foodAllergen = <String, Object?>{
+      'food_allergen_id': 41,
+      'food_item_id': 12,
+      'allergen_id': 14,
+      'allergen': {
+        'allergen_id': 14,
+        'allergen_code': 'TEST_ALLERGEN',
+        'name_ar': 'مسبب اختبار',
+        'name_en': 'Test allergen',
+        'description': null,
+        'is_active': true,
+      },
+      'presence_type': 'contains',
+      'data_release_id': 7,
+      'data_release': {
+        'data_release_id': 7,
+        'version_label': 'draft-v1',
+        'release_status': 'draft',
+        'data_source': {
+          'data_source_id': 5,
+          'source_code': 'TEST-SOURCE',
+          'source_name': 'Test source',
+        },
+      },
+      'notes': 'Test notes.',
+    };
+    if (request.path.contains('/food-items/') &&
+        request.path.contains('/allergens')) {
+      if (request.method == 'DELETE') {
+          return const ApiResponse(statusCode: 204, body: null);
+      }
+      return ApiResponse(
+        statusCode: request.method == 'POST' ? 201 : 200,
+        body: {
+          'data': request.method == 'GET' ? [foodAllergen] : foodAllergen,
+        },
+      );
+    }
+    if (request.path.startsWith('/staff/reference/allergens?')) {
+      return const ApiResponse(
+        statusCode: 200,
+        body: {
+          'data': [
+            {
+              'allergen_id': 14,
+              'allergen_code': 'TEST_ALLERGEN',
+              'name_ar': 'مسبب اختبار',
+              'name_en': 'Test allergen',
+              'description': null,
+              'is_active': true,
+            },
+          ],
+          'meta': {
+            'current_page': 1,
+            'last_page': 1,
+            'total': 1,
+            'per_page': 100,
+          },
+        },
+      );
+    }
     if (request.path.contains('/nutrient-values')) {
       final value = <String, Object?>{
         'food_nutrient_value_id': 31,
@@ -303,6 +364,39 @@ void main() {
     },
   );
 
+  test('maps food allergen links and sends nested CRUD requests', () async {
+    final api = FixtureApiConsumer();
+    final repository = FoodItemRepository(apiConsumer: api);
+
+    final links = await repository.allergenLinks(12);
+    expect(links.single.foodAllergenId, 41);
+    expect(links.single.allergen.nameAr, 'مسبب اختبار');
+    expect(links.single.presenceType, 'contains');
+    expect(links.single.dataSourceName, 'Test source');
+    expect(links.single.dataReleaseVersion, 'draft-v1');
+
+    final allergens = await repository.activeAllergens();
+    expect(allergens.single.allergenId, 14);
+
+    await repository.createAllergenLink(12, {
+      'allergen_id': 14,
+      'presence_type': 'contains',
+    });
+    await repository.updateAllergenLink(12, 41, {'notes': 'Updated note.'});
+    await repository.deleteAllergenLink(12, 41);
+
+    expect(api.requests[0].path, '/staff/reference/food-items/12/allergens');
+    expect(
+      api.requests[1].path,
+      '/staff/reference/allergens?page=1&per_page=100&is_active=true',
+    );
+    expect(api.requests[2].method, 'POST');
+    expect(api.requests[2].path, api.requests[0].path);
+    expect(api.requests[3].method, 'PATCH');
+    expect(api.requests[3].path, '/staff/reference/food-items/12/allergens/41');
+    expect(api.requests[4].method, 'DELETE');
+  });
+
   testWidgets('food-item list shows release and activity status badges', (
     tester,
   ) async {
@@ -427,8 +521,11 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.drag(find.byType(ListView), const Offset(0, -1800));
-    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('Add portion'),
+      500,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.tap(find.text('Add portion'));
     await tester.pumpAndSettle();
 
@@ -520,6 +617,132 @@ void main() {
       findsOneWidget,
     );
     expect(find.text('Add value'), findsOneWidget);
+  });
+
+  testWidgets(
+    'food-item editor displays allergen provenance and unknown state',
+    (tester) async {
+      final item = FoodItem(
+        foodItemId: 12,
+        foodCode: 'TEST-FOOD',
+        nameAr: 'عنصر اختباري',
+        nameEn: null,
+        foodGroupId: 4,
+        foodGroupNameAr: 'مجموعة اختبار',
+        description: null,
+        dataReleaseId: 7,
+        dataReleaseVersion: 'draft-v1',
+        releaseStatus: 'draft',
+        isActive: true,
+      );
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: FoodItemEditorScreen(
+            repository: FoodItemRepository(apiConsumer: FixtureApiConsumer()),
+            item: item,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.text('Allergen information'),
+        500,
+        scrollable: find.byType(Scrollable).first,
+      );
+
+      expect(
+        find.text(
+          'No recorded link means unknown; it does not mean allergen-free.',
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('مسبب اختبار'), findsOneWidget);
+      expect(find.text('contains • Test source (draft-v1)'), findsOneWidget);
+    },
+  );
+
+  testWidgets('food-item editor creates and removes allergen information', (
+    tester,
+  ) async {
+    final api = FixtureApiConsumer();
+    final item = FoodItem(
+      foodItemId: 12,
+      foodCode: 'TEST-FOOD',
+      nameAr: 'عنصر اختباري',
+      nameEn: null,
+      foodGroupId: 4,
+      foodGroupNameAr: 'مجموعة اختبار',
+      description: null,
+      dataReleaseId: 7,
+      dataReleaseVersion: 'draft-v1',
+      releaseStatus: 'draft',
+      isActive: true,
+    );
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: FoodItemEditorScreen(
+          repository: FoodItemRepository(apiConsumer: api),
+          item: item,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('Allergen information'),
+      500,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(find.text('Add allergen'));
+    await tester.pumpAndSettle();
+
+    final allergenDropdown = find.byType(DropdownButtonFormField<int>).last;
+    await tester.tap(allergenDropdown);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('مسبب اختبار').last);
+    await tester.pumpAndSettle();
+
+    final presenceDropdown = find.byType(DropdownButtonFormField<String>).last;
+    await tester.tap(presenceDropdown);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('may_contain').last);
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'Notes'),
+      'May contain trace amounts.',
+    );
+    await tester.tap(find.text('Save allergen'));
+    await tester.pumpAndSettle();
+
+    final createRequest = api.requests.singleWhere(
+      (request) =>
+          request.method == 'POST' && request.path.endsWith('/allergens'),
+    );
+    expect(createRequest.body, {
+      'allergen_id': 14,
+      'presence_type': 'may_contain',
+      'notes': 'May contain trace amounts.',
+    });
+
+    await tester.scrollUntilVisible(
+      find.byTooltip('Remove allergen information'),
+      400,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(find.byTooltip('Remove allergen information'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Remove'));
+    await tester.pumpAndSettle();
+
+    expect(
+      api.requests.any(
+        (request) =>
+            request.method == 'DELETE' &&
+            request.path == '/staff/reference/food-items/12/allergens/41',
+      ),
+      isTrue,
+    );
   });
 
   testWidgets('food-item editor submits state-specific nutrient values', (

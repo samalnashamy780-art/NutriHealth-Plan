@@ -55,7 +55,7 @@ class DishesScreen extends StatelessWidget {
                   return ListTile(
                     title: Text(dish.nameAr),
                     subtitle: Text(
-                      '${dish.dishCode ?? '-'} • rating ${dish.ratingAverage?.toStringAsFixed(2) ?? 'No ratings'} (${dish.ratingCount})',
+                      '${dish.dishCode ?? '-'} • rating ${dish.ratingAverage?.toStringAsFixed(2) ?? 'No ratings...'} (${dish.ratingCount})',
                     ),
                     onTap: () => _openEditor(context, dish: dish),
                     trailing: Row(

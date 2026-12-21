@@ -45,6 +45,11 @@ import '../../features/admin/medical/presentation/disease_stage_editor_screen.da
 import '../../features/admin/recipes/data/recipe_repository.dart';
 import '../../features/admin/recipes/presentation/recipes_screen.dart';
 import '../../features/admin/recipes/presentation/recipe_editor_screen.dart';
+import '../../features/admin/criteria/data/criteria_repository.dart';
+import '../../features/admin/criteria/domain/indicator_criterion.dart';
+import '../../features/admin/criteria/domain/nutrient_criterion.dart';
+import '../../features/admin/criteria/presentation/criteria_editor_screen.dart';
+import '../../features/admin/criteria/presentation/criteria_screen.dart';
 import '../../features/admin/reference_data/domain/dish.dart';
 import '../../features/admin/reference_data/domain/food_item.dart';
 import '../../features/admin/reference_data/domain/nutrient.dart';
@@ -109,6 +114,112 @@ class AdminRouter {
             builder: (context, state) => RecipeEditorScreen(
               repository: RecipeRepository(apiConsumer: providers.apiConsumer),
               apiConsumer: providers.apiConsumer,
+            ),
+          ),
+          GoRoute(
+            path: '/criteria',
+            builder: (context, state) => CriteriaScreen(
+              repository: CriteriaRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+            ),
+          ),
+          GoRoute(
+            path: '/criteria/nutrient/new',
+            builder: (context, state) => CriteriaEditorScreen(
+              kind: CriterionKind.nutrient,
+              repository: CriteriaRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+              releaseRepository: DataReleaseRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+              nutrientRepository: NutrientRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+              healthIndicatorRepository: HealthIndicatorRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+              healthConditionRepository: HealthConditionRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+              stageRepository: DiseaseStageRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+            ),
+          ),
+          GoRoute(
+            path: '/criteria/nutrient/edit',
+            builder: (context, state) => CriteriaEditorScreen(
+              kind: CriterionKind.nutrient,
+              repository: CriteriaRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+              releaseRepository: DataReleaseRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+              nutrientRepository: NutrientRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+              healthIndicatorRepository: HealthIndicatorRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+              healthConditionRepository: HealthConditionRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+              stageRepository: DiseaseStageRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+              nutrientCriterion: state.extra as NutrientCriterion?,
+            ),
+          ),
+          GoRoute(
+            path: '/criteria/indicator/new',
+            builder: (context, state) => CriteriaEditorScreen(
+              kind: CriterionKind.indicator,
+              repository: CriteriaRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+              releaseRepository: DataReleaseRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+              nutrientRepository: NutrientRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+              healthIndicatorRepository: HealthIndicatorRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+              healthConditionRepository: HealthConditionRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+              stageRepository: DiseaseStageRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+            ),
+          ),
+          GoRoute(
+            path: '/criteria/indicator/edit',
+            builder: (context, state) => CriteriaEditorScreen(
+              kind: CriterionKind.indicator,
+              repository: CriteriaRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+              releaseRepository: DataReleaseRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+              nutrientRepository: NutrientRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+              healthIndicatorRepository: HealthIndicatorRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+              healthConditionRepository: HealthConditionRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+              stageRepository: DiseaseStageRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+              indicatorCriterion: state.extra as IndicatorCriterion?,
             ),
           ),
           GoRoute(

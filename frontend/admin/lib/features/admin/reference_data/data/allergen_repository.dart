@@ -12,11 +12,13 @@ class AllergenRepository {
     int page = 1,
     int perPage = 25,
     String? search,
+    bool? isActive,
   }) async {
     final query = <String, String>{
       'page': '$page',
       'per_page': '$perPage',
       'search': ?search,
+      'is_active': ?isActive?.toString(),
     };
     final response = await apiConsumer.send(
       ApiRequest(
@@ -46,6 +48,18 @@ class AllergenRepository {
       lastPage: meta['last_page'] as int,
       total: meta['total'] as int,
     );
+  }
+
+  Future<List<Allergen>> listAll({bool? isActive}) async {
+    final firstPage = await list(perPage: 100, isActive: isActive);
+    final allergens = [...firstPage.allergens];
+
+    for (var page = 2; page <= firstPage.lastPage; page++) {
+      final result = await list(page: page, perPage: 100, isActive: isActive);
+      allergens.addAll(result.allergens);
+    }
+
+    return allergens;
   }
 
   Future<Allergen> create(Map<String, Object?> payload) async {

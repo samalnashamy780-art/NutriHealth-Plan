@@ -3,9 +3,9 @@ info:
   title: Nutrition Platform - Staff API
   version: 0.1.0
   description: |
-    Contract for the implemented authentication and staff reference-data endpoints:
+    Contract for implemented authentication and staff reference-data endpoints:
     data sources, measurement units, food groups, nutrients, dishes, food items,
-    food nutrient values, and recipes.
+    food nutrient values, recipes, and release-bound nutrient and indicator criteria.
     Values use snake_case.
 servers:
   - url: /api/v1
@@ -22,6 +22,8 @@ tags:
     description: Traceable source metadata used by data releases
   - name: Data Releases
     description: Source-bound draft releases; review and publication require separate governance workflows
+  - name: Criteria
+    description: Nutrient and health-indicator criteria attached to data releases
   - name: Measurement Units
     description: Reference measurement-unit catalog
   - name: Food Groups
@@ -582,6 +584,261 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '409':
           description: The release is not published
+  /staff/criteria/nutrient:
+    get:
+      tags: [Criteria]
+      operationId: listNutrientCriteria
+      summary: List nutrient criteria
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PerPage'
+        - name: search
+          in: query
+          schema:
+            type: string
+            maxLength: 150
+        - name: data_release_id
+          in: query
+          schema:
+            type: integer
+            format: int64
+        - name: review_status
+          in: query
+          schema:
+            type: string
+            enum: [draft, in_review, approved, rejected]
+        - name: nutrient_id
+          in: query
+          schema:
+            type: integer
+            format: int64
+        - name: health_condition_id
+          in: query
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Paginated nutrient criteria with nutrient, release, and source provenance
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NutrientCriterionPage'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/Validation'
+    post:
+      tags: [Criteria]
+      operationId: createNutrientCriterion
+      summary: Create a nutrient criterion in a draft release
+      description: >
+        Release lineage is assigned at creation and cannot be changed. New criteria
+        start in draft. Values, unit, basis, and reference type are validated
+        together; applicability conditions use the supported health-indicator shape.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NutrientCriterionCreate'
+      responses:
+        '201':
+          description: Nutrient criterion created and audited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NutrientCriterionResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          description: The data release is not a draft
+        '422':
+          $ref: '#/components/responses/Validation'
+  /staff/criteria/nutrient/{nutrient_criterion_id}:
+    parameters:
+      - name: nutrient_criterion_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+    get:
+      tags: [Criteria]
+      operationId: getNutrientCriterion
+      summary: Get a nutrient criterion
+      responses:
+        '200':
+          description: Nutrient criterion and its provenance
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NutrientCriterionResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      tags: [Criteria]
+      operationId: updateNutrientCriterion
+      summary: Update a nutrient criterion in its draft release
+      description: Release lineage and review status are server-controlled.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NutrientCriterionUpdate'
+      responses:
+        '200':
+          description: Nutrient criterion updated and audited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NutrientCriterionResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          description: The data release is not a draft
+        '422':
+          $ref: '#/components/responses/Validation'
+  /staff/criteria/indicator:
+    get:
+      tags: [Criteria]
+      operationId: listIndicatorCriteria
+      summary: List health-indicator criteria
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PerPage'
+        - name: search
+          in: query
+          schema:
+            type: string
+            maxLength: 150
+        - name: data_release_id
+          in: query
+          schema:
+            type: integer
+            format: int64
+        - name: review_status
+          in: query
+          schema:
+            type: string
+            enum: [draft, in_review, approved, rejected]
+        - name: health_condition_id
+          in: query
+          schema:
+            type: integer
+            format: int64
+        - name: health_indicator_id
+          in: query
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Paginated indicator criteria with condition, indicator, release, and source
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IndicatorCriterionPage'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/Validation'
+    post:
+      tags: [Criteria]
+      operationId: createIndicatorCriterion
+      summary: Create an indicator criterion in a draft release
+      description: Value kind must match the selected health indicator; numeric and text shapes are mutually exclusive.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IndicatorCriterionCreate'
+      responses:
+        '201':
+          description: Indicator criterion created and audited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IndicatorCriterionResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          description: The data release is not a draft
+        '422':
+          $ref: '#/components/responses/Validation'
+  /staff/criteria/indicator/{indicator_criterion_id}:
+    parameters:
+      - name: indicator_criterion_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+    get:
+      tags: [Criteria]
+      operationId: getIndicatorCriterion
+      summary: Get a health-indicator criterion
+      responses:
+        '200':
+          description: Indicator criterion and its provenance
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IndicatorCriterionResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      tags: [Criteria]
+      operationId: updateIndicatorCriterion
+      summary: Update an indicator criterion in its draft release
+      description: Release lineage and review status are server-controlled.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IndicatorCriterionUpdate'
+      responses:
+        '200':
+          description: Indicator criterion updated and audited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IndicatorCriterionResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          description: The data release is not a draft
+        '422':
+          $ref: '#/components/responses/Validation'
   /staff/audit/events:
     get:
       tags: [Audit]
@@ -1981,6 +2238,123 @@ paths:
           $ref: '#/components/responses/NotFound'
         '409':
           $ref: '#/components/responses/Conflict'
+  /staff/reference/food-items/{food_item_id}/allergens:
+    parameters:
+      - $ref: '#/components/parameters/FoodItemId'
+    get:
+      tags: [Food Items]
+      operationId: listFoodItemAllergens
+      summary: List allergen information for a food item
+      description: An empty list means allergen status is unknown, not allergen-free.
+      responses:
+        '200':
+          description: Allergen links with the owning food item's release provenance
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FoodAllergenList'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    post:
+      tags: [Food Items]
+      operationId: createFoodItemAllergen
+      summary: Record an allergen relationship in the food item's draft release
+      description: >
+        The parent food item's draft release supplies the immutable
+        data_release_id and source lineage. Only active allergens may be added.
+        Changes are recorded in data_audit_events.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FoodAllergenCreate'
+      responses:
+        '201':
+          description: Food allergen link created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FoodAllergenResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+  /staff/reference/food-items/{food_item_id}/allergens/{food_allergen_id}:
+    parameters:
+      - $ref: '#/components/parameters/FoodItemId'
+      - $ref: '#/components/parameters/FoodAllergenId'
+    get:
+      tags: [Food Items]
+      operationId: getFoodItemAllergen
+      summary: Get an allergen link belonging to a food item
+      responses:
+        '200':
+          description: Food allergen link and source/release provenance
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FoodAllergenResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      tags: [Food Items]
+      operationId: updateFoodItemAllergen
+      summary: Update an allergen link in its draft release
+      description: Changes are recorded with before and after snapshots in data_audit_events.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FoodAllergenUpdate'
+      responses:
+        '200':
+          description: Food allergen link updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FoodAllergenResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+    delete:
+      tags: [Food Items]
+      operationId: deleteFoodItemAllergen
+      summary: Remove an allergen link from its draft release
+      description: The removal is audited; links in non-draft releases cannot be removed.
+      responses:
+        '204':
+          description: Food allergen link removed
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
 components:
   securitySchemes:
     sanctum:
@@ -2062,6 +2436,14 @@ components:
         minimum: 1
     FoodNutrientValueId:
       name: food_nutrient_value_id
+      in: path
+      required: true
+      schema:
+        type: integer
+        format: int64
+        minimum: 1
+    FoodAllergenId:
+      name: food_allergen_id
       in: path
       required: true
       schema:
@@ -2604,6 +2986,594 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/DataRelease'
+        meta:
+          $ref: '#/components/schemas/PageMeta'
+    CriterionReviewStatus:
+      type: string
+      enum: [draft, in_review, approved, rejected]
+    NutrientCriterionCreate:
+      type: object
+      description: The current schema does not support direct health-condition assignment, target groups, or validity dates; use disease_stage_id for an optional stage association. General criteria require an intake reference and numeric value, and value bounds require a unit and basis.
+      required: [data_release_id, criterion_code, nutrient_id]
+      properties:
+        data_release_id:
+          type: integer
+          format: int64
+        criterion_code:
+          type: string
+          pattern: '^[A-Z0-9][A-Z0-9_-]*$'
+          maxLength: 100
+        nutrient_id:
+          type: integer
+          format: int64
+        disease_stage_id:
+          type: integer
+          format: int64
+          nullable: true
+        intake_reference_type:
+          type: string
+          enum: [ear, rda, ai, ul, amdr, guideline_target, guideline_limit, other]
+          nullable: true
+        relationship_type:
+          type: string
+          enum: [increase_or_ensure_adequacy, limit_or_reduce, modify_type_source_or_distribution, monitor, no_specific_recommendation, insufficient_or_conflicting_evidence]
+          nullable: true
+        recommendation_text:
+          type: string
+          nullable: true
+          maxLength: 16000
+        value_min:
+          type: number
+          minimum: 0
+          nullable: true
+        target_value:
+          type: number
+          minimum: 0
+          nullable: true
+        value_max:
+          type: number
+          minimum: 0
+          nullable: true
+        upper_limit_value:
+          type: number
+          minimum: 0
+          nullable: true
+        unit_id:
+          type: integer
+          format: int64
+          nullable: true
+        value_basis:
+          type: string
+          enum: [per_day, per_week, per_kg_body_weight_per_day, percent_of_total_energy, per_1000_kcal, per_meal, per_test, other]
+          nullable: true
+        age_min_months:
+          type: integer
+          minimum: 0
+          nullable: true
+        age_max_months:
+          type: integer
+          minimum: 0
+          nullable: true
+        sex:
+          type: string
+          enum: [female, male]
+          nullable: true
+        physiological_state:
+          type: string
+          enum: [pregnancy, lactation]
+          nullable: true
+        conditions_match:
+          type: string
+          enum: [all, any]
+        applicability_conditions:
+          type: array
+          nullable: true
+          items:
+            type: object
+            required: [attribute, code, operator, value]
+            properties:
+              attribute:
+                type: string
+                enum: [health_indicator]
+              code:
+                type: string
+              operator:
+                type: string
+                enum: [lt, lte, gt, gte, eq, neq]
+              value:
+                oneOf:
+                  - type: string
+                  - type: number
+              unit_code:
+                type: string
+        exceptions_and_cautions:
+          type: string
+          nullable: true
+          maxLength: 16000
+        rationale:
+          type: string
+          nullable: true
+          maxLength: 16000
+        source_location:
+          type: string
+          nullable: true
+          maxLength: 150
+        evidence_grade:
+          type: string
+          enum: [high, moderate, low, very_low, expert_consensus]
+          nullable: true
+    NutrientCriterionUpdate:
+      type: object
+      minProperties: 1
+      additionalProperties: false
+      properties:
+        criterion_code:
+          type: string
+          pattern: '^[A-Z0-9][A-Z0-9_-]*$'
+          maxLength: 100
+        nutrient_id:
+          type: integer
+          format: int64
+        disease_stage_id:
+          type: integer
+          format: int64
+          nullable: true
+        intake_reference_type:
+          type: string
+          enum: [ear, rda, ai, ul, amdr, guideline_target, guideline_limit, other]
+          nullable: true
+        relationship_type:
+          type: string
+          enum: [increase_or_ensure_adequacy, limit_or_reduce, modify_type_source_or_distribution, monitor, no_specific_recommendation, insufficient_or_conflicting_evidence]
+          nullable: true
+        recommendation_text:
+          type: string
+          nullable: true
+          maxLength: 16000
+        value_min:
+          type: number
+          minimum: 0
+          nullable: true
+        target_value:
+          type: number
+          minimum: 0
+          nullable: true
+        value_max:
+          type: number
+          minimum: 0
+          nullable: true
+        upper_limit_value:
+          type: number
+          minimum: 0
+          nullable: true
+        unit_id:
+          type: integer
+          format: int64
+          nullable: true
+        value_basis:
+          type: string
+          enum: [per_day, per_week, per_kg_body_weight_per_day, percent_of_total_energy, per_1000_kcal, per_meal, per_test, other]
+          nullable: true
+        age_min_months:
+          type: integer
+          minimum: 0
+          nullable: true
+        age_max_months:
+          type: integer
+          minimum: 0
+          nullable: true
+        sex:
+          type: string
+          enum: [female, male]
+          nullable: true
+        physiological_state:
+          type: string
+          enum: [pregnancy, lactation]
+          nullable: true
+        conditions_match:
+          type: string
+          enum: [all, any]
+        applicability_conditions:
+          type: array
+          nullable: true
+          items:
+            type: object
+            required: [attribute, code, operator, value]
+            properties:
+              attribute:
+                type: string
+                enum: [health_indicator]
+              code:
+                type: string
+              operator:
+                type: string
+                enum: [lt, lte, gt, gte, eq, neq]
+              value:
+                oneOf:
+                  - type: string
+                  - type: number
+              unit_code:
+                type: string
+        exceptions_and_cautions:
+          type: string
+          nullable: true
+          maxLength: 16000
+        rationale:
+          type: string
+          nullable: true
+          maxLength: 16000
+        source_location:
+          type: string
+          nullable: true
+          maxLength: 150
+        evidence_grade:
+          type: string
+          enum: [high, moderate, low, very_low, expert_consensus]
+          nullable: true
+    IndicatorCriterionCreate:
+      type: object
+      description: The current schema does not support direct health-condition assignment, target groups, or validity dates; use disease_stage_id for an optional stage association. The selected indicator determines the required value kind. Numeric criteria need a unit and at least one bound; text criteria need expected_text.
+      required: [data_release_id, criterion_code, health_indicator_id, value_kind, indicator_purpose]
+      properties:
+        data_release_id:
+          type: integer
+          format: int64
+        criterion_code:
+          type: string
+          pattern: '^[A-Z0-9][A-Z0-9_-]*$'
+          maxLength: 100
+        disease_stage_id:
+          type: integer
+          format: int64
+          nullable: true
+        health_indicator_id:
+          type: integer
+          format: int64
+        value_kind:
+          type: string
+          enum: [numeric, text]
+        indicator_purpose:
+          type: string
+          enum: [diagnosis, staging, monitoring, target_range, recommendation_modifier]
+        value_min:
+          type: number
+          nullable: true
+        min_inclusive:
+          type: boolean
+          default: true
+        value_max:
+          type: number
+          nullable: true
+        max_inclusive:
+          type: boolean
+          default: true
+        expected_text:
+          type: string
+          maxLength: 180
+          nullable: true
+        unit_id:
+          type: integer
+          format: int64
+          nullable: true
+        age_min_months:
+          type: integer
+          minimum: 0
+          nullable: true
+        age_max_months:
+          type: integer
+          minimum: 0
+          nullable: true
+        sex:
+          type: string
+          enum: [female, male]
+          nullable: true
+        physiological_state:
+          type: string
+          enum: [pregnancy, lactation]
+          nullable: true
+        exceptions_and_cautions:
+          type: string
+          nullable: true
+          maxLength: 16000
+        rationale:
+          type: string
+          nullable: true
+          maxLength: 16000
+        source_location:
+          type: string
+          nullable: true
+          maxLength: 150
+        evidence_grade:
+          type: string
+          enum: [high, moderate, low, very_low, expert_consensus]
+          nullable: true
+    IndicatorCriterionUpdate:
+      type: object
+      minProperties: 1
+      additionalProperties: false
+      properties:
+        criterion_code:
+          type: string
+          pattern: '^[A-Z0-9][A-Z0-9_-]*$'
+          maxLength: 100
+        disease_stage_id:
+          type: integer
+          format: int64
+          nullable: true
+        health_indicator_id:
+          type: integer
+          format: int64
+        value_kind:
+          type: string
+          enum: [numeric, text]
+        indicator_purpose:
+          type: string
+          enum: [diagnosis, staging, monitoring, target_range, recommendation_modifier]
+        value_min:
+          type: number
+          nullable: true
+        min_inclusive:
+          type: boolean
+        value_max:
+          type: number
+          nullable: true
+        max_inclusive:
+          type: boolean
+        expected_text:
+          type: string
+          maxLength: 180
+          nullable: true
+        unit_id:
+          type: integer
+          format: int64
+          nullable: true
+        age_min_months:
+          type: integer
+          minimum: 0
+          nullable: true
+        age_max_months:
+          type: integer
+          minimum: 0
+          nullable: true
+        sex:
+          type: string
+          enum: [female, male]
+          nullable: true
+        physiological_state:
+          type: string
+          enum: [pregnancy, lactation]
+          nullable: true
+        exceptions_and_cautions:
+          type: string
+          nullable: true
+          maxLength: 16000
+        rationale:
+          type: string
+          nullable: true
+          maxLength: 16000
+        source_location:
+          type: string
+          nullable: true
+          maxLength: 150
+        evidence_grade:
+          type: string
+          enum: [high, moderate, low, very_low, expert_consensus]
+          nullable: true
+    NutrientCriterion:
+      type: object
+      required: [nutrient_criterion_id, data_release_id, criterion_code, nutrient_id, nutrient, review_status, data_release]
+      properties:
+        nutrient_criterion_id:
+          type: integer
+          format: int64
+        data_release_id:
+          type: integer
+          format: int64
+        criterion_code:
+          type: string
+        nutrient_id:
+          type: integer
+          format: int64
+        disease_stage_id:
+          type: integer
+          format: int64
+          nullable: true
+        intake_reference_type:
+          type: string
+          nullable: true
+        relationship_type:
+          type: string
+          nullable: true
+        recommendation_text:
+          type: string
+          nullable: true
+        value_min:
+          type: string
+          nullable: true
+        target_value:
+          type: string
+          nullable: true
+        value_max:
+          type: string
+          nullable: true
+        upper_limit_value:
+          type: string
+          nullable: true
+        unit_id:
+          type: integer
+          format: int64
+          nullable: true
+        value_basis:
+          type: string
+          nullable: true
+        age_min_months:
+          type: integer
+          nullable: true
+        age_max_months:
+          type: integer
+          nullable: true
+        sex:
+          type: string
+          nullable: true
+        physiological_state:
+          type: string
+          nullable: true
+        conditions_match:
+          type: string
+        applicability_conditions:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+          nullable: true
+        exceptions_and_cautions:
+          type: string
+          nullable: true
+        rationale:
+          type: string
+          nullable: true
+        source_location:
+          type: string
+          nullable: true
+        evidence_grade:
+          type: string
+          nullable: true
+        review_status:
+          $ref: '#/components/schemas/CriterionReviewStatus'
+        nutrient:
+          type: object
+          additionalProperties: true
+        health_condition:
+          type: object
+          nullable: true
+          additionalProperties: true
+        disease_stage:
+          type: object
+          nullable: true
+          additionalProperties: true
+        unit:
+          type: object
+          nullable: true
+          additionalProperties: true
+        data_release:
+          type: object
+          additionalProperties: true
+    IndicatorCriterion:
+      type: object
+      required: [indicator_criterion_id, data_release_id, criterion_code, health_indicator_id, value_kind, indicator_purpose, review_status, data_release]
+      properties:
+        indicator_criterion_id:
+          type: integer
+          format: int64
+        data_release_id:
+          type: integer
+          format: int64
+        criterion_code:
+          type: string
+        disease_stage_id:
+          type: integer
+          format: int64
+          nullable: true
+        health_indicator_id:
+          type: integer
+          format: int64
+        value_kind:
+          type: string
+          enum: [numeric, text]
+        indicator_purpose:
+          type: string
+          enum: [diagnosis, staging, monitoring, target_range, recommendation_modifier]
+        value_min:
+          type: string
+          nullable: true
+        min_inclusive:
+          type: boolean
+        value_max:
+          type: string
+          nullable: true
+        max_inclusive:
+          type: boolean
+        expected_text:
+          type: string
+          nullable: true
+        unit_id:
+          type: integer
+          format: int64
+          nullable: true
+        age_min_months:
+          type: integer
+          nullable: true
+        age_max_months:
+          type: integer
+          nullable: true
+        sex:
+          type: string
+          nullable: true
+        physiological_state:
+          type: string
+          nullable: true
+        exceptions_and_cautions:
+          type: string
+          nullable: true
+        rationale:
+          type: string
+          nullable: true
+        source_location:
+          type: string
+          nullable: true
+        evidence_grade:
+          type: string
+          nullable: true
+        review_status:
+          $ref: '#/components/schemas/CriterionReviewStatus'
+        health_condition:
+          type: object
+          nullable: true
+          additionalProperties: true
+        disease_stage:
+          type: object
+          nullable: true
+          additionalProperties: true
+        health_indicator:
+          type: object
+          additionalProperties: true
+        unit:
+          type: object
+          nullable: true
+          additionalProperties: true
+        data_release:
+          type: object
+          additionalProperties: true
+    NutrientCriterionResponse:
+      type: object
+      required: [data]
+      properties:
+        data:
+          $ref: '#/components/schemas/NutrientCriterion'
+    NutrientCriterionPage:
+      type: object
+      required: [data, meta]
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/NutrientCriterion'
+        meta:
+          $ref: '#/components/schemas/PageMeta'
+    IndicatorCriterionResponse:
+      type: object
+      required: [data]
+      properties:
+        data:
+          $ref: '#/components/schemas/IndicatorCriterion'
+    IndicatorCriterionPage:
+      type: object
+      required: [data, meta]
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/IndicatorCriterion'
         meta:
           $ref: '#/components/schemas/PageMeta'
     NutrientGroup:
@@ -3646,6 +4616,128 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/FoodPortion'
+    FoodAllergenCreate:
+      type: object
+      required: [allergen_id, presence_type]
+      properties:
+        allergen_id:
+          type: integer
+          format: int64
+          minimum: 1
+          description: Must identify an active allergen.
+        presence_type:
+          type: string
+          enum: [contains, may_contain, derived_from]
+        notes:
+          type: string
+          nullable: true
+          maxLength: 16000
+    FoodAllergenUpdate:
+      type: object
+      properties:
+        allergen_id:
+          type: integer
+          format: int64
+          minimum: 1
+          description: If supplied, must identify an active allergen or remain unchanged.
+        presence_type:
+          type: string
+          enum: [contains, may_contain, derived_from]
+        notes:
+          type: string
+          nullable: true
+          maxLength: 16000
+    FoodAllergen:
+      type: object
+      required:
+        - food_allergen_id
+        - food_item_id
+        - allergen_id
+        - allergen
+        - presence_type
+        - data_release_id
+        - data_release
+        - notes
+      properties:
+        food_allergen_id:
+          type: integer
+          format: int64
+        food_item_id:
+          type: integer
+          format: int64
+        allergen_id:
+          type: integer
+          format: int64
+        allergen:
+          type: object
+          required: [allergen_id, allergen_code, name_ar, name_en, description, is_active]
+          properties:
+            allergen_id:
+              type: integer
+              format: int64
+            allergen_code:
+              type: string
+              nullable: true
+            name_ar:
+              type: string
+            name_en:
+              type: string
+              nullable: true
+            description:
+              type: string
+              nullable: true
+            is_active:
+              type: boolean
+        presence_type:
+          type: string
+          enum: [contains, may_contain, derived_from]
+        data_release_id:
+          type: integer
+          format: int64
+          readOnly: true
+          description: Derived from the owning food item's data release.
+        data_release:
+          $ref: '#/components/schemas/FoodAllergenReleaseSummary'
+        notes:
+          type: string
+          nullable: true
+    FoodAllergenReleaseSummary:
+      type: object
+      required: [data_release_id, version_label, release_status, data_source]
+      properties:
+        data_release_id:
+          type: integer
+          format: int64
+        version_label:
+          type: string
+        release_status:
+          type: string
+        data_source:
+          type: object
+          required: [data_source_id, source_code, source_name]
+          properties:
+            data_source_id:
+              type: integer
+              format: int64
+            source_code:
+              type: string
+              nullable: true
+            source_name:
+              type: string
+    FoodAllergenResponse:
+      type: object
+      required: [data]
+      properties:
+        data:
+          $ref: '#/components/schemas/FoodAllergen'
+    FoodAllergenList:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/FoodAllergen'
     Error:
       type: object
       required: [message]

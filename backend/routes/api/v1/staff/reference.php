@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\AllergenController;
 use App\Http\Controllers\Api\DishController;
+use App\Http\Controllers\Api\FoodAllergenController;
 use App\Http\Controllers\Api\FoodGroupController;
 use App\Http\Controllers\Api\FoodItemController;
 use App\Http\Controllers\Api\FoodNutrientValueController;
@@ -83,6 +84,17 @@ Route::get('reference/food-items/{food_item_id}/nutrient-values/{food_nutrient_v
 Route::post('reference/food-items/{food_item_id}/nutrient-values', [FoodNutrientValueController::class, 'store'])
     ->middleware("role:{$foodItemWriteRoles}");
 Route::patch('reference/food-items/{food_item_id}/nutrient-values/{food_nutrient_value_id}', [FoodNutrientValueController::class, 'update'])
+    ->middleware("role:{$foodItemWriteRoles}");
+
+Route::get('reference/food-items/{food_item_id}/allergens', [FoodAllergenController::class, 'index'])
+    ->middleware("role:{$foodItemReadRoles}");
+Route::get('reference/food-items/{food_item_id}/allergens/{food_allergen_id}', [FoodAllergenController::class, 'show'])
+    ->middleware("role:{$foodItemReadRoles}");
+Route::post('reference/food-items/{food_item_id}/allergens', [FoodAllergenController::class, 'store'])
+    ->middleware("role:{$foodItemWriteRoles}");
+Route::patch('reference/food-items/{food_item_id}/allergens/{food_allergen_id}', [FoodAllergenController::class, 'update'])
+    ->middleware("role:{$foodItemWriteRoles}");
+Route::delete('reference/food-items/{food_item_id}/allergens/{food_allergen_id}', [FoodAllergenController::class, 'destroy'])
     ->middleware("role:{$foodItemWriteRoles}");
 
 $nutrientReadRoles = implode(',', config('roles.nutrients.read'));

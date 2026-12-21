@@ -54,6 +54,10 @@ return [
         'publish' => ['reviewer', 'administrator'],
         'archive' => ['administrator'],
     ],
+    'criteria' => [
+        'read' => ['data_editor', 'reviewer', 'administrator'],
+        'write' => ['data_editor', 'administrator'],
+    ],
     'audit' => [
         'read' => ['reviewer', 'administrator'],
     ],

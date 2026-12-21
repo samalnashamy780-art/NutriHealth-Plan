@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class DataRelease extends Model
 {
@@ -33,5 +34,15 @@ class DataRelease extends Model
     public function dataSource(): BelongsTo
     {
         return $this->belongsTo(DataSource::class, 'data_source_id', 'data_source_id');
+    }
+
+    public function nutrientCriteria(): HasMany
+    {
+        return $this->hasMany(NutrientCriterion::class, 'data_release_id', 'data_release_id');
+    }
+
+    public function indicatorCriteria(): HasMany
+    {
+        return $this->hasMany(IndicatorCriterion::class, 'data_release_id', 'data_release_id');
     }
 }

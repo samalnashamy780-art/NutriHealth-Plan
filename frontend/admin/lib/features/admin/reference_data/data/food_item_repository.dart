@@ -1,6 +1,9 @@
 import '../../../../core/api/api_consumer.dart';
+import 'allergen_repository.dart';
 import 'nutrient_repository.dart';
 import '../domain/food_group.dart';
+import '../domain/allergen.dart';
+import '../domain/food_allergen_link.dart';
 import '../domain/food_nutrient_value.dart';
 import '../domain/food_item.dart';
 import '../domain/food_item_lookups.dart';
@@ -115,6 +118,31 @@ class FoodItemRepository {
         .toList();
   }
 
+  Future<List<FoodAllergenLink>> allergenLinks(int foodItemId) async {
+    final response = await apiConsumer.send(
+      ApiRequest(path: '/staff/reference/food-items/$foodItemId/allergens'),
+    );
+    if (response.statusCode != 200) {
+      throw StateError(
+        'Food allergen links request failed: ${response.statusCode}',
+      );
+    }
+    final body = response.body;
+    if (body is! Map<String, dynamic> || body['data'] is! List) {
+      throw const FormatException('Invalid food allergen links response.');
+    }
+    return (body['data'] as List)
+        .map(
+          (item) =>
+              FoodAllergenLink.fromJson(Map<String, dynamic>.from(item as Map)),
+        )
+        .toList();
+  }
+
+  Future<List<Allergen>> activeAllergens() {
+    return AllergenRepository(apiConsumer: apiConsumer).listAll(isActive: true);
+  }
+
   Future<List<Nutrient>> activeNutrients() {
     return NutrientRepository(apiConsumer: apiConsumer).listAll(isActive: true);
   }
@@ -163,6 +191,70 @@ class FoodItemRepository {
       );
     }
     return _parseNutrientValue(response);
+  }
+
+  Future<FoodAllergenLink> createAllergenLink(
+    int foodItemId,
+    Map<String, Object?> payload,
+  ) async {
+    final response = await apiConsumer.send(
+      ApiRequest(
+        path: '/staff/reference/food-items/$foodItemId/allergens',
+        method: 'POST',
+        body: payload,
+      ),
+    );
+    if (response.statusCode == 409) {
+      throw StateError('Food item release is not a draft.');
+    }
+    if (response.statusCode != 201) {
+      throw StateError(
+        'Create food allergen link failed: ${response.statusCode}',
+      );
+    }
+    return _parseAllergenLink(response);
+  }
+
+  Future<FoodAllergenLink> updateAllergenLink(
+    int foodItemId,
+    int foodAllergenId,
+    Map<String, Object?> payload,
+  ) async {
+    final response = await apiConsumer.send(
+      ApiRequest(
+        path:
+            '/staff/reference/food-items/$foodItemId/allergens/$foodAllergenId',
+        method: 'PATCH',
+        body: payload,
+      ),
+    );
+    if (response.statusCode == 409) {
+      throw StateError('Food item release is not a draft.');
+    }
+    if (response.statusCode != 200) {
+      throw StateError(
+        'Update food allergen link failed: ${response.statusCode}',
+      );
+    }
+    return _parseAllergenLink(response);
+  }
+
+  Future<void> deleteAllergenLink(int foodItemId, int foodAllergenId) async {
+    final response = await apiConsumer.send(
+      ApiRequest(
+        path:
+            '/staff/reference/food-items/$foodItemId/allergens/$foodAllergenId',
+        method: 'DELETE',
+      ),
+    );
+    if (response.statusCode == 409) {
+      throw StateError('Food item release is not a draft.');
+    }
+    if (response.statusCode != 204) {
+      throw StateError(
+        'Delete food allergen link failed: ${response.statusCode}',
+      );
+    }
   }
 
   Future<FoodPortion> createPortion(
@@ -281,6 +373,16 @@ class FoodItemRepository {
       throw const FormatException('Invalid food nutrient value response.');
     }
     return FoodNutrientValue.fromJson(
+      Map<String, dynamic>.from(body['data'] as Map),
+    );
+  }
+
+  FoodAllergenLink _parseAllergenLink(ApiResponse response) {
+    final body = response.body;
+    if (body is! Map<String, dynamic> || body['data'] is! Map) {
+      throw const FormatException('Invalid food allergen link response.');
+    }
+    return FoodAllergenLink.fromJson(
       Map<String, dynamic>.from(body['data'] as Map),
     );
   }

@@ -52,4 +52,9 @@ class FoodItem extends Model
     {
         return $this->hasMany(FoodNutrientValue::class, 'food_item_id', 'food_item_id');
     }
+
+    public function allergenLinks(): HasMany
+    {
+        return $this->hasMany(FoodAllergen::class, 'food_item_id', 'food_item_id');
+    }
 }

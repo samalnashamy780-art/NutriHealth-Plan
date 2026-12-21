@@ -457,4 +457,147 @@ abstract final class AdminStrings {
       _ => 'Other',
     };
   }
+
+  static String criteria(AdminLocale locale) {
+    return switch (locale) {
+      AdminLocale.ar => 'المعايير',
+      AdminLocale.en => 'Criteria',
+    };
+  }
+
+  static String criteriaKind(AdminLocale locale, String kind) {
+    if (locale == AdminLocale.ar) {
+      return kind == 'nutrient' ? 'معايير المغذيات' : 'معايير المؤشرات الصحية';
+    }
+    return kind == 'nutrient'
+        ? 'Nutrient criteria'
+        : 'Health indicator criteria';
+  }
+
+  static String criteriaCreate(AdminLocale locale, String kind) {
+    if (locale == AdminLocale.ar) {
+      return kind == 'nutrient' ? 'إضافة معيار مغذٍ' : 'إضافة معيار مؤشر صحي';
+    }
+    return kind == 'nutrient'
+        ? 'Create nutrient criterion'
+        : 'Create indicator criterion';
+  }
+
+  static String criteriaLabel(AdminLocale locale, String key) {
+    if (locale == AdminLocale.ar) {
+      return switch (key) {
+        'code' => 'رمز المعيار',
+        'release' => 'إصدار البيانات (مسودة)',
+        'nutrient' => 'العنصر الغذائي',
+        'condition' => 'الحالة الصحية',
+        'stage' => 'مرحلة الحالة',
+        'indicator' => 'المؤشر الصحي',
+        'reference' => 'نوع المرجع الغذائي',
+        'relationship' => 'العلاقة العلمية',
+        'purpose' => 'الغرض',
+        'minimum' => 'الحد الأدنى',
+        'target' => 'القيمة المستهدفة',
+        'maximum' => 'الحد الأعلى',
+        'upper_limit' => 'الحد الأعلى المسموح',
+        'unit' => 'الوحدة',
+        'basis' => 'أساس القيمة',
+        'expected_text' => 'النص المتوقع',
+        'min_inclusive' => 'الحد الأدنى شامل',
+        'max_inclusive' => 'الحد الأعلى شامل',
+        'recommendation' => 'التوصية',
+        'min_age' => 'أدنى عمر بالأشهر',
+        'max_age' => 'أقصى عمر بالأشهر',
+        'sex' => 'الجنس',
+        'physiological_state' => 'الحالة الفسيولوجية',
+        'conditions_match' => 'مطابقة الشروط',
+        'applicability_conditions' => 'شروط الانطباق (JSON)',
+        'exceptions' => 'الاستثناءات والتحذيرات',
+        'rationale' => 'المبرر',
+        'source_location' => 'موضع المعلومة في المصدر',
+        'evidence_grade' => 'درجة الدليل',
+        'value_kind' => 'نوع القيمة',
+        'save' => 'حفظ المسودة',
+        'no_criteria' => 'لا توجد معايير',
+        'no_draft_releases' => 'أنشئ إصدار بيانات مسودة قبل إضافة معيار.',
+        'read_only' =>
+          'هذا المعيار مرتبط بإصدار غير مسودة، لذلك لا يمكن تعديله.',
+        'all' => 'جميع الشروط (all)',
+        'any' => 'أي شرط (any)',
+        'none' => 'غير محدد',
+        'female' => 'أنثى',
+        'male' => 'ذكر',
+        'pregnancy' => 'حمل',
+        'lactation' => 'إرضاع',
+        'numeric' => 'رقمي',
+        'text' => 'نصي',
+        'invalid_number' => 'أدخل رقمًا صالحًا',
+        'invalid_integer' => 'أدخل عددًا صحيحًا غير سالب',
+        'json_hint' => 'أدخل مصفوفة JSON لشروط المؤشرات؛ يمكن تركها فارغة.',
+        'invalid_json_array' => 'أدخل مصفوفة JSON صالحة.',
+        _ => key,
+      };
+    }
+    return switch (key) {
+      'code' => 'Criterion code',
+      'release' => 'Data release (draft)',
+      'nutrient' => 'Nutrient',
+      'condition' => 'Health condition',
+      'stage' => 'Disease stage',
+      'indicator' => 'Health indicator',
+      'reference' => 'Intake reference type',
+      'relationship' => 'Scientific relationship',
+      'purpose' => 'Purpose',
+      'minimum' => 'Minimum value',
+      'target' => 'Target value',
+      'maximum' => 'Maximum value',
+      'upper_limit' => 'Tolerable upper limit',
+      'unit' => 'Unit',
+      'basis' => 'Value basis',
+      'expected_text' => 'Expected text',
+      'min_inclusive' => 'Minimum is inclusive',
+      'max_inclusive' => 'Maximum is inclusive',
+      'recommendation' => 'Recommendation',
+      'min_age' => 'Minimum age (months)',
+      'max_age' => 'Maximum age (months)',
+      'sex' => 'Sex',
+      'physiological_state' => 'Physiological state',
+      'conditions_match' => 'Condition matching',
+      'applicability_conditions' => 'Applicability conditions (JSON)',
+      'exceptions' => 'Exceptions and cautions',
+      'rationale' => 'Rationale',
+      'source_location' => 'Source location',
+      'evidence_grade' => 'Evidence grade',
+      'value_kind' => 'Value kind',
+      'save' => 'Save draft',
+      'no_criteria' => 'No criteria found',
+      'no_draft_releases' =>
+        'Create a draft data release before adding a criterion.',
+      'read_only' =>
+        'This criterion belongs to a non-draft release and is read-only.',
+      'all' => 'All conditions',
+      'any' => 'Any condition',
+      'none' => 'Not specified',
+      'female' => 'Female',
+      'male' => 'Male',
+      'pregnancy' => 'Pregnancy',
+      'lactation' => 'Lactation',
+      'numeric' => 'Numeric',
+      'text' => 'Text',
+      'invalid_number' => 'Enter a valid number',
+      'invalid_integer' => 'Enter a non-negative whole number',
+      'json_hint' =>
+        'Enter a JSON array of indicator conditions, or leave blank.',
+      'invalid_json_array' => 'Enter a valid JSON array.',
+      _ => key,
+    };
+  }
+
+  static String criteriaCodeHint(AdminLocale locale) {
+    return switch (locale) {
+      AdminLocale.ar =>
+        'أحرف إنجليزية كبيرة وأرقام وشرطة (-) أو سفلية (_) فقط، بحد أقصى 100 حرف.',
+      AdminLocale.en =>
+        'Uppercase letters, digits, hyphens, or underscores only (max 100 characters).',
+    };
+  }
 }

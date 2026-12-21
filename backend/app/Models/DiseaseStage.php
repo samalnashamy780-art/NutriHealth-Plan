@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class DiseaseStage extends Model
 {
@@ -22,4 +23,9 @@ class DiseaseStage extends Model
         'display_order',
         'data_source_id',
     ];
+
+    public function healthCondition(): BelongsTo
+    {
+        return $this->belongsTo(HealthCondition::class, 'health_condition_id', 'health_condition_id');
+    }
 }

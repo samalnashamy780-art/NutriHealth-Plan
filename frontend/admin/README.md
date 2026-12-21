@@ -32,15 +32,19 @@ Visual Studio's Windows C++ workload is not needed to preview the web target.
 ### 1. Start the Laravel API
 
 Use the standalone PHP 8.5.13 runtime documented for this project. Start
-MariaDB/XAMPP only if it is not already running, and use the isolated
-`nutrition_platform_test` database for development and browser verification.
-Do not point this preview at the application database.
+MariaDB/XAMPP only if it is not already running. Browser preview must use the
+`nutrition_platform` application database, where the persistent staff account
+is stored. The `nutrition_platform_test` database is reserved for automated
+tests, whose `RefreshDatabase` trait rebuilds its tables; do not run the preview
+against it.
 
 From PowerShell:
 
 ```powershell
 Set-Location 'D:\sam\university\L4\project\NutriHealth-Plan\backend'
-$env:DB_DATABASE = 'nutrition_platform_test'
+$env:DB_CONNECTION = 'mysql'
+$env:DB_DATABASE = 'nutrition_platform'
+$env:DB_URL = ''
 & 'C:\Users\User\AppData\Local\Programs\PHP\8.5\php.exe' artisan serve --host=127.0.0.1 --port=8000
 ```
 

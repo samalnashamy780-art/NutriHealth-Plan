@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../../../../config/theme/admin_tokens.dart';
 import '../../../../shared/widgets/admin/design_system.dart';
+import '../domain/allergen.dart';
+import '../domain/food_allergen_link.dart';
 import '../data/food_item_repository.dart';
 import '../domain/food_item.dart';
 import '../domain/food_item_lookups.dart';
@@ -9,6 +11,7 @@ import '../domain/food_nutrient_value.dart';
 import '../domain/food_portion.dart';
 import '../domain/nutrient.dart';
 import 'food_nutrient_value_editor_dialog.dart';
+import 'food_allergen_editor_dialog.dart';
 import 'food_portion_editor_dialog.dart';
 
 class FoodItemEditorScreen extends StatefulWidget {
@@ -31,12 +34,15 @@ class _FoodItemEditorScreenState extends State<FoodItemEditorScreen> {
   Future<List<FoodPortion>>? _portions;
   Future<List<FoodNutrientValue>>? _nutrientValues;
   Future<List<Nutrient>>? _availableNutrients;
+  Future<List<FoodAllergenLink>>? _allergenLinks;
+  Future<List<Allergen>>? _availableAllergens;
   int? _foodGroupId;
   int? _releaseId;
   bool _isActive = true;
   bool _saving = false;
   String? _error;
   String? _portionError;
+  String? _allergenError;
 
   bool get _canEdit =>
       widget.item == null || widget.item!.releaseStatus == 'draft';
@@ -58,6 +64,8 @@ class _FoodItemEditorScreenState extends State<FoodItemEditorScreen> {
     if (item != null) {
       _nutrientValues = widget.repository.nutrientValues(item.foodItemId);
       _availableNutrients = widget.repository.activeNutrients();
+      _allergenLinks = widget.repository.allergenLinks(item.foodItemId);
+      _availableAllergens = widget.repository.activeAllergens();
     }
     if (item != null) {
       _code.text = item.foodCode ?? '';
@@ -225,6 +233,66 @@ class _FoodItemEditorScreenState extends State<FoodItemEditorScreen> {
     }
   }
 
+  Future<void> _openAllergenEditor(
+    FoodItem item,
+    List<Allergen> allergens, {
+    FoodAllergenLink? link,
+  }) async {
+    final saved = await showDialog<bool>(
+      context: context,
+      builder: (context) => FoodAllergenEditorDialog(
+        foodItem: item,
+        repository: widget.repository,
+        allergens: allergens,
+        link: link,
+      ),
+    );
+    if (saved == true && mounted) {
+      setState(() {
+        _allergenLinks = widget.repository.allergenLinks(item.foodItemId);
+        _allergenError = null;
+      });
+    }
+  }
+
+  Future<void> _deleteAllergenLink(FoodItem item, FoodAllergenLink link) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Remove allergen information?'),
+        content: const Text(
+          'This removes the link from the draft release and records the change in audit history.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: const Text('Remove'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+
+    setState(() => _allergenError = null);
+    try {
+      await widget.repository.deleteAllergenLink(
+        item.foodItemId,
+        link.foodAllergenId,
+      );
+      if (mounted) {
+        setState(() {
+          _allergenLinks = widget.repository.allergenLinks(item.foodItemId);
+        });
+      }
+    } catch (error) {
+      if (mounted) setState(() => _allergenError = error.toString());
+    }
+  }
+
   Widget _buildNutrientValues(FoodItem item) {
     return FutureBuilder<List<Nutrient>>(
       future: _availableNutrients,
@@ -346,6 +414,157 @@ class _FoodItemEditorScreenState extends State<FoodItemEditorScreen> {
                       nutrients.isEmpty) ...[
                     const SizedBox(height: AdminTokens.spacingSm),
                     const Text('No active nutrients are available.'),
+                  ],
+                ],
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
+
+  Widget _buildAllergenLinks(FoodItem item) {
+    return FutureBuilder<List<Allergen>>(
+      future: _availableAllergens,
+      builder: (context, allergenSnapshot) {
+        final allergens = allergenSnapshot.data ?? const <Allergen>[];
+        return FutureBuilder<List<FoodAllergenLink>>(
+          future: _allergenLinks,
+          builder: (context, linkSnapshot) {
+            return AdminSurfaceCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  AdminSectionHeader(
+                    title: 'Allergen information',
+                    action: _canEdit
+                        ? AdminSecondaryButton(
+                            label: 'Add allergen',
+                            icon: Icons.add,
+                            onPressed:
+                                allergenSnapshot.connectionState ==
+                                        ConnectionState.done &&
+                                    allergens.isNotEmpty
+                                ? () => _openAllergenEditor(item, allergens)
+                                : null,
+                          )
+                        : null,
+                  ),
+                  const SizedBox(height: AdminTokens.spacingXs),
+                  const Text(
+                    'No recorded link means unknown; it does not mean allergen-free.',
+                  ),
+                  if (linkSnapshot.connectionState != ConnectionState.done ||
+                      allergenSnapshot.connectionState !=
+                          ConnectionState.done) ...[
+                    const SizedBox(height: AdminTokens.spacingMd),
+                    const Center(child: CircularProgressIndicator()),
+                  ] else if (linkSnapshot.hasError) ...[
+                    const SizedBox(height: AdminTokens.spacingMd),
+                    Text(
+                      linkSnapshot.error.toString(),
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.error,
+                      ),
+                    ),
+                  ] else if (allergenSnapshot.hasError) ...[
+                    const SizedBox(height: AdminTokens.spacingMd),
+                    Text(
+                      allergenSnapshot.error.toString(),
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.error,
+                      ),
+                    ),
+                  ] else if (linkSnapshot.data?.isEmpty ?? true) ...[
+                    const SizedBox(height: AdminTokens.spacingMd),
+                    const Text('No allergen information recorded.'),
+                  ] else ...[
+                    const SizedBox(height: AdminTokens.spacingSm),
+                    ...linkSnapshot.data!.asMap().entries.map((entry) {
+                      final index = entry.key;
+                      final link = entry.value;
+                      return Column(
+                        children: [
+                          if (index > 0)
+                            const Divider(height: AdminTokens.spacingLg),
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      link.allergen.nameAr,
+                                      style: Theme.of(
+                                        context,
+                                      ).textTheme.titleSmall,
+                                    ),
+                                    const SizedBox(
+                                      height: AdminTokens.spacingXxs,
+                                    ),
+                                    Text(
+                                      '${link.presenceType} • '
+                                      '${link.dataSourceName} '
+                                      '(${link.dataReleaseVersion})',
+                                      style: Theme.of(
+                                        context,
+                                      ).textTheme.bodySmall,
+                                    ),
+                                    if (link.notes != null &&
+                                        link.notes!.isNotEmpty) ...[
+                                      const SizedBox(
+                                        height: AdminTokens.spacingXxs,
+                                      ),
+                                      Text(
+                                        link.notes!,
+                                        style: Theme.of(
+                                          context,
+                                        ).textTheme.bodySmall,
+                                      ),
+                                    ],
+                                  ],
+                                ),
+                              ),
+                              if (_canEdit) ...[
+                                IconButton(
+                                  tooltip: 'Edit allergen information',
+                                  icon: const Icon(Icons.edit_outlined),
+                                  onPressed: () => _openAllergenEditor(
+                                    item,
+                                    allergens,
+                                    link: link,
+                                  ),
+                                ),
+                                IconButton(
+                                  tooltip: 'Remove allergen information',
+                                  icon: const Icon(Icons.delete_outline),
+                                  onPressed: () =>
+                                      _deleteAllergenLink(item, link),
+                                ),
+                              ],
+                            ],
+                          ),
+                        ],
+                      );
+                    }),
+                  ],
+                  if (allergenSnapshot.connectionState ==
+                          ConnectionState.done &&
+                      !allergenSnapshot.hasError &&
+                      allergens.isEmpty) ...[
+                    const SizedBox(height: AdminTokens.spacingSm),
+                    const Text('No active allergens are available.'),
+                  ],
+                  if (_allergenError != null) ...[
+                    const SizedBox(height: AdminTokens.spacingSm),
+                    Text(
+                      _allergenError!,
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.error,
+                      ),
+                    ),
                   ],
                 ],
               ),
@@ -646,6 +865,8 @@ class _FoodItemEditorScreenState extends State<FoodItemEditorScreen> {
                 _buildPortions(item, lookups),
                 SizedBox(height: sectionGap),
                 _buildNutrientValues(item),
+                SizedBox(height: sectionGap),
+                _buildAllergenLinks(item),
               ],
               if (item == null && lookups.draftReleases.isEmpty) ...[
                 SizedBox(height: sectionGap),

@@ -38,10 +38,12 @@ class AdminNavigationShell extends StatelessWidget {
         ? 10
         : path.startsWith('/data-releases')
         ? 11
-        : path.startsWith('/audit-events')
+        : path.startsWith('/criteria')
         ? 12
-        : path == '/login'
+        : path.startsWith('/audit-events')
         ? 13
+        : path == '/login'
+        ? 14
         : 0;
 
     return Scaffold(
@@ -96,8 +98,10 @@ class AdminNavigationShell extends StatelessWidget {
                   } else if (index == 11) {
                     context.go('/data-releases');
                   } else if (index == 12) {
-                    context.go('/audit-events');
+                    context.go('/criteria');
                   } else if (index == 13) {
+                    context.go('/audit-events');
+                  } else if (index == 14) {
                     context.go('/login');
                   } else {
                     context.go('/');
@@ -151,6 +155,10 @@ class AdminNavigationShell extends StatelessWidget {
                   NavigationRailDestination(
                     icon: const Icon(Icons.inventory_2_outlined),
                     label: Text(AdminStrings.dataReleases(locale)),
+                  ),
+                  NavigationRailDestination(
+                    icon: const Icon(Icons.rule_folder_outlined),
+                    label: Text(AdminStrings.criteria(locale)),
                   ),
                   NavigationRailDestination(
                     icon: const Icon(Icons.history),
