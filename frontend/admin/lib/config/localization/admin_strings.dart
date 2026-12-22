@@ -568,6 +568,15 @@ abstract final class AdminStrings {
         : 'Create indicator criterion';
   }
 
+  static String criteriaEdit(AdminLocale locale, String kind) {
+    if (locale == AdminLocale.ar) {
+      return kind == 'nutrient' ? 'تعديل معيار مغذٍ' : 'تعديل معيار مؤشر صحي';
+    }
+    return kind == 'nutrient'
+        ? 'Edit nutrient criterion'
+        : 'Edit indicator criterion';
+  }
+
   static String criteriaLabel(AdminLocale locale, String key) {
     if (locale == AdminLocale.ar) {
       return switch (key) {

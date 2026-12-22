@@ -25,7 +25,12 @@ class _CriteriaScreenState extends State<CriteriaScreen>
   void initState() {
     super.initState();
     _tabs = TabController(length: 2, vsync: this);
+    _tabs.addListener(_onTabChanged);
     _reload();
+  }
+
+  void _onTabChanged() {
+    if (mounted) setState(() {});
   }
 
   void _reload() {
@@ -35,6 +40,7 @@ class _CriteriaScreenState extends State<CriteriaScreen>
 
   @override
   void dispose() {
+    _tabs.removeListener(_onTabChanged);
     _tabs.dispose();
     super.dispose();
   }
@@ -50,7 +56,10 @@ class _CriteriaScreenState extends State<CriteriaScreen>
         title: Text(AdminStrings.criteria(locale)),
         actions: [
           IconButton(
-            tooltip: AdminStrings.criteriaCreate(locale, 'nutrient'),
+            tooltip: AdminStrings.criteriaCreate(
+              locale,
+              _tabs.index == 0 ? 'nutrient' : 'indicator',
+            ),
             onPressed: () async {
               final saved = await context.push<bool>(
                 _tabs.index == 0
@@ -122,8 +131,7 @@ class _CriteriaScreenState extends State<CriteriaScreen>
               ),
               onTap: () async {
                 final saved = await context.push<bool>(
-                  '/criteria/nutrient/edit',
-                  extra: criterion,
+                  '/criteria/nutrient/${criterion.nutrientCriterionId}/edit',
                 );
                 if (saved == true && mounted) {
                   setState(_reload);
@@ -182,8 +190,7 @@ class _CriteriaScreenState extends State<CriteriaScreen>
               subtitle: Text(subtitle),
               onTap: () async {
                 final saved = await context.push<bool>(
-                  '/criteria/indicator/edit',
-                  extra: criterion,
+                  '/criteria/indicator/${criterion.indicatorCriterionId}/edit',
                 );
                 if (saved == true && mounted) {
                   setState(_reload);

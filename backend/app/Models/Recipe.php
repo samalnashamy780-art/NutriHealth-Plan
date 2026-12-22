@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Recipe extends Model
 {
@@ -32,5 +34,15 @@ class Recipe extends Model
             'yield_weight_g' => 'decimal:3',
             'is_active' => 'boolean',
         ];
+    }
+
+    public function release(): BelongsTo
+    {
+        return $this->belongsTo(DataRelease::class, 'data_release_id', 'data_release_id');
+    }
+
+    public function ingredients(): HasMany
+    {
+        return $this->hasMany(RecipeIngredient::class, 'recipe_id', 'recipe_id');
     }
 }

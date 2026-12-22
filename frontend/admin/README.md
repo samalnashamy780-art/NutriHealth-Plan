@@ -13,6 +13,8 @@ The project follows Presentation -> Domain -> Data -> Core boundaries.
   management. Nutrient values show their unit, food state, gram basis, and
   source/release lineage.
 - Nutrient catalog list, search/filter, and create/update.
+- Nutrient and health-indicator criteria catalog, release provenance, and
+  draft-only editing.
 - Allergen catalog list, search/filter, create/update, and active-state management.
 - Data-source catalog with bilingual filters and source metadata editing.
 - Data-release catalog with draft creation, draft-only metadata updates,
@@ -83,6 +85,7 @@ Open the relevant screen directly:
 - Allergen catalog: `http://127.0.0.1:5300/#/allergens`
 - Data sources: `http://127.0.0.1:5300/#/data-sources`
 - Data releases: `http://127.0.0.1:5300/#/data-releases`
+- Criteria: `http://127.0.0.1:5300/#/criteria`
 - Audit events: `http://127.0.0.1:5300/#/audit-events`
 
 To browse food nutrient values, open Food items, select a food item in a draft

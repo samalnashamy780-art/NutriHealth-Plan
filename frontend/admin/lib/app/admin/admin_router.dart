@@ -47,8 +47,6 @@ import '../../features/admin/recipes/data/recipe_repository.dart';
 import '../../features/admin/recipes/presentation/recipes_screen.dart';
 import '../../features/admin/recipes/presentation/recipe_editor_screen.dart';
 import '../../features/admin/criteria/data/criteria_repository.dart';
-import '../../features/admin/criteria/domain/indicator_criterion.dart';
-import '../../features/admin/criteria/domain/nutrient_criterion.dart';
 import '../../features/admin/criteria/presentation/criteria_editor_screen.dart';
 import '../../features/admin/criteria/presentation/criteria_screen.dart';
 import '../../features/admin/reference_data/domain/dish.dart';
@@ -152,7 +150,7 @@ class AdminRouter {
             ),
           ),
           GoRoute(
-            path: '/criteria/nutrient/edit',
+            path: '/criteria/nutrient/:criterionId/edit',
             builder: (context, state) => CriteriaEditorScreen(
               kind: CriterionKind.nutrient,
               repository: CriteriaRepository(
@@ -173,7 +171,9 @@ class AdminRouter {
               stageRepository: DiseaseStageRepository(
                 apiConsumer: providers.apiConsumer,
               ),
-              nutrientCriterion: state.extra as NutrientCriterion?,
+              nutrientCriterionId: int.parse(
+                state.pathParameters['criterionId']!,
+              ),
             ),
           ),
           GoRoute(
@@ -201,7 +201,7 @@ class AdminRouter {
             ),
           ),
           GoRoute(
-            path: '/criteria/indicator/edit',
+            path: '/criteria/indicator/:criterionId/edit',
             builder: (context, state) => CriteriaEditorScreen(
               kind: CriterionKind.indicator,
               repository: CriteriaRepository(
@@ -222,7 +222,9 @@ class AdminRouter {
               stageRepository: DiseaseStageRepository(
                 apiConsumer: providers.apiConsumer,
               ),
-              indicatorCriterion: state.extra as IndicatorCriterion?,
+              indicatorCriterionId: int.parse(
+                state.pathParameters['criterionId']!,
+              ),
             ),
           ),
           GoRoute(

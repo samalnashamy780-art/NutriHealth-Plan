@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class RecipeIngredient extends Model
 {
@@ -22,4 +23,9 @@ class RecipeIngredient extends Model
         'food_state',
         'preparation_note',
     ];
+
+    public function foodItem(): BelongsTo
+    {
+        return $this->belongsTo(FoodItem::class, 'food_item_id', 'food_item_id');
+    }
 }

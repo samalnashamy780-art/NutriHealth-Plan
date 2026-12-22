@@ -29,6 +29,8 @@ class CriteriaEditorScreen extends StatefulWidget {
     required this.stageRepository,
     this.nutrientCriterion,
     this.indicatorCriterion,
+    this.nutrientCriterionId,
+    this.indicatorCriterionId,
     super.key,
   }) : assert(
          kind == CriterionKind.nutrient
@@ -45,6 +47,8 @@ class CriteriaEditorScreen extends StatefulWidget {
   final DiseaseStageRepository stageRepository;
   final NutrientCriterion? nutrientCriterion;
   final IndicatorCriterion? indicatorCriterion;
+  final int? nutrientCriterionId;
+  final int? indicatorCriterionId;
 
   @override
   State<CriteriaEditorScreen> createState() => _CriteriaEditorScreenState();
@@ -56,6 +60,8 @@ class _CriteriaEditorScreenState extends State<CriteriaEditorScreen> {
   late final Future<_CriteriaLookups> _lookups;
   bool _saving = false;
   String? _error;
+  NutrientCriterion? _nutrientCriterion;
+  IndicatorCriterion? _indicatorCriterion;
   int? _releaseId;
   int? _nutrientId;
   int? _stageId;
@@ -75,14 +81,28 @@ class _CriteriaEditorScreenState extends State<CriteriaEditorScreen> {
 
   bool get _isNutrient => widget.kind == CriterionKind.nutrient;
   bool get _isReadOnly => _isNutrient
-      ? widget.nutrientCriterion?.isEditable == false
-      : widget.indicatorCriterion?.isEditable == false;
+      ? _nutrientCriterion?.isEditable == false
+      : _indicatorCriterion?.isEditable == false;
+
+  bool get _isEditing => _isNutrient
+      ? widget.nutrientCriterionId != null || _nutrientCriterion != null
+      : widget.indicatorCriterionId != null || _indicatorCriterion != null;
 
   @override
   void initState() {
     super.initState();
-    final nutrient = widget.nutrientCriterion;
-    final indicator = widget.indicatorCriterion;
+    _nutrientCriterion = widget.nutrientCriterion;
+    _indicatorCriterion = widget.indicatorCriterion;
+    _initializeValues();
+
+    _lookups = _isReadOnly
+        ? Future.value(_CriteriaLookups.empty())
+        : _loadLookups();
+  }
+
+  void _initializeValues() {
+    final nutrient = _nutrientCriterion;
+    final indicator = _indicatorCriterion;
     final initial = <String, String>{
       'code': nutrient?.criterionCode ?? indicator?.criterionCode ?? '',
       'recommendation': nutrient?.recommendationText ?? '',
@@ -117,7 +137,11 @@ class _CriteriaEditorScreenState extends State<CriteriaEditorScreen> {
           nutrient?.sourceLocation ?? indicator?.sourceLocation ?? '',
     };
     for (final entry in initial.entries) {
-      _controllers[entry.key] = TextEditingController(text: entry.value);
+      final controller = _controllers.putIfAbsent(
+        entry.key,
+        () => TextEditingController(),
+      );
+      controller.text = entry.value;
     }
 
     _releaseId = nutrient?.dataReleaseId ?? indicator?.dataReleaseId;
@@ -137,13 +161,25 @@ class _CriteriaEditorScreenState extends State<CriteriaEditorScreen> {
     _minInclusive = indicator?.minInclusive ?? true;
     _maxInclusive = indicator?.maxInclusive ?? true;
     _evidenceGrade = nutrient?.evidenceGrade ?? indicator?.evidenceGrade;
-
-    _lookups = _isReadOnly
-        ? Future.value(_CriteriaLookups.empty())
-        : _loadLookups();
   }
 
   Future<_CriteriaLookups> _loadLookups() async {
+    if (_isNutrient &&
+        _nutrientCriterion == null &&
+        widget.nutrientCriterionId != null) {
+      _nutrientCriterion = await widget.repository.getNutrient(
+        widget.nutrientCriterionId!,
+      );
+    } else if (!_isNutrient &&
+        _indicatorCriterion == null &&
+        widget.indicatorCriterionId != null) {
+      _indicatorCriterion = await widget.repository.getIndicator(
+        widget.indicatorCriterionId!,
+      );
+    }
+    _initializeValues();
+    if (_isReadOnly) return _CriteriaLookups.empty();
+
     final releases = <DataRelease>[];
     var page = 1;
     var lastPage = 1;
@@ -205,6 +241,8 @@ class _CriteriaEditorScreenState extends State<CriteriaEditorScreen> {
         title: Text(
           _isReadOnly
               ? AdminStrings.criteriaKind(locale, kind)
+              : _isEditing
+              ? AdminStrings.criteriaEdit(locale, kind)
               : AdminStrings.criteriaCreate(locale, kind),
         ),
       ),
@@ -231,6 +269,17 @@ class _CriteriaEditorScreenState extends State<CriteriaEditorScreen> {
                 }
                 if (!snapshot.hasData) {
                   return const Center(child: CircularProgressIndicator());
+                }
+                if (_isReadOnly) {
+                  return Center(
+                    child: Padding(
+                      padding: const EdgeInsets.all(24),
+                      child: Text(
+                        AdminStrings.criteriaLabel(locale, 'read_only'),
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+                  );
                 }
                 if (snapshot.data!.releases.isEmpty && _releaseId == null) {
                   return Center(
@@ -879,7 +928,7 @@ class _CriteriaEditorScreenState extends State<CriteriaEditorScreen> {
             ? null
             : jsonDecode(conditionsText) as List<dynamic>;
         final payload = <String, Object?>{
-          if (widget.nutrientCriterion == null) 'data_release_id': _releaseId,
+          if (_nutrientCriterion == null) 'data_release_id': _releaseId,
           'criterion_code': optionalText('code'),
           'nutrient_id': _nutrientId,
           'disease_stage_id': _stageId,
@@ -902,7 +951,7 @@ class _CriteriaEditorScreenState extends State<CriteriaEditorScreen> {
           'rationale': optionalText('rationale'),
           'source_location': optionalText('source_location'),
         };
-        final criterion = widget.nutrientCriterion;
+        final criterion = _nutrientCriterion;
         if (criterion == null) {
           await widget.repository.createNutrient(payload);
         } else {
@@ -913,7 +962,7 @@ class _CriteriaEditorScreenState extends State<CriteriaEditorScreen> {
         }
       } else {
         final payload = <String, Object?>{
-          if (widget.indicatorCriterion == null) 'data_release_id': _releaseId,
+          if (_indicatorCriterion == null) 'data_release_id': _releaseId,
           'criterion_code': optionalText('code'),
           'disease_stage_id': _stageId,
           'health_indicator_id': _indicatorId,
@@ -939,7 +988,7 @@ class _CriteriaEditorScreenState extends State<CriteriaEditorScreen> {
           'rationale': optionalText('rationale'),
           'source_location': optionalText('source_location'),
         };
-        final criterion = widget.indicatorCriterion;
+        final criterion = _indicatorCriterion;
         if (criterion == null) {
           await widget.repository.createIndicator(payload);
         } else {

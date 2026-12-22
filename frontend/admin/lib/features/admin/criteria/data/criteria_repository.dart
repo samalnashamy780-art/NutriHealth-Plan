@@ -95,6 +95,18 @@ class CriteriaRepository {
     );
   }
 
+  Future<NutrientCriterion> getNutrient(int id) async {
+    final response = await apiConsumer.send(
+      ApiRequest(path: '/staff/criteria/nutrient/$id'),
+    );
+    return _parseOne(
+      response,
+      200,
+      NutrientCriterion.fromJson,
+      'Nutrient criterion',
+    );
+  }
+
   Future<NutrientCriterion> updateNutrient(
     int id,
     Map<String, Object?> payload,
@@ -127,6 +139,18 @@ class CriteriaRepository {
     return _parseOne(
       response,
       201,
+      IndicatorCriterion.fromJson,
+      'Indicator criterion',
+    );
+  }
+
+  Future<IndicatorCriterion> getIndicator(int id) async {
+    final response = await apiConsumer.send(
+      ApiRequest(path: '/staff/criteria/indicator/$id'),
+    );
+    return _parseOne(
+      response,
+      200,
       IndicatorCriterion.fromJson,
       'Indicator criterion',
     );

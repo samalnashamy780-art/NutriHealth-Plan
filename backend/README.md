@@ -25,6 +25,8 @@ Configure `.env` for the local XAMPP MariaDB instance. The database name is `nut
 
 The test suite targets a separate MariaDB database named `nutrition_platform_test`. Create that empty database once in XAMPP/phpMyAdmin before running `php artisan test`; never point the test connection at `nutrition_platform`. Tests run the migrations against the test database. Setup scripts intentionally do not run migrations automatically.
 
+The calculation and criteria engines are documented in [`docs/calculation-engine.md`](docs/calculation-engine.md). Focused engine tests can be run with `php artisan test --filter=NutritionEngineTest`.
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
