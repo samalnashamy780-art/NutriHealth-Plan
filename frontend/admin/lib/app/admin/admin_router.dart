@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../config/theme/admin_theme_settings.dart';
 import '../../core/di/admin_providers.dart';
 import '../../features/admin/auth/data/auth_repository.dart';
 import '../../features/admin/auth/presentation/login_screen.dart';
@@ -59,14 +60,16 @@ import '../../features/admin/reference_data/domain/data_release.dart';
 import 'admin_navigation_shell.dart';
 
 class AdminRouter {
-  AdminRouter({required this.providers});
+  AdminRouter({required this.providers, required this.themeSettings});
 
   final AdminProviders providers;
+  final AdminThemeSettingsController themeSettings;
 
   late final GoRouter router = GoRouter(
     routes: [
       ShellRoute(
-        builder: (context, state, child) => AdminNavigationShell(child: child),
+        builder: (context, state, child) =>
+            AdminNavigationShell(themeSettings: themeSettings, child: child),
         routes: [
           GoRoute(
             path: '/',

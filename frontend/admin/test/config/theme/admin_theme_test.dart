@@ -1,4 +1,5 @@
 import 'package:admin/config/theme/admin_theme.dart';
+import 'package:admin/config/theme/admin_color_palette.dart';
 import 'package:admin/config/theme/admin_tokens.dart';
 import 'package:admin/shared/widgets/admin/design_system.dart';
 import 'package:flutter/material.dart';
@@ -18,12 +19,31 @@ double _contrastRatio(Color first, Color second) {
 
 void main() {
   test('light and dark themes share accessible Material 3 control styling', () {
-    for (final theme in [AdminTheme.light, AdminTheme.dark]) {
+    final themes = [
+      for (final palette in AdminColorPalette.values)
+        for (final brightness in Brightness.values)
+          AdminTheme.forPalette(brightness, palette),
+    ];
+    for (final theme in themes) {
       expect(theme.useMaterial3, isTrue);
       expect(theme.cardTheme.shape, isA<RoundedRectangleBorder>());
       expect(theme.inputDecorationTheme.filled, isTrue);
       expect(
         _contrastRatio(theme.colorScheme.primary, theme.colorScheme.onPrimary),
+        greaterThanOrEqualTo(4.5),
+      );
+      expect(
+        _contrastRatio(
+          theme.colorScheme.primaryContainer,
+          theme.colorScheme.onPrimaryContainer,
+        ),
+        greaterThanOrEqualTo(4.5),
+      );
+      expect(
+        _contrastRatio(
+          theme.colorScheme.secondary,
+          theme.colorScheme.onSecondary,
+        ),
         greaterThanOrEqualTo(4.5),
       );
     }
@@ -32,6 +52,13 @@ void main() {
     expect(AdminTheme.dark.colorScheme.primary, AdminTokens.primaryOnDark);
     expect(AdminTheme.light.brightness, Brightness.light);
     expect(AdminTheme.dark.brightness, Brightness.dark);
+    expect(
+      AdminTheme.forPalette(
+        Brightness.light,
+        AdminColorPalette.ocean,
+      ).colorScheme.primary,
+      isNot(AdminTheme.light.colorScheme.primary),
+    );
   });
 
   testWidgets('status badges show both an icon and status text', (

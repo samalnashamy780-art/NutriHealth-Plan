@@ -2,13 +2,20 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../config/localization/admin_strings.dart';
+import '../../config/theme/admin_color_palette.dart';
+import '../../config/theme/admin_theme_settings.dart';
 import '../../config/theme/admin_tokens.dart';
 import '../../shared/widgets/admin/design_system.dart';
 
 class AdminNavigationShell extends StatelessWidget {
-  const AdminNavigationShell({required this.child, super.key});
+  const AdminNavigationShell({
+    required this.child,
+    required this.themeSettings,
+    super.key,
+  });
 
   final Widget child;
+  final AdminThemeSettingsController themeSettings;
 
   @override
   Widget build(BuildContext context) {
@@ -47,7 +54,16 @@ class AdminNavigationShell extends StatelessWidget {
         : 0;
 
     return Scaffold(
-      appBar: AppBar(title: Text(AdminStrings.appTitle(locale))),
+      appBar: AppBar(
+        title: Text(AdminStrings.appTitle(locale)),
+        actions: [
+          IconButton(
+            tooltip: AdminStrings.appearanceSettings(locale),
+            onPressed: () => _showAppearanceSettings(context, locale),
+            icon: const Icon(Icons.palette_outlined),
+          ),
+        ],
+      ),
       body: LayoutBuilder(
         builder: (context, constraints) {
           final foundation = Center(
@@ -177,5 +193,110 @@ class AdminNavigationShell extends StatelessWidget {
         },
       ),
     );
+  }
+
+  void _showAppearanceSettings(BuildContext context, AdminLocale locale) {
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) => AnimatedBuilder(
+        animation: themeSettings,
+        builder: (context, _) => AlertDialog(
+          title: Text(AdminStrings.appearanceSettings(locale)),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  AdminStrings.appearanceMode(locale),
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+                const SizedBox(height: AdminTokens.spacingSm),
+                Wrap(
+                  spacing: AdminTokens.spacingXs,
+                  runSpacing: AdminTokens.spacingXs,
+                  children: AdminThemeMode.values.map((mode) {
+                    return ChoiceChip(
+                      avatar: Icon(_themeModeIcon(mode), size: 18),
+                      label: Text(
+                        AdminStrings.appearanceModeName(locale, mode),
+                      ),
+                      selected: themeSettings.mode == mode,
+                      onSelected: (selected) {
+                        if (!selected) return;
+                        _saveAppearance(
+                          context,
+                          locale,
+                          () => themeSettings.setMode(mode),
+                        );
+                      },
+                    );
+                  }).toList(),
+                ),
+                const SizedBox(height: AdminTokens.spacingLg),
+                Text(
+                  AdminStrings.appearancePalette(locale),
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+                const SizedBox(height: AdminTokens.spacingSm),
+                Wrap(
+                  spacing: AdminTokens.spacingXs,
+                  runSpacing: AdminTokens.spacingXs,
+                  children: AdminColorPalette.values.map((palette) {
+                    return ChoiceChip(
+                      avatar: CircleAvatar(
+                        radius: 8,
+                        backgroundColor: palette.seedColor,
+                      ),
+                      label: Text(AdminStrings.paletteName(locale, palette)),
+                      selected: themeSettings.palette == palette,
+                      onSelected: (selected) {
+                        if (!selected) return;
+                        _saveAppearance(
+                          context,
+                          locale,
+                          () => themeSettings.setPalette(palette),
+                        );
+                      },
+                    );
+                  }).toList(),
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(),
+              child: Text(AdminStrings.close(locale)),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  IconData _themeModeIcon(AdminThemeMode mode) {
+    return switch (mode) {
+      AdminThemeMode.system => Icons.settings_brightness_outlined,
+      AdminThemeMode.light => Icons.light_mode_outlined,
+      AdminThemeMode.dark => Icons.dark_mode_outlined,
+    };
+  }
+
+  Future<void> _saveAppearance(
+    BuildContext context,
+    AdminLocale locale,
+    Future<void> Function() save,
+  ) async {
+    try {
+      await save();
+    } on Exception catch (error) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('${AdminStrings.appearanceSaveError(locale)} $error'),
+        ),
+      );
+    }
   }
 }

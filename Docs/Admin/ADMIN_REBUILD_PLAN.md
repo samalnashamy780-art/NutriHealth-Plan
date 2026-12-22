@@ -1414,8 +1414,8 @@ The 18 routes of `staff/criteria.php`: nutrient criteria and indicator criteria,
 | 1 | `lib/features/admin/standards/domain/criterion.dart` | Sealed base: code, type, scope, applicability, text sections, review status, provenance. | STD-02, STD-10 | P1 |
 | 2 | `lib/features/admin/standards/domain/nutrient_criterion.dart` | Nutrient subject with intake reference type, value basis and values. | STD-03, STD-04 | P1 |
 | 3 | `lib/features/admin/standards/domain/indicator_criterion.dart` | Indicator subject with purpose and threshold or target range. | STD-03, STD-04, STD-08 | P1 |
-| 4 | `lib/features/admin/standards/domain/applicability_scope.dart` | Target group, age in months, sex, life stage, validity dates. | STD-05 | P1 |
-| 5 | `lib/features/admin/standards/domain/applicability_conditions.dart` | Flat list of conditions plus all/any; null only when general applicability is explicit. | STD-06 | P1 |
+| 4 | `lib/features/admin/standards/domain/applicability_scope.dart` | Supported scope: age bounds in months, sex, physiological state, and optional disease stage. No separate target group or criterion validity dates. | STD-03, STD-05 | P1 |
+| 5 | `lib/features/admin/standards/domain/applicability_conditions.dart` | Nutrient criteria only: optional flat health-indicator predicates with all/any. Null means no extra indicator predicates, not universal applicability. Indicator criteria evaluate their selected indicator directly. | STD-06 | P1 |
 | 6 | `lib/features/admin/standards/domain/criterion_values.dart` | Minimum, target, maximum and upper limit as distinct fields, with unit, basis and period. | STD-04 | P1 |
 | 7 | `lib/features/admin/standards/domain/criterion_simulation_result.dart` | Per-condition truth value, aggregated result and any conflict. | STD-15, STD-12, STD-13 | P1 |
 | 8 | `lib/features/admin/standards/domain/intake_reference_type.dart` | Scientific type of an intake reference (not collapsed into a generic target). | STD-04 | P1 |
@@ -1426,8 +1426,8 @@ The 18 routes of `staff/criteria.php`: nutrient criteria and indicator criteria,
 | 13 | `lib/features/admin/standards/domain/conditions_match.dart` | all or any. | STD-06 | P1 |
 | 14 | `lib/features/admin/standards/domain/truth_value.dart` | Met, not met, unknown. | STD-12 | P1 |
 | 15 | `lib/features/admin/standards/domain/criterion_repository.dart` | Generic contract: list, get, create, update, delete, validate, simulate; extends `ReviewableGateway<T>`. | STD-02, STD-07, STD-10, STD-15 | P1 |
-| 16 | `lib/features/admin/standards/application/applicability_rules.dart` | Client pre-checks: flat list only, empty list rejected, null requires explicit general scope. | STD-06, STD-07 | P1 |
-| 17 | `lib/features/admin/standards/application/criterion_form_rules.dart` | Client pre-checks: values consistent (minimum not above target and so on), unit and basis present, validity dates ordered. | STD-04, STD-05, STD-07 | P1 |
+| 16 | `lib/features/admin/standards/application/applicability_rules.dart` | Client pre-checks for nutrient criteria: supported flat health-indicator predicates only, empty list rejected; null is not treated as proof of universal applicability. | STD-06, STD-07 | P1 |
+| 17 | `lib/features/admin/standards/application/criterion_form_rules.dart` | Client pre-checks: values consistent, unit and basis present, age bounds ordered, and sex consistent with physiological state. Criterion validity dates are not stored. | STD-04, STD-05, STD-07 | P1 |
 | 18 | `lib/features/admin/standards/application/simulation_profile_presets.dart` | Preset virtual profiles for boundary ages, missing data, empty lists, multiple conditions and all/any. | STD-15 | P1 |
 | 19 | `lib/features/admin/standards/data/nutrient_criterion_model.dart` | DTO and mapper. | STD-04 | P1 |
 | 20 | `lib/features/admin/standards/data/indicator_criterion_model.dart` | DTO and mapper. | STD-04 | P1 |
@@ -1437,13 +1437,13 @@ The 18 routes of `staff/criteria.php`: nutrient criteria and indicator criteria,
 | 24 | `lib/features/admin/standards/data/nutrient_criterion_repository_impl.dart` | Implements the contract for nutrient criteria. | STD-02 | P1 |
 | 25 | `lib/features/admin/standards/data/indicator_criterion_repository_impl.dart` | Implements the contract for indicator criteria. | STD-02 | P1 |
 | 26 | `lib/features/admin/standards/data/standards_review_queue_provider.dart` | Criteria in review, for the dashboard queue. | STD-10 | P1 |
-| 27 | `lib/features/admin/standards/presentation/criteria_screen.dart` | Tabs for the two kinds; filters by status, condition and nutrient or indicator. | STD-02 | P1 |
+| 27 | `lib/features/admin/standards/presentation/criteria_screen.dart` | Tabs for the two kinds; filters by status, nutrient or indicator, and condition only through an associated disease stage. | STD-02, STD-03 | P1 |
 | 28 | `lib/features/admin/standards/presentation/nutrient_criterion_detail_screen.dart` | Detail with review stepper, history and simulation. | STD-10, STD-15 | P1 |
 | 29 | `lib/features/admin/standards/presentation/indicator_criterion_detail_screen.dart` | Detail with review stepper, history and simulation. | STD-10, STD-15 | P1 |
 | 30 | `lib/features/admin/standards/presentation/nutrient_criterion_form_screen.dart` | Full-screen sectioned form. | STD-02 to STD-09 | P1 |
 | 31 | `lib/features/admin/standards/presentation/indicator_criterion_form_screen.dart` | Full-screen sectioned form. | STD-02 to STD-09 | P1 |
-| 32 | `lib/features/admin/standards/presentation/applicability_scope_editor.dart` | Population scope inputs. | STD-05 | P1 |
-| 33 | `lib/features/admin/standards/presentation/applicability_conditions_editor.dart` | Flat condition list with all/any; nesting is impossible by construction. | STD-06 | P1 |
+| 32 | `lib/features/admin/standards/presentation/applicability_scope_editor.dart` | Inputs for age bounds, sex, physiological state, and optional disease stage; no target-group or per-criterion validity-date fields. | STD-03, STD-05 | P1 |
+| 33 | `lib/features/admin/standards/presentation/applicability_conditions_editor.dart` | Nutrient-only flat list of health-indicator predicates with all/any; indicator criteria use their selected indicator directly. | STD-06 | P1 |
 | 34 | `lib/features/admin/standards/presentation/criterion_values_editor.dart` | The distinct value fields with unit, basis and period. | STD-04 | P1 |
 | 35 | `lib/features/admin/standards/presentation/criterion_text_sections_editor.dart` | Recommendation, exceptions, warnings, rationale, interpretation, evidence grade, source location. | STD-09 | P1 |
 | 36 | `lib/features/admin/standards/presentation/criterion_simulation_panel.dart` | Pick or build a virtual profile, run, and see each condition's result. | STD-15 | P1 |
@@ -1651,7 +1651,7 @@ Mirrors `lib`. Contract and architecture tests turn API drift and boundary viola
 | 69 | `test/features/admin/recipes/recipes_remote_data_source_test.dart` | All 24 calls. | REC-01 to REC-10 | P1 |
 | 70 | `test/features/admin/recipes/recipe_detail_screen_test.dart` | Unknown values shown; review actions follow the lifecycle. | REC-05, REC-10 | P1 |
 | 71 | `test/features/admin/standards/applicability_rules_test.dart` | Empty list rejected, null needs explicit general scope. | STD-06 | P1 |
-| 72 | `test/features/admin/standards/criterion_form_rules_test.dart` | Value consistency and date order. | STD-04, STD-05 | P1 |
+| 72 | `test/features/admin/standards/criterion_form_rules_test.dart` | Value consistency, age-bound order, and sex/physiological-state consistency. | STD-04, STD-05 | P1 |
 | 73 | `test/features/admin/standards/criteria_remote_data_source_test.dart` | All 18 calls. | STD-02 to STD-15 | P1 |
 | 74 | `test/features/admin/standards/criterion_form_controller_test.dart` | Both kinds, server field errors. | STD-02 | P1 |
 | 75 | `test/features/admin/standards/criterion_simulation_panel_test.dart` | Presets and unknown results displayed. | STD-15 | P1 |

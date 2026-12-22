@@ -1,3 +1,6 @@
+import '../theme/admin_color_palette.dart';
+import '../theme/admin_theme_settings.dart';
+
 enum AdminLocale { ar, en }
 
 abstract final class AdminStrings {
@@ -5,6 +8,88 @@ abstract final class AdminStrings {
     return switch (locale) {
       AdminLocale.ar => 'إدارة منصة التغذية',
       AdminLocale.en => 'Nutrition Platform Administration',
+    };
+  }
+
+  static String appearanceSettings(AdminLocale locale) {
+    return switch (locale) {
+      AdminLocale.ar => 'المظهر والألوان',
+      AdminLocale.en => 'Appearance and colors',
+    };
+  }
+
+  static String appearanceMode(AdminLocale locale) {
+    return switch (locale) {
+      AdminLocale.ar => 'وضع العرض',
+      AdminLocale.en => 'Display mode',
+    };
+  }
+
+  static String appearanceLight(AdminLocale locale) {
+    return switch (locale) {
+      AdminLocale.ar => 'فاتح',
+      AdminLocale.en => 'Light',
+    };
+  }
+
+  static String appearanceSystem(AdminLocale locale) {
+    return switch (locale) {
+      AdminLocale.ar => 'حسب النظام',
+      AdminLocale.en => 'System',
+    };
+  }
+
+  static String appearanceDark(AdminLocale locale) {
+    return switch (locale) {
+      AdminLocale.ar => 'داكن',
+      AdminLocale.en => 'Dark',
+    };
+  }
+
+  static String appearanceModeName(AdminLocale locale, AdminThemeMode mode) {
+    return switch (mode) {
+      AdminThemeMode.system => appearanceSystem(locale),
+      AdminThemeMode.light => appearanceLight(locale),
+      AdminThemeMode.dark => appearanceDark(locale),
+    };
+  }
+
+  static String appearancePalette(AdminLocale locale) {
+    return switch (locale) {
+      AdminLocale.ar => 'لوحة الألوان',
+      AdminLocale.en => 'Color palette',
+    };
+  }
+
+  static String paletteName(AdminLocale locale, AdminColorPalette palette) {
+    if (locale == AdminLocale.ar) {
+      return switch (palette) {
+        AdminColorPalette.forest => 'الغابة',
+        AdminColorPalette.ocean => 'المحيط',
+        AdminColorPalette.violet => 'البنفسجي',
+        AdminColorPalette.terracotta => 'الطيني',
+      };
+    }
+
+    return switch (palette) {
+      AdminColorPalette.forest => 'Forest',
+      AdminColorPalette.ocean => 'Ocean',
+      AdminColorPalette.violet => 'Violet',
+      AdminColorPalette.terracotta => 'Terracotta',
+    };
+  }
+
+  static String appearanceSaveError(AdminLocale locale) {
+    return switch (locale) {
+      AdminLocale.ar => 'تعذر حفظ إعدادات المظهر:',
+      AdminLocale.en => 'Could not save appearance settings:',
+    };
+  }
+
+  static String close(AdminLocale locale) {
+    return switch (locale) {
+      AdminLocale.ar => 'إغلاق',
+      AdminLocale.en => 'Close',
     };
   }
 

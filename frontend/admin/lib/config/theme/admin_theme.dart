@@ -1,14 +1,34 @@
 import 'package:flutter/material.dart';
 
+import 'admin_color_palette.dart';
 import 'admin_tokens.dart';
 
 abstract final class AdminTheme {
   static final ThemeData light = _build(Brightness.light);
   static final ThemeData dark = _build(Brightness.dark);
 
-  static ThemeData _build(Brightness brightness) {
+  static ThemeData forPalette(
+    Brightness brightness,
+    AdminColorPalette palette,
+  ) {
+    return _build(brightness, palette);
+  }
+
+  static ThemeData _build(
+    Brightness brightness, [
+    AdminColorPalette palette = AdminColorPalette.forest,
+  ]) {
     final isDark = brightness == Brightness.dark;
-    final primary = isDark ? AdminTokens.primaryOnDark : AdminTokens.primary;
+    final isForest = palette == AdminColorPalette.forest;
+    final generated = ColorScheme.fromSeed(
+      seedColor: isForest
+          ? (isDark ? AdminTokens.primaryOnDark : AdminTokens.primary)
+          : palette.seedColor,
+      brightness: brightness,
+    );
+    final primary = isForest
+        ? (isDark ? AdminTokens.primaryOnDark : AdminTokens.primary)
+        : generated.primary;
     final surface = isDark ? AdminTokens.surfaceDark : AdminTokens.surface;
     final background = isDark
         ? AdminTokens.backgroundDark
@@ -17,22 +37,27 @@ abstract final class AdminTheme {
     final foreground = isDark
         ? AdminTokens.textOnDark
         : AdminTokens.textPrimary;
-    final generated = ColorScheme.fromSeed(
-      seedColor: primary,
-      brightness: brightness,
-    );
-    final primaryContainer = isDark
-        ? AdminTokens.primaryContainerDark
-        : AdminTokens.primaryContainerLight;
     final colorScheme = generated.copyWith(
       primary: primary,
-      onPrimary: isDark ? AdminTokens.onPrimaryDark : Colors.white,
-      primaryContainer: primaryContainer,
-      onPrimaryContainer: isDark
-          ? AdminTokens.primaryContainerTextDark
-          : AdminTokens.primaryDark,
-      secondary: isDark ? AdminTokens.accentOnDark : AdminTokens.accent,
-      onSecondary: isDark ? AdminTokens.onAccentDark : Colors.white,
+      onPrimary: isForest
+          ? (isDark ? AdminTokens.onPrimaryDark : Colors.white)
+          : generated.onPrimary,
+      primaryContainer: isForest
+          ? (isDark
+                ? AdminTokens.primaryContainerDark
+                : AdminTokens.primaryContainerLight)
+          : generated.primaryContainer,
+      onPrimaryContainer: isForest
+          ? (isDark
+                ? AdminTokens.primaryContainerTextDark
+                : AdminTokens.primaryDark)
+          : generated.onPrimaryContainer,
+      secondary: isForest
+          ? (isDark ? AdminTokens.accentOnDark : AdminTokens.accent)
+          : generated.secondary,
+      onSecondary: isForest
+          ? (isDark ? AdminTokens.onAccentDark : Colors.white)
+          : generated.onSecondary,
       surface: surface,
       onSurface: foreground,
       onSurfaceVariant: isDark
@@ -43,6 +68,7 @@ abstract final class AdminTheme {
       error: isDark ? AdminTokens.errorOnDark : AdminTokens.error,
       onError: isDark ? AdminTokens.onErrorDark : Colors.white,
     );
+    final primaryContainer = colorScheme.primaryContainer;
     final textTheme = _textTheme(foreground);
 
     return ThemeData(
