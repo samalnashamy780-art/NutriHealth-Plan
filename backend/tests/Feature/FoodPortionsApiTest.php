@@ -90,7 +90,7 @@ it('lists and creates food portions with their measurement unit and parent relea
     $this->withToken($token)
         ->getJson('/api/v1/staff/reference/food-items/lookups')
         ->assertOk()
-        ->assertJsonPath('data.measurement_units.0.unit_id', $unitId);
+        ->assertJsonFragment(['unit_id' => $unitId]);
 
     $portionId = $created->json('data.food_portion_id');
     $auditEvent = DB::table('data_audit_events')

@@ -27,6 +27,12 @@ The test suite targets a separate MariaDB database named `nutrition_platform_tes
 
 The calculation and criteria engines are documented in [`docs/calculation-engine.md`](docs/calculation-engine.md). Focused engine tests can be run with `php artisan test --filter=NutritionEngineTest`.
 
+The member plans API currently supports creating draft plans and listing or
+viewing plans owned by the authenticated member. Its contract is in
+[`docs/api/openapi.yaml`](docs/api/openapi.yaml); focused coverage is run with
+`php artisan test --filter=NutritionPlansApiTest`. Meal editing, plan lifecycle
+transitions, generation, and tracking are not implemented yet.
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:

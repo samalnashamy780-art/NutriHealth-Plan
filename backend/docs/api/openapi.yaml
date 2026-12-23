@@ -3,10 +3,8 @@ info:
   title: Nutrition Platform - Staff API
   version: 0.1.0
   description: |
-    Contract for implemented authentication and staff reference-data endpoints:
-    data sources, measurement units, food groups, nutrients, dishes, food items,
-    food nutrient values, recipes, and release-bound nutrient and indicator criteria.
-    Values use snake_case.
+    Contract for implemented authentication, member plan, and staff reference-data
+    endpoints. Values use snake_case.
 servers:
   - url: /api/v1
 tags:
@@ -14,6 +12,8 @@ tags:
     description: Staff authentication and account session
   - name: Member Profile
     description: Authenticated member nutrition profile
+  - name: Member Plans
+    description: Draft nutrition plans owned by the authenticated member
   - name: Health Indicators
     description: Health indicator catalog
   - name: Health Conditions
@@ -202,6 +202,81 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '422':
           $ref: '#/components/responses/Validation'
+  /member/plans:
+    get:
+      tags: [Member Plans]
+      operationId: listMemberNutritionPlans
+      summary: List nutrition plans owned by the authenticated member
+      parameters:
+        - name: plan_status
+          in: query
+          schema:
+            type: string
+            enum: [draft, active, paused, completed, archived]
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PerPage'
+      responses:
+        '200':
+          description: Paginated member-owned nutrition plans
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NutritionPlanPage'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/Validation'
+    post:
+      tags: [Member Plans]
+      operationId: createMemberNutritionPlan
+      summary: Create a draft nutrition plan for the authenticated member
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NutritionPlanCreate'
+      responses:
+        '201':
+          description: Draft nutrition plan created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NutritionPlanResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/Validation'
+  /member/plans/{nutrition_plan_id}:
+    parameters:
+      - name: nutrition_plan_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+    get:
+      tags: [Member Plans]
+      operationId: getMemberNutritionPlan
+      summary: Get a nutrition plan owned by the authenticated member
+      responses:
+        '200':
+          description: Member-owned nutrition plan
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NutritionPlanResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
   /member/profile/health-observations:
     get:
       tags: [Member Profile]
@@ -2466,6 +2541,92 @@ components:
         maximum: 100
         default: 25
   schemas:
+    NutritionPlanCreate:
+      type: object
+      required: [plan_name, plan_objective, start_date]
+      properties:
+        plan_name:
+          type: string
+          maxLength: 200
+        plan_objective:
+          type: string
+          enum: [balanced, maintain, weight_loss, weight_gain, therapeutic, other]
+        start_date:
+          type: string
+          format: date
+        end_date:
+          type: string
+          format: date
+          nullable: true
+          description: Must be on or after start_date.
+        notes:
+          type: string
+          nullable: true
+          maxLength: 10000
+    NutritionPlan:
+      type: object
+      required:
+        - nutrition_plan_id
+        - user_id
+        - plan_name
+        - plan_objective
+        - plan_status
+        - start_date
+        - end_date
+        - algorithm_version
+        - notes
+        - created_at
+        - updated_at
+      properties:
+        nutrition_plan_id:
+          type: integer
+          format: int64
+        user_id:
+          type: integer
+          format: int64
+        plan_name:
+          type: string
+        plan_objective:
+          type: string
+          enum: [balanced, maintain, weight_loss, weight_gain, therapeutic, other]
+        plan_status:
+          type: string
+          enum: [draft, active, paused, completed, archived]
+        start_date:
+          type: string
+          format: date
+        end_date:
+          type: string
+          format: date
+          nullable: true
+        algorithm_version:
+          type: string
+          nullable: true
+        notes:
+          type: string
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    NutritionPlanResponse:
+      type: object
+      required: [data]
+      properties:
+        data:
+          $ref: '#/components/schemas/NutritionPlan'
+    NutritionPlanPage:
+      type: object
+      required: [data, meta]
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/NutritionPlan'
+        meta:
+          $ref: '#/components/schemas/PageMeta'
     LoginRequest:
       type: object
       required: [password]
@@ -4785,7 +4946,7 @@ components:
           schema:
             $ref: '#/components/schemas/Error'
     Forbidden:
-      description: Insufficient staff permission
+      description: Insufficient account role
       content:
         application/json:
           schema:

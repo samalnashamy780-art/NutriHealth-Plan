@@ -20,7 +20,7 @@ class EnsureAccountRole
 
         if (! $user || ! in_array($user->account_role, $allowedRoles, true)) {
             return response()->json([
-                'message' => 'Insufficient staff permission.',
+                'message' => 'Insufficient account role.',
                 'code' => 'forbidden',
             ], 403);
         }
