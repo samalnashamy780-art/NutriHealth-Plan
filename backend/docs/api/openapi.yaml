@@ -277,6 +277,142 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+  /member/plans/{nutrition_plan_id}/meals:
+    parameters:
+      - name: nutrition_plan_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+    get:
+      tags: [Member Plans]
+      operationId: listPlanMeals
+      responses:
+        '200':
+          description: Meals owned through the member plan
+    post:
+      tags: [Member Plans]
+      operationId: createPlanMeal
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PlanMealCreate'
+      responses:
+        '201':
+          description: Plan meal created
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+  /member/plans/{nutrition_plan_id}/meals/{plan_meal_id}:
+    parameters:
+      - name: nutrition_plan_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - name: plan_meal_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+    patch:
+      tags: [Member Plans]
+      operationId: updatePlanMeal
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PlanMealUpdate'
+      responses:
+        '200':
+          description: Plan meal updated
+        '409':
+          $ref: '#/components/responses/Conflict'
+    delete:
+      tags: [Member Plans]
+      operationId: deletePlanMeal
+      responses:
+        '204':
+          description: Plan meal deleted
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /member/plans/{nutrition_plan_id}/meals/{plan_meal_id}/items:
+    parameters:
+      - name: nutrition_plan_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - name: plan_meal_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+    get:
+      tags: [Member Plans]
+      operationId: listPlanMealItems
+      responses:
+        '200':
+          description: Plan meal items
+    post:
+      tags: [Member Plans]
+      operationId: createPlanMealItem
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PlanMealItemCreate'
+      responses:
+        '201':
+          description: Plan meal item created
+        '422':
+          $ref: '#/components/responses/Validation'
+  /member/plans/{nutrition_plan_id}/meals/{plan_meal_id}/items/{plan_meal_item_id}:
+    parameters:
+      - name: nutrition_plan_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - name: plan_meal_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - name: plan_meal_item_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+    patch:
+      tags: [Member Plans]
+      operationId: updatePlanMealItem
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PlanMealItemUpdate'
+      responses:
+        '200':
+          description: Plan meal item updated
+    delete:
+      tags: [Member Plans]
+      operationId: deletePlanMealItem
+      responses:
+        '204':
+          description: Plan meal item deleted
   /member/profile/health-observations:
     get:
       tags: [Member Profile]
@@ -2541,6 +2677,104 @@ components:
         maximum: 100
         default: 25
   schemas:
+    PlanMealCreate:
+      type: object
+      required: [scheduled_date, meal_type, sequence_no]
+      properties:
+        scheduled_date:
+          type: string
+          format: date
+        meal_type:
+          type: string
+          enum: [breakfast, morning_snack, lunch, afternoon_snack, dinner, other]
+        sequence_no:
+          type: integer
+          minimum: 1
+        target_energy_kcal:
+          type: number
+          minimum: 0
+          nullable: true
+        user_notes:
+          type: string
+          nullable: true
+    PlanMealUpdate:
+      type: object
+      properties:
+        scheduled_date:
+          type: string
+          format: date
+        meal_type:
+          type: string
+          enum: [breakfast, morning_snack, lunch, afternoon_snack, dinner, other]
+        sequence_no:
+          type: integer
+          minimum: 1
+        target_energy_kcal:
+          type: number
+          minimum: 0
+          nullable: true
+        user_notes:
+          type: string
+          nullable: true
+    PlanMealItemCreate:
+      type: object
+      required: [planned_quantity, unit_id, planned_weight_g, planned_energy_kcal]
+      properties:
+        food_item_id:
+          type: integer
+          format: int64
+          nullable: true
+        recipe_id:
+          type: integer
+          format: int64
+          nullable: true
+        planned_quantity:
+          type: number
+          exclusiveMinimum: 0
+        unit_id:
+          type: integer
+          format: int64
+        planned_weight_g:
+          type: number
+          exclusiveMinimum: 0
+        planned_energy_kcal:
+          type: number
+          minimum: 0
+        planned_nutrients:
+          type: object
+          additionalProperties: true
+        user_note:
+          type: string
+          nullable: true
+    PlanMealItemUpdate:
+      type: object
+      properties:
+        food_item_id:
+          type: integer
+          format: int64
+          nullable: true
+        recipe_id:
+          type: integer
+          format: int64
+          nullable: true
+        planned_quantity:
+          type: number
+          exclusiveMinimum: 0
+        unit_id:
+          type: integer
+          format: int64
+        planned_weight_g:
+          type: number
+          exclusiveMinimum: 0
+        planned_energy_kcal:
+          type: number
+          minimum: 0
+        planned_nutrients:
+          type: object
+          additionalProperties: true
+        user_note:
+          type: string
+          nullable: true
     NutritionPlanCreate:
       type: object
       required: [plan_name, plan_objective, start_date]

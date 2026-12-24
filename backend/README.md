@@ -25,13 +25,44 @@ Configure `.env` for the local XAMPP MariaDB instance. The database name is `nut
 
 The test suite targets a separate MariaDB database named `nutrition_platform_test`. Create that empty database once in XAMPP/phpMyAdmin before running `php artisan test`; never point the test connection at `nutrition_platform`. Tests run the migrations against the test database. Setup scripts intentionally do not run migrations automatically.
 
+### Temporary synthetic development data
+
+The guarded synthetic seeder only permits the separate
+`nutrition_platform_test` database on the confirmed local MariaDB 10.4.32
+instance. It does not seed `nutrition_platform`.
+
+PowerShell from `backend/`:
+
+```powershell
+$PhpHome = "$env:LOCALAPPDATA\Programs\PHP\8.5"
+$env:PATH = "$PhpHome;$env:PATH"
+$env:APP_ENV = 'local'
+$env:DB_CONNECTION = 'mysql'
+$env:DB_DATABASE = 'nutrition_platform_test'
+$env:DB_URL = ''
+php artisan migrate --force
+php artisan db:seed --class="Database\Seeders\Synthetic\SyntheticDevelopmentSeeder"
+Remove-Item Env:APP_ENV
+Remove-Item Env:DB_CONNECTION
+Remove-Item Env:DB_DATABASE
+Remove-Item Env:DB_URL
+```
+
+`migrate --force` applies pending migrations only and does not intentionally
+delete existing accounts or other rows. Do not use `migrate:fresh` unless the
+test database should be rebuilt and its data removed. Synthetic values are
+temporary, non-authoritative fixtures and must not be published or used
+clinically.
+
 The calculation and criteria engines are documented in [`docs/calculation-engine.md`](docs/calculation-engine.md). Focused engine tests can be run with `php artisan test --filter=NutritionEngineTest`.
 
 The member plans API currently supports creating draft plans and listing or
 viewing plans owned by the authenticated member. Its contract is in
 [`docs/api/openapi.yaml`](docs/api/openapi.yaml); focused coverage is run with
-`php artisan test --filter=NutritionPlansApiTest`. Meal editing, plan lifecycle
-transitions, generation, and tracking are not implemented yet.
+`php artisan test --filter=NutritionPlansApiTest` and
+`php artisan test --filter=PlanMealsApiTest`. Draft-owned meal and nested
+meal-item CRUD is implemented. Plan lifecycle transitions, generation,
+snapshots, and tracking are not implemented yet.
 
 ## About Laravel
 

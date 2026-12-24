@@ -60,6 +60,36 @@ php artisan serve --host=127.0.0.1 --port=8000
 Keep this terminal running. The API should be available at
 `http://127.0.0.1:8000/api/v1`.
 
+### Temporary synthetic test seeders
+
+To recreate and seed the separate `nutrition_platform_test` database for
+temporary synthetic preview/test fixtures, run the following from the
+`frontend/admin` directory:
+
+```powershell
+Set-Location 'D:\sam\university\L4\project\NutriHealth-Plan\frontend\admin'
+Set-Location '..\..\backend'
+$PhpHome = "$env:LOCALAPPDATA\Programs\PHP\8.5"
+$env:PATH = "$PhpHome;$env:PATH"
+$env:APP_ENV = 'testing'
+$env:DB_CONNECTION = 'mysql'
+$env:DB_DATABASE = 'nutrition_platform_test'
+$env:DB_URL = ''
+php artisan migrate --force
+php artisan db:seed --class="Database\Seeders\Synthetic\SyntheticDevelopmentSeeder"
+Remove-Item Env:APP_ENV
+Remove-Item Env:DB_CONNECTION
+Remove-Item Env:DB_DATABASE
+Remove-Item Env:DB_URL
+```
+
+This targets only `nutrition_platform_test`, not `nutrition_platform`. Synthetic
+values are temporary and non-authoritative. `migrate --force` applies pending
+migrations only and does not intentionally delete existing accounts or other
+rows; do not use `migrate:fresh` unless you explicitly want to rebuild and
+delete test database data. MariaDB/XAMPP must be running and the standalone PHP
+8.5 runtime must be installed.
+
 ### 2. Start Flutter Web
 
 Open another PowerShell terminal and run:

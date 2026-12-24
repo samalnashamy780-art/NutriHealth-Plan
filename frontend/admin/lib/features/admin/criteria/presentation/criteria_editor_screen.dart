@@ -383,7 +383,7 @@ class _CriteriaEditorScreenState extends State<CriteriaEditorScreen> {
                         'guideline_limit',
                         'other',
                       ]),
-                      onChanged: (value) => _referenceType = value,
+                      onChanged: _applyReferenceType,
                     ),
                     const SizedBox(height: 12),
                     _dropdown<String>(
@@ -406,11 +406,21 @@ class _CriteriaEditorScreenState extends State<CriteriaEditorScreen> {
                     Row(
                       children: [
                         Expanded(
-                          child: _textField(locale, 'minimum', number: true),
+                          child: _textField(
+                            locale,
+                            'minimum',
+                            number: true,
+                            enabled: _referenceType != 'ul',
+                          ),
                         ),
                         const SizedBox(width: 12),
                         Expanded(
-                          child: _textField(locale, 'target', number: true),
+                          child: _textField(
+                            locale,
+                            'target',
+                            number: true,
+                            enabled: _referenceType != 'ul',
+                          ),
                         ),
                       ],
                     ),
@@ -418,7 +428,12 @@ class _CriteriaEditorScreenState extends State<CriteriaEditorScreen> {
                     Row(
                       children: [
                         Expanded(
-                          child: _textField(locale, 'maximum', number: true),
+                          child: _textField(
+                            locale,
+                            'maximum',
+                            number: true,
+                            enabled: _referenceType != 'ul',
+                          ),
                         ),
                         const SizedBox(width: 12),
                         Expanded(
@@ -426,6 +441,7 @@ class _CriteriaEditorScreenState extends State<CriteriaEditorScreen> {
                             locale,
                             'upper_limit',
                             number: true,
+                            enabled: _referenceType == 'ul',
                           ),
                         ),
                       ],
@@ -717,10 +733,12 @@ class _CriteriaEditorScreenState extends State<CriteriaEditorScreen> {
     bool requiredField = false,
     bool number = false,
     int maxLines = 1,
+    bool enabled = true,
     String? Function(String?)? validator,
   }) {
     return TextFormField(
       controller: _controllers[key],
+      enabled: enabled,
       keyboardType: number
           ? const TextInputType.numberWithOptions(decimal: true)
           : TextInputType.text,
@@ -746,6 +764,17 @@ class _CriteriaEditorScreenState extends State<CriteriaEditorScreen> {
                     : _validateOptionalNumber)
               : null),
     );
+  }
+
+  void _applyReferenceType(String? value) {
+    _referenceType = value;
+    if (value == 'ul') {
+      _controllers['minimum']?.clear();
+      _controllers['target']?.clear();
+      _controllers['maximum']?.clear();
+    } else {
+      _controllers['upper_limit']?.clear();
+    }
   }
 
   Widget _dropdown<T>(
