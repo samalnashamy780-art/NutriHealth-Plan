@@ -2,16 +2,19 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/api/api_consumer.dart';
 import '../data/recipe_repository.dart';
+import '../domain/recipe.dart';
 
 class RecipeEditorScreen extends StatefulWidget {
   const RecipeEditorScreen({
     required this.repository,
     required this.apiConsumer,
+    this.recipeId,
     super.key,
   });
 
   final RecipeRepository repository;
   final ApiConsumer apiConsumer;
+  final int? recipeId;
 
   @override
   State<RecipeEditorScreen> createState() => _RecipeEditorScreenState();
@@ -29,7 +32,67 @@ class _RecipeEditorScreenState extends State<RecipeEditorScreen> {
   int? _releaseId;
   final List<_IngredientDraft> _ingredients = [];
   bool _saving = false;
+  bool _isActive = true;
+  bool _loading = true;
   String? _error;
+
+  bool get _editing => widget.recipeId != null;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadExistingRecipe();
+  }
+
+  Future<void> _loadExistingRecipe() async {
+    if (widget.recipeId == null) {
+      if (mounted) setState(() => _loading = false);
+      return;
+    }
+    try {
+      final response = await widget.apiConsumer.send(
+        ApiRequest(path: '/staff/recipes/${widget.recipeId}'),
+      );
+      if (response.statusCode != 200 ||
+          response.body is! Map ||
+          (response.body as Map)['data'] is! Map) {
+        throw StateError('Recipe request failed: ${response.statusCode}');
+      }
+      final data = Map<String, dynamic>.from(
+        (response.body as Map)['data'] as Map,
+      );
+      final recipe = Recipe.fromJson(data);
+      _dishId = recipe.dishId;
+      _releaseId = recipe.dataReleaseId;
+      _titleAr.text = recipe.recipeTitleAr;
+      _titleEn.text = recipe.recipeTitleEn ?? '';
+      _servings.text = recipe.yieldServings.toString();
+      _version.text = recipe.versionNo.toString();
+      _weight.text = recipe.yieldWeightG?.toString() ?? '';
+      _preparation.text = recipe.preparationText ?? '';
+      _isActive = recipe.isActive;
+      _ingredients
+        ..clear()
+        ..addAll(
+          ((data['ingredients'] as List? ?? const [])).map((item) {
+            final ingredient = Map<String, dynamic>.from(item as Map);
+            return _IngredientDraft(
+              sequenceNo: ingredient['sequence_no'] as int,
+              foodItemId: ingredient['food_item_id'] as int?,
+              unitId: ingredient['unit_id'] as int?,
+              quantity: ingredient['quantity']?.toString() ?? '',
+              weightG: ingredient['weight_g']?.toString() ?? '',
+              foodState: ingredient['food_state'] as String? ?? 'raw',
+              note: ingredient['preparation_note']?.toString() ?? '',
+            );
+          }),
+        );
+    } catch (error) {
+      if (mounted) setState(() => _error = error.toString());
+    } finally {
+      if (mounted) setState(() => _loading = false);
+    }
+  }
 
   Future<Map<String, dynamic>> _lookups() async {
     final dishes = await widget.apiConsumer.send(
@@ -96,6 +159,7 @@ class _RecipeEditorScreenState extends State<RecipeEditorScreen> {
           ? null
           : _preparation.text.trim(),
       'data_release_id': _releaseId,
+      'is_active': _isActive,
       'ingredients': _ingredients
           .map(
             (ingredient) => <String, Object?>{
@@ -112,8 +176,16 @@ class _RecipeEditorScreenState extends State<RecipeEditorScreen> {
           )
           .toList(),
     };
+    if (_editing) {
+      payload.remove('dish_id');
+      payload.remove('data_release_id');
+    }
     try {
-      await widget.repository.create(payload);
+      if (_editing) {
+        await widget.repository.update(widget.recipeId!, payload);
+      } else {
+        await widget.repository.create(payload);
+      }
       if (!mounted) return;
       Navigator.of(context).pop(true);
     } catch (error) {
@@ -126,13 +198,16 @@ class _RecipeEditorScreenState extends State<RecipeEditorScreen> {
 
   @override
   Widget build(BuildContext context) {
+    if (_loading) {
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    }
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
           onPressed: () => Navigator.of(context).pop(),
           icon: const Icon(Icons.arrow_back),
         ),
-        title: const Text('Create recipe'),
+        title: Text(_editing ? 'Edit recipe' : 'Create recipe'),
       ),
       body: FutureBuilder<Map<String, dynamic>>(
         future: _lookups(),
@@ -225,6 +300,12 @@ class _RecipeEditorScreenState extends State<RecipeEditorScreen> {
                         labelText: 'Preparation',
                       ),
                       maxLines: 4,
+                    ),
+                    SwitchListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: const Text('Active'),
+                      value: _isActive,
+                      onChanged: (value) => setState(() => _isActive = value),
                     ),
                     const SizedBox(height: 16),
                     Row(
@@ -377,13 +458,23 @@ class _RecipeEditorScreenState extends State<RecipeEditorScreen> {
 }
 
 class _IngredientDraft {
-  _IngredientDraft({required this.sequenceNo});
+  _IngredientDraft({
+    required this.sequenceNo,
+    this.foodItemId,
+    this.unitId,
+    String quantity = '1',
+    String weightG = '100',
+    this.foodState = 'raw',
+    String note = '',
+  })  : quantity = TextEditingController(text: quantity),
+        weightG = TextEditingController(text: weightG),
+        note = TextEditingController(text: note);
 
   int sequenceNo;
   int? foodItemId;
   int? unitId;
-  final TextEditingController quantity = TextEditingController(text: '1');
-  final TextEditingController weightG = TextEditingController(text: '100');
-  String foodState = 'raw';
-  final TextEditingController note = TextEditingController();
+  final TextEditingController quantity;
+  final TextEditingController weightG;
+  String foodState;
+  final TextEditingController note;
 }

@@ -27,6 +27,7 @@ class _MeasurementUnitEditorScreenState
   final _dimension = TextEditingController(text: 'mass');
   final _factor = TextEditingController(text: '1');
   final _baseUnitCode = TextEditingController();
+  bool _isActive = true;
   String? _error;
   bool _saving = false;
 
@@ -41,6 +42,7 @@ class _MeasurementUnitEditorScreenState
       _dimension.text = unit.dimension;
       _factor.text = unit.factorToBase;
       _baseUnitCode.text = unit.baseUnitCode;
+      _isActive = unit.isActive;
     }
   }
 
@@ -70,7 +72,7 @@ class _MeasurementUnitEditorScreenState
         'dimension': _dimension.text.trim(),
         'factor_to_base': num.parse(_factor.text.trim()),
         'base_unit_code': _baseUnitCode.text.trim(),
-        'is_active': widget.unit?.isActive ?? true,
+        'is_active': _isActive,
       };
       if (widget.unit == null) {
         await widget.repository.create({
@@ -139,6 +141,12 @@ class _MeasurementUnitEditorScreenState
               decoration: const InputDecoration(labelText: 'Base unit code'),
               validator: (value) =>
                   (value == null || value.trim().isEmpty) ? 'Required' : null,
+            ),
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: const Text('Active'),
+              value: _isActive,
+              onChanged: (value) => setState(() => _isActive = value),
             ),
             const SizedBox(height: 16),
             if (_error != null)

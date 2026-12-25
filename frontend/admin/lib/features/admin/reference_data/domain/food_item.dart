@@ -43,7 +43,14 @@ class FoodItem {
       dataReleaseId: json['data_release_id'] as int,
       dataReleaseVersion: release['version_label'] as String,
       releaseStatus: release['release_status'] as String,
-      isActive: json['is_active'] as bool,
+      isActive: _parseBool(json['is_active']),
     );
+  }
+
+  static bool _parseBool(Object? value) {
+    if (value is bool) return value;
+    if (value is num) return value != 0;
+    if (value is String) return value == '1' || value.toLowerCase() == 'true';
+    return false;
   }
 }

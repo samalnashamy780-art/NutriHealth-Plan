@@ -24,6 +24,7 @@ class _FoodGroupEditorScreenState extends State<FoodGroupEditorScreen> {
   final _nameEn = TextEditingController();
   final _description = TextEditingController();
   final _displayOrder = TextEditingController(text: '0');
+  bool _isActive = true;
   String? _error;
   bool _saving = false;
 
@@ -37,6 +38,7 @@ class _FoodGroupEditorScreenState extends State<FoodGroupEditorScreen> {
       _nameEn.text = group.nameEn ?? '';
       _description.text = group.description ?? '';
       _displayOrder.text = group.displayOrder.toString();
+      _isActive = group.isActive;
     }
   }
 
@@ -63,6 +65,7 @@ class _FoodGroupEditorScreenState extends State<FoodGroupEditorScreen> {
           ? null
           : _description.text.trim(),
       'display_order': int.parse(_displayOrder.text.trim()),
+      'is_active': _isActive,
     };
     try {
       if (widget.group == null) {
@@ -121,6 +124,12 @@ class _FoodGroupEditorScreenState extends State<FoodGroupEditorScreen> {
               controller: _displayOrder,
               decoration: const InputDecoration(labelText: 'Display order'),
               keyboardType: TextInputType.number,
+            ),
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: const Text('Active'),
+              value: _isActive,
+              onChanged: (value) => setState(() => _isActive = value),
             ),
             const SizedBox(height: 16),
             if (_error != null)

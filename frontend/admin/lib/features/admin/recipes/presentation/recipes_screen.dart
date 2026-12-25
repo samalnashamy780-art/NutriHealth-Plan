@@ -71,6 +71,12 @@ class _RecipesScreenState extends State<RecipesScreen> {
                 subtitle: Text(
                   'v${recipe.versionNo} • ${recipe.approvalStatus}',
                 ),
+                onTap: () async {
+                  final saved = await context.push<bool>(
+                    '/recipes/${recipe.recipeId}/edit',
+                  );
+                  if (saved == true) _reload();
+                },
               );
             },
           );

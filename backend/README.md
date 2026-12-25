@@ -36,7 +36,7 @@ PowerShell from `backend/`:
 ```powershell
 $PhpHome = "$env:LOCALAPPDATA\Programs\PHP\8.5"
 $env:PATH = "$PhpHome;$env:PATH"
-$env:APP_ENV = 'local'
+$env:APP_ENV = 'testing'
 $env:DB_CONNECTION = 'mysql'
 $env:DB_DATABASE = 'nutrition_platform_test'
 $env:DB_URL = ''
@@ -53,6 +53,27 @@ delete existing accounts or other rows. Do not use `migrate:fresh` unless the
 test database should be rebuilt and its data removed. Synthetic values are
 temporary, non-authoritative fixtures and must not be published or used
 clinically.
+
+To add the complete synthetic fixture set to the application preview database,
+explicitly opt in with `ALLOW_SYNTHETIC_APP_SEED=1` and select
+`nutrition_platform`:
+
+```powershell
+$env:APP_ENV = 'local'
+$env:DB_CONNECTION = 'mysql'
+$env:DB_DATABASE = 'nutrition_platform'
+$env:DB_URL = ''
+$env:ALLOW_SYNTHETIC_APP_SEED = '1'
+php artisan db:seed --class="Database\Seeders\Synthetic\SyntheticDevelopmentSeeder"
+Remove-Item Env:ALLOW_SYNTHETIC_APP_SEED
+Remove-Item Env:APP_ENV
+Remove-Item Env:DB_CONNECTION
+Remove-Item Env:DB_DATABASE
+Remove-Item Env:DB_URL
+```
+
+This is temporary local-preview use only and must not be treated as
+authoritative or clinical data.
 
 The calculation and criteria engines are documented in [`docs/calculation-engine.md`](docs/calculation-engine.md). Focused engine tests can be run with `php artisan test --filter=NutritionEngineTest`.
 

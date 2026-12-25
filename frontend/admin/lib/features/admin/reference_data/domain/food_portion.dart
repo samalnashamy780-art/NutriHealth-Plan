@@ -72,7 +72,7 @@ class FoodPortion {
       foodState: json['food_state'] as String,
       gramsEquivalent: _parseDecimal(json['grams_equivalent']),
       dataReleaseId: json['data_release_id'] as int,
-      isDefault: json['is_default'] as bool,
+      isDefault: _parseBool(json['is_default']),
     );
   }
 
@@ -80,5 +80,12 @@ class FoodPortion {
     if (value is num) return value.toDouble();
     if (value is String) return double.parse(value);
     throw const FormatException('Food portion decimal value is invalid.');
+  }
+
+  static bool _parseBool(Object? value) {
+    if (value is bool) return value;
+    if (value is num) return value != 0;
+    if (value is String) return value == '1' || value.toLowerCase() == 'true';
+    return false;
   }
 }

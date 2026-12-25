@@ -28,7 +28,9 @@ class FoodGroup {
       nameEn: json['name_en'] as String?,
       description: json['description'] as String?,
       displayOrder: json['display_order'] as int,
-      isActive: json['is_active'] as bool,
+      isActive: json['is_active'] is bool
+          ? json['is_active'] as bool
+          : json['is_active']?.toString() == '1',
     );
   }
 }

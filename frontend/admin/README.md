@@ -90,6 +90,35 @@ rows; do not use `migrate:fresh` unless you explicitly want to rebuild and
 delete test database data. MariaDB/XAMPP must be running and the standalone PHP
 8.5 runtime must be installed.
 
+### Temporary synthetic application-preview data
+
+After explicit approval and with MariaDB/XAMPP running, the complete synthetic
+fixture set can be added to the application preview database. From
+`frontend/admin`, move to `backend` and run:
+
+```powershell
+Set-Location 'D:\sam\university\L4\project\NutriHealth-Plan\frontend\admin'
+Set-Location '..\..\backend'
+$PhpHome = "$env:LOCALAPPDATA\Programs\PHP\8.5"
+$env:PATH = "$PhpHome;$env:PATH"
+$env:APP_ENV = 'local'
+$env:DB_CONNECTION = 'mysql'
+$env:DB_DATABASE = 'nutrition_platform'
+$env:DB_URL = ''
+$env:ALLOW_SYNTHETIC_APP_SEED = '1'
+php artisan db:seed --class="Database\Seeders\Synthetic\SyntheticDevelopmentSeeder"
+Remove-Item Env:ALLOW_SYNTHETIC_APP_SEED
+Remove-Item Env:APP_ENV
+Remove-Item Env:DB_CONNECTION
+Remove-Item Env:DB_DATABASE
+Remove-Item Env:DB_URL
+```
+
+This uses the existing guarded fixture seeder, but explicitly changes the
+application database. It is for temporary local preview only; do not use it
+for authoritative or clinical data, and remove the `ALLOW_SYNTHETIC_APP_SEED`
+variable after the run.
+
 ### 2. Start Flutter Web
 
 Open another PowerShell terminal and run:

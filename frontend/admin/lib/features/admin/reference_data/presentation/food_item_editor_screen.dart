@@ -38,6 +38,7 @@ class _FoodItemEditorScreenState extends State<FoodItemEditorScreen> {
   Future<List<Allergen>>? _availableAllergens;
   int? _foodGroupId;
   int? _releaseId;
+  FoodItem? _currentItem;
   bool _isActive = true;
   bool _saving = false;
   String? _error;
@@ -45,7 +46,7 @@ class _FoodItemEditorScreenState extends State<FoodItemEditorScreen> {
   String? _allergenError;
 
   bool get _canEdit =>
-      widget.item == null || widget.item!.releaseStatus == 'draft';
+      _currentItem == null || _currentItem!.releaseStatus == 'draft';
 
   @override
   void initState() {
@@ -58,6 +59,7 @@ class _FoodItemEditorScreenState extends State<FoodItemEditorScreen> {
       }
     });
     final item = widget.item;
+    _currentItem = item;
     _portions = item == null
         ? null
         : widget.repository.portions(item.foodItemId);
@@ -89,7 +91,7 @@ class _FoodItemEditorScreenState extends State<FoodItemEditorScreen> {
 
   Future<void> _save() async {
     if (!(_formKey.currentState?.validate() ?? false)) return;
-    if (widget.item == null && _releaseId == null) {
+    if (_currentItem == null && _releaseId == null) {
       setState(() => _error = 'Select a draft data release.');
       return;
     }
@@ -107,14 +109,14 @@ class _FoodItemEditorScreenState extends State<FoodItemEditorScreen> {
           ? null
           : _description.text.trim(),
       'is_active': _isActive,
-      if (widget.item == null) 'data_release_id': _releaseId,
+      if (_currentItem == null) 'data_release_id': _releaseId,
     };
 
     try {
-      if (widget.item == null) {
+      if (_currentItem == null) {
         await widget.repository.create(payload);
       } else {
-        await widget.repository.update(widget.item!.foodItemId, payload);
+        await widget.repository.update(_currentItem!.foodItemId, payload);
       }
       if (!mounted) return;
       Navigator.of(context).pop(true);
@@ -126,9 +128,48 @@ class _FoodItemEditorScreenState extends State<FoodItemEditorScreen> {
     }
   }
 
+  Future<void> _saveAndContinue() async {
+    if (!(_formKey.currentState?.validate() ?? false)) return;
+    if (_releaseId == null) {
+      setState(() => _error = 'Select a draft data release.');
+      return;
+    }
+    setState(() {
+      _saving = true;
+      _error = null;
+    });
+    final payload = <String, Object?>{
+      'food_code': _code.text.trim().isEmpty ? null : _code.text.trim(),
+      'name_ar': _nameAr.text.trim(),
+      'name_en': _nameEn.text.trim().isEmpty ? null : _nameEn.text.trim(),
+      'food_group_id': _foodGroupId,
+      'description': _description.text.trim().isEmpty
+          ? null
+          : _description.text.trim(),
+      'is_active': _isActive,
+      'data_release_id': _releaseId,
+    };
+    try {
+      final created = await widget.repository.create(payload);
+      if (!mounted) return;
+      setState(() {
+        _currentItem = created;
+        _portions = widget.repository.portions(created.foodItemId);
+        _nutrientValues = widget.repository.nutrientValues(created.foodItemId);
+        _availableNutrients = widget.repository.activeNutrients();
+        _allergenLinks = widget.repository.allergenLinks(created.foodItemId);
+        _availableAllergens = widget.repository.activeAllergens();
+      });
+    } catch (error) {
+      if (mounted) setState(() => _error = error.toString());
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    final editing = widget.item != null;
+    final editing = _currentItem != null;
     return Scaffold(
       appBar: AppBar(
         title: Text(editing ? 'Edit food item' : 'Create food item'),
@@ -687,7 +728,7 @@ class _FoodItemEditorScreenState extends State<FoodItemEditorScreen> {
   }
 
   Widget _buildForm(FoodItemLookups lookups) {
-    final item = widget.item;
+    final item = _currentItem;
     final compact = AdminTokens.isCompact(context);
     final sectionGap = compact ? AdminTokens.spacingMd : AdminTokens.spacingLg;
 
@@ -860,6 +901,17 @@ class _FoodItemEditorScreenState extends State<FoodItemEditorScreen> {
                   ],
                 ),
               ),
+              if (item == null) ...[
+                SizedBox(height: sectionGap),
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: AdminSecondaryButton(
+                    label: _saving ? 'Saving...' : 'Save & add details',
+                    icon: Icons.save_outlined,
+                    onPressed: _saving ? null : _saveAndContinue,
+                  ),
+                ),
+              ],
               if (item != null) ...[
                 SizedBox(height: sectionGap),
                 _buildPortions(item, lookups),
@@ -867,6 +919,23 @@ class _FoodItemEditorScreenState extends State<FoodItemEditorScreen> {
                 _buildNutrientValues(item),
                 SizedBox(height: sectionGap),
                 _buildAllergenLinks(item),
+              ] else ...[
+                SizedBox(height: sectionGap),
+                const AdminSurfaceCard(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      AdminSectionHeader(title: 'Food portions'),
+                      Text('Save the food item first, then manage portions.'),
+                      SizedBox(height: AdminTokens.spacingSm),
+                      AdminSectionHeader(title: 'Nutrient values'),
+                      Text('Save the food item first, then manage nutrient values.'),
+                      SizedBox(height: AdminTokens.spacingSm),
+                      AdminSectionHeader(title: 'Allergen information'),
+                      Text('Save the food item first, then manage allergen information.'),
+                    ],
+                  ),
+                ),
               ],
               if (item == null && lookups.draftReleases.isEmpty) ...[
                 SizedBox(height: sectionGap),

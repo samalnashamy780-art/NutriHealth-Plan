@@ -19,6 +19,7 @@ class _DishEditorScreenState extends State<DishEditorScreen> {
   final _nameAr = TextEditingController();
   final _nameEn = TextEditingController();
   final _description = TextEditingController();
+  bool _isActive = true;
   bool _saving = false;
   String? _error;
 
@@ -31,6 +32,7 @@ class _DishEditorScreenState extends State<DishEditorScreen> {
       _nameAr.text = dish.nameAr;
       _nameEn.text = dish.nameEn ?? '';
       _description.text = dish.description ?? '';
+      _isActive = dish.isActive;
     }
   }
 
@@ -55,6 +57,7 @@ class _DishEditorScreenState extends State<DishEditorScreen> {
       'description': _description.text.trim().isEmpty
           ? null
           : _description.text.trim(),
+      'is_active': _isActive,
     };
     try {
       if (widget.dish == null) {
@@ -104,6 +107,12 @@ class _DishEditorScreenState extends State<DishEditorScreen> {
               controller: _description,
               decoration: const InputDecoration(labelText: 'Description'),
               maxLines: 3,
+            ),
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: const Text('Active'),
+              value: _isActive,
+              onChanged: (value) => setState(() => _isActive = value),
             ),
             const SizedBox(height: 16),
             if (_error != null)

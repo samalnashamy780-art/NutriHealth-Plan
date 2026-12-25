@@ -27,8 +27,25 @@ final class SyntheticDevelopmentDataGuard
 
         $connection = DB::connection($connectionName);
 
-        if ($connection->getDatabaseName() !== 'nutrition_platform_test') {
-            throw new RuntimeException('Refusing to seed: DB_DATABASE must be nutrition_platform_test.');
+        $databaseName = (string) $connection->getDatabaseName();
+        $allowApplicationSeed = getenv('ALLOW_SYNTHETIC_APP_SEED') === '1';
+
+        if ($databaseName === 'nutrition_platform') {
+            if (! $allowApplicationSeed) {
+                throw new RuntimeException(
+                    'Refusing to seed application database; set ALLOW_SYNTHETIC_APP_SEED=1 explicitly.',
+                );
+            }
+        } elseif ($databaseName !== 'nutrition_platform_test') {
+            throw new RuntimeException(
+                'Refusing to seed: DB_DATABASE must be nutrition_platform_test or explicitly allowed nutrition_platform.',
+            );
+        }
+
+        if ($allowApplicationSeed && $databaseName !== 'nutrition_platform') {
+            throw new RuntimeException(
+                'ALLOW_SYNTHETIC_APP_SEED=1 may only be used with nutrition_platform.',
+            );
         }
 
         $version = (string) DB::scalar('SELECT VERSION()');

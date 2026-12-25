@@ -118,6 +118,14 @@ class AdminRouter {
             ),
           ),
           GoRoute(
+            path: '/recipes/:recipeId/edit',
+            builder: (context, state) => RecipeEditorScreen(
+              repository: RecipeRepository(apiConsumer: providers.apiConsumer),
+              apiConsumer: providers.apiConsumer,
+              recipeId: int.parse(state.pathParameters['recipeId']!),
+            ),
+          ),
+          GoRoute(
             path: '/criteria',
             builder: (context, state) => CriteriaScreen(
               repository: CriteriaRepository(

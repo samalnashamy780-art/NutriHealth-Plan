@@ -31,7 +31,14 @@ class MeasurementUnit {
       dimension: map['dimension'] as String,
       factorToBase: map['factor_to_base'] as String,
       baseUnitCode: map['base_unit_code'] as String,
-      isActive: map['is_active'] as bool,
+      isActive: _parseBool(map['is_active']),
     );
+  }
+
+  static bool _parseBool(Object? value) {
+    if (value is bool) return value;
+    if (value is num) return value != 0;
+    if (value is String) return value == '1' || value.toLowerCase() == 'true';
+    return false;
   }
 }

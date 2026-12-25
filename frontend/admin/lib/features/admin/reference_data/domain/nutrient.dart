@@ -53,7 +53,10 @@ class Nutrient {
         Map<String, dynamic>.from(unit),
       ),
       description: json['description'] as String?,
-      isActive: json['is_active'] as bool,
+      isActive: json['is_active'] is bool
+          ? json['is_active'] as bool
+          : json['is_active']?.toString() == '1' ||
+                json['is_active']?.toString().toLowerCase() == 'true',
     );
   }
 }
