@@ -97,7 +97,7 @@ void main() {
 
     expect(apiConsumer.lastRequest?.path, contains('search=vitamin+c'));
     expect(apiConsumer.lastRequest?.path, contains('nutrient_group=vitamin'));
-    expect(apiConsumer.lastRequest?.path, contains('is_active=false'));
+    expect(apiConsumer.lastRequest?.path, contains('is_active=0'));
     expect(page.currentPage, 2);
     expect(page.lastPage, 4);
     expect(page.total, 80);
