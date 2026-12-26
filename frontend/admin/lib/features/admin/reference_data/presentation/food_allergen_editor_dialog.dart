@@ -13,6 +13,7 @@ class FoodAllergenEditorDialog extends StatefulWidget {
     required this.repository,
     required this.allergens,
     this.link,
+    this.onSubmit,
     super.key,
   });
 
@@ -20,6 +21,7 @@ class FoodAllergenEditorDialog extends StatefulWidget {
   final FoodItemRepository repository;
   final List<Allergen> allergens;
   final FoodAllergenLink? link;
+  final Future<bool> Function(Map<String, Object?> payload)? onSubmit;
 
   @override
   State<FoodAllergenEditorDialog> createState() =>
@@ -77,19 +79,24 @@ class _FoodAllergenEditorDialogState extends State<FoodAllergenEditorDialog> {
     };
 
     try {
-      if (link == null) {
-        await widget.repository.createAllergenLink(
-          widget.foodItem.foodItemId,
-          payload,
-        );
+      if (widget.onSubmit != null) {
+        final staged = await widget.onSubmit!(payload);
+        if (staged && mounted) Navigator.of(context).pop(true);
       } else {
-        await widget.repository.updateAllergenLink(
-          widget.foodItem.foodItemId,
-          link.foodAllergenId,
-          payload,
-        );
+        if (link == null) {
+          await widget.repository.createAllergenLink(
+            widget.foodItem.foodItemId,
+            payload,
+          );
+        } else {
+          await widget.repository.updateAllergenLink(
+            widget.foodItem.foodItemId,
+            link.foodAllergenId,
+            payload,
+          );
+        }
+        if (mounted) Navigator.of(context).pop(true);
       }
-      if (mounted) Navigator.of(context).pop(true);
     } catch (error) {
       if (mounted) setState(() => _error = error.toString());
     } finally {

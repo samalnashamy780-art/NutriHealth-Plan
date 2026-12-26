@@ -13,6 +13,7 @@ class FoodPortionEditorDialog extends StatefulWidget {
     required this.repository,
     required this.lookups,
     this.portion,
+    this.onSubmit,
     super.key,
   });
 
@@ -20,6 +21,7 @@ class FoodPortionEditorDialog extends StatefulWidget {
   final FoodItemRepository repository;
   final FoodItemLookups lookups;
   final FoodPortion? portion;
+  final Future<bool> Function(Map<String, Object?> payload)? onSubmit;
 
   @override
   State<FoodPortionEditorDialog> createState() =>
@@ -112,19 +114,24 @@ class _FoodPortionEditorDialogState extends State<FoodPortionEditorDialog> {
 
     try {
       final portion = widget.portion;
-      if (portion == null) {
-        await widget.repository.createPortion(
-          widget.foodItem.foodItemId,
-          payload,
-        );
+      if (widget.onSubmit != null) {
+        final staged = await widget.onSubmit!(payload);
+        if (staged && mounted) Navigator.of(context).pop(true);
       } else {
-        await widget.repository.updatePortion(
-          widget.foodItem.foodItemId,
-          portion.foodPortionId,
-          payload,
-        );
+        if (portion == null) {
+          await widget.repository.createPortion(
+            widget.foodItem.foodItemId,
+            payload,
+          );
+        } else {
+          await widget.repository.updatePortion(
+            widget.foodItem.foodItemId,
+            portion.foodPortionId,
+            payload,
+          );
+        }
+        if (mounted) Navigator.of(context).pop(true);
       }
-      if (mounted) Navigator.of(context).pop(true);
     } catch (error) {
       if (mounted) setState(() => _error = error.toString());
     } finally {

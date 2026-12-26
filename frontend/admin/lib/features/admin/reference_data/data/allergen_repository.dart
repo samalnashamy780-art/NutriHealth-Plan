@@ -18,7 +18,7 @@ class AllergenRepository {
       'page': '$page',
       'per_page': '$perPage',
       'search': ?search,
-      'is_active': ?isActive?.toString(),
+      'is_active': ?isActive == null ? null : (isActive ? '1' : '0'),
     };
     final response = await apiConsumer.send(
       ApiRequest(

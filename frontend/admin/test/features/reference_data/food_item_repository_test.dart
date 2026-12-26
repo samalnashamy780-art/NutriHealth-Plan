@@ -78,6 +78,9 @@ class FixtureApiConsumer implements ApiConsumer {
       );
     }
     if (request.path.contains('/nutrient-values')) {
+      if (request.method == 'DELETE') {
+        return const ApiResponse(statusCode: 204, body: null);
+      }
       final value = <String, Object?>{
         'food_nutrient_value_id': 31,
         'food_item_id': 12,
@@ -204,6 +207,9 @@ class FixtureApiConsumer implements ApiConsumer {
       );
     }
     if (request.path.contains('/portions')) {
+      if (request.method == 'DELETE') {
+        return const ApiResponse(statusCode: 204, body: null);
+      }
       final portion = <String, Object?>{
         'food_portion_id': 21,
         'food_item_id': 12,
@@ -230,6 +236,34 @@ class FixtureApiConsumer implements ApiConsumer {
             : 200,
         body: {
           'data': request.method == 'GET' ? [portion] : portion,
+        },
+      );
+    }
+    if (request.path == '/staff/reference/food-items/12' &&
+        request.method == 'PATCH') {
+      return const ApiResponse(
+        statusCode: 200,
+        body: {
+          'data': {
+            'food_item_id': 12,
+            'food_code': 'TEST-FOOD',
+            'name_ar': 'عنصر اختباري',
+            'name_en': null,
+            'food_group_id': 4,
+            'food_group': {
+              'food_group_id': 4,
+              'name_ar': 'مجموعة اختبار',
+              'name_en': null,
+            },
+            'description': null,
+            'data_release_id': 7,
+            'data_release': {
+              'data_release_id': 7,
+              'version_label': 'draft-v1',
+              'release_status': 'draft',
+            },
+            'is_active': true,
+          },
         },
       );
     }
@@ -308,6 +342,7 @@ void main() {
     };
     await repository.createPortion(12, payload);
     await repository.setDefaultPortion(12, 21);
+    await repository.deletePortion(12, 21);
 
     expect(api.requests[0].path, '/staff/reference/food-items/12/portions');
     expect(api.requests[1].method, 'POST');
@@ -315,6 +350,11 @@ void main() {
     expect(
       api.requests[2].path,
       '/staff/reference/food-items/12/portions/21/default',
+    );
+    expect(api.requests[3].method, 'DELETE');
+    expect(
+      api.requests[3].path,
+      '/staff/reference/food-items/12/portions/21',
     );
   });
 
@@ -345,6 +385,7 @@ void main() {
         'nutrient_amount': '10',
         'basis_g': '100',
       });
+      await repository.deleteNutrientValue(12, 31);
 
       expect(
         api.requests[0].path,
@@ -352,13 +393,18 @@ void main() {
       );
       expect(
         api.requests[1].path,
-        '/staff/reference/nutrients?page=1&per_page=100&is_active=true',
+        '/staff/reference/nutrients?page=1&per_page=100&is_active=1',
       );
       expect(api.requests[2].method, 'POST');
       expect(api.requests[2].path, api.requests[0].path);
       expect(api.requests[3].method, 'PATCH');
       expect(
         api.requests[3].path,
+        '/staff/reference/food-items/12/nutrient-values/31',
+      );
+      expect(api.requests[4].method, 'DELETE');
+      expect(
+        api.requests[4].path,
         '/staff/reference/food-items/12/nutrient-values/31',
       );
     },
@@ -388,7 +434,7 @@ void main() {
     expect(api.requests[0].path, '/staff/reference/food-items/12/allergens');
     expect(
       api.requests[1].path,
-      '/staff/reference/allergens?page=1&per_page=100&is_active=true',
+      '/staff/reference/allergens?page=1&per_page=100&is_active=1',
     );
     expect(api.requests[2].method, 'POST');
     expect(api.requests[2].path, api.requests[0].path);
@@ -550,7 +596,13 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Save portion'));
     await tester.pumpAndSettle();
-
+    await tester.ensureVisible(
+      find.widgetWithText(FilledButton, 'Save', skipOffstage: false),
+    );
+    await tester.tap(
+      find.widgetWithText(FilledButton, 'Save', skipOffstage: false).last,
+    );
+    await tester.pumpAndSettle();
     final createRequest = api.requests.singleWhere(
       (request) =>
           request.method == 'POST' && request.path.endsWith('/portions'),
@@ -714,7 +766,13 @@ void main() {
     );
     await tester.tap(find.text('Save allergen'));
     await tester.pumpAndSettle();
-
+    await tester.ensureVisible(
+      find.widgetWithText(FilledButton, 'Save', skipOffstage: false),
+    );
+    await tester.tap(
+      find.widgetWithText(FilledButton, 'Save', skipOffstage: false).last,
+    );
+    await tester.pumpAndSettle();
     final createRequest = api.requests.singleWhere(
       (request) =>
           request.method == 'POST' && request.path.endsWith('/allergens'),
@@ -735,6 +793,16 @@ void main() {
     await tester.tap(find.text('Remove'));
     await tester.pumpAndSettle();
 
+    expect(
+      api.requests.any(
+        (request) =>
+            request.method == 'DELETE' &&
+            request.path == '/staff/reference/food-items/12/allergens/41',
+      ),
+      isFalse,
+    );
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
     expect(
       api.requests.any(
         (request) =>
@@ -798,7 +866,13 @@ void main() {
     );
     await tester.tap(find.text('Save value'));
     await tester.pumpAndSettle();
-
+    await tester.ensureVisible(
+      find.widgetWithText(FilledButton, 'Save', skipOffstage: false),
+    );
+    await tester.tap(
+      find.widgetWithText(FilledButton, 'Save', skipOffstage: false).last,
+    );
+    await tester.pumpAndSettle();
     final request = api.requests.singleWhere(
       (request) =>
           request.method == 'POST' && request.path.endsWith('/nutrient-values'),

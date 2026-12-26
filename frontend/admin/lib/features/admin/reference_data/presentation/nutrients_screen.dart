@@ -9,15 +9,33 @@ import '../data/nutrient_repository.dart';
 import '../domain/nutrient.dart';
 import 'nutrients_cubit.dart';
 
-class NutrientsScreen extends StatelessWidget {
+class NutrientsScreen extends StatefulWidget {
   const NutrientsScreen({required this.repository, super.key});
 
   final NutrientRepository repository;
 
   @override
+  State<NutrientsScreen> createState() => _NutrientsScreenState();
+}
+
+class _NutrientsScreenState extends State<NutrientsScreen> {
+  String _sort = 'name';
+  bool _descending = false;
+  bool _cards = false;
+  bool _compact = true;
+  String _activeFilter = 'group';
+  final _searchController = TextEditingController();
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => NutrientsCubit(repository: repository)..load(),
+      create: (_) => NutrientsCubit(repository: widget.repository)..load(),
       child: Builder(
         builder: (context) {
           final locale = Localizations.localeOf(context).languageCode == 'ar'
@@ -43,88 +61,119 @@ class NutrientsScreen extends StatelessWidget {
             body: BlocBuilder<NutrientsCubit, NutrientsState>(
               builder: (context, state) {
                 final cubit = context.read<NutrientsCubit>();
+                final nutrients = [...?state.page?.nutrients];
+                nutrients.sort((a, b) {
+                  final comparison = switch (_sort) {
+                    'code' => a.nutrientCode.compareTo(b.nutrientCode),
+                    'group' => a.nutrientGroup.compareTo(b.nutrientGroup),
+                    _ => a.nameAr.compareTo(b.nameAr),
+                  };
+                  return _descending ? -comparison : comparison;
+                });
                 return Column(
                   children: [
                     Padding(
-                      padding: const EdgeInsets.all(AdminTokens.spacingMd),
+                      padding: const EdgeInsets.fromLTRB(
+                        AdminTokens.spacingMd,
+                        AdminTokens.spacingSm,
+                        AdminTokens.spacingMd,
+                        AdminTokens.spacingXs,
+                      ),
                       child: AdminSurfaceCard(
-                        child: Wrap(
-                          spacing: AdminTokens.spacingMd,
-                          runSpacing: AdminTokens.spacingMd,
-                          crossAxisAlignment: WrapCrossAlignment.center,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: AdminTokens.spacingSm,
+                          vertical: AdminTokens.spacingXs,
+                        ),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
                           children: [
-                            SizedBox(
-                              width: 320,
-                              child: TextField(
-                                decoration: InputDecoration(
-                                  labelText:
-                                      AdminStrings.searchNutrients(locale),
-                                  prefixIcon: const Icon(Icons.search),
-                                ),
-                                onSubmitted: cubit.setSearch,
-                              ),
-                            ),
-                            SizedBox(
-                              width: 220,
-                              child: DropdownButtonFormField<String>(
-                                initialValue: state.nutrientGroup ?? '',
-                                decoration: InputDecoration(
-                                  labelText:
-                                      AdminStrings.nutrientGroup(locale),
-                                ),
-                                items: [
-                                  DropdownMenuItem(
-                                    value: '',
-                                    child: Text(AdminStrings.allGroups(locale)),
-                                  ),
-                                  ...Nutrient.groups.map(
-                                    (group) => DropdownMenuItem(
-                                      value: group,
-                                      child: Text(
-                                        AdminStrings.nutrientGroupName(
-                                          locale,
-                                          group,
-                                        ),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: SizedBox(
+                                    height: 40,
+                                    child: TextField(
+                                      controller: _searchController,
+                                      textInputAction: TextInputAction.search,
+                                      decoration: const InputDecoration(
+                                        isDense: true,
+                                        hintText: 'Search nutrients',
+                                        prefixIcon: Icon(Icons.search, size: 20),
+                                        border: OutlineInputBorder(),
                                       ),
+                                      onSubmitted: cubit.setSearch,
                                     ),
                                   ),
-                                ],
-                                onChanged: (value) => cubit.setGroup(
-                                  value == null || value.isEmpty ? null : value,
                                 ),
-                              ),
-                            ),
-                            SizedBox(
-                              width: 180,
-                              child: DropdownButtonFormField<String>(
-                                initialValue: state.isActive == null
-                                    ? ''
-                                    : '${state.isActive}',
-                                decoration: InputDecoration(
-                                  labelText: AdminStrings.active(locale),
+                                const SizedBox(width: AdminTokens.spacingSm),
+                                OutlinedButton.icon(
+                                  onPressed: () => _openFilters(
+                                    context,
+                                    locale,
+                                    cubit,
+                                    state,
+                                  ),
+                                  icon: const Icon(Icons.tune, size: 18),
+                                  label: Text(
+                                    _activeFilterCount(state) == 0
+                                        ? 'Filters'
+                                        : 'Filters (${_activeFilterCount(state)})',
+                                  ),
                                 ),
-                                items: [
-                                  DropdownMenuItem(
-                                    value: '',
-                                    child: Text(
-                                      AdminStrings.allStatuses(locale),
+                                const SizedBox(width: AdminTokens.spacingSm),
+                                PopupMenuButton<String>(
+                                  tooltip: 'Sort',
+                                  icon: const Icon(Icons.sort),
+                                  onSelected: (value) =>
+                                      setState(() => _sort = value),
+                                  itemBuilder: (context) => const [
+                                    PopupMenuItem(
+                                      value: 'name',
+                                      child: Text('Name'),
                                     ),
-                                  ),
-                                  DropdownMenuItem(
-                                    value: 'true',
-                                    child: Text(AdminStrings.active(locale)),
-                                  ),
-                                  DropdownMenuItem(
-                                    value: 'false',
-                                    child: Text(AdminStrings.inactive(locale)),
-                                  ),
-                                ],
-                                onChanged: (value) => cubit.setActive(
-                                  value == null || value.isEmpty
-                                      ? null
-                                      : value == 'true',
+                                    PopupMenuItem(
+                                      value: 'code',
+                                      child: Text('Code'),
+                                    ),
+                                    PopupMenuItem(
+                                      value: 'group',
+                                      child: Text('Group'),
+                                    ),
+                                  ],
                                 ),
-                              ),
+                                IconButton(
+                                  tooltip: _descending
+                                      ? 'Descending'
+                                      : 'Ascending',
+                                  onPressed: () => setState(
+                                    () => _descending = !_descending,
+                                  ),
+                                  icon: Icon(
+                                    _descending
+                                        ? Icons.arrow_downward
+                                        : Icons.arrow_upward,
+                                  ),
+                                ),
+                                IconButton(
+                                  tooltip: _cards ? 'List view' : 'Card view',
+                                  onPressed: () =>
+                                      setState(() => _cards = !_cards),
+                                  icon: Icon(
+                                    _cards ? Icons.view_list : Icons.grid_view,
+                                  ),
+                                ),
+                                IconButton(
+                                  tooltip:
+                                      _compact ? 'Comfortable density' : 'Compact density',
+                                  onPressed: () =>
+                                      setState(() => _compact = !_compact),
+                                  icon: Icon(
+                                    _compact
+                                        ? Icons.view_agenda
+                                        : Icons.density_small,
+                                  ),
+                                ),
+                              ],
                             ),
                           ],
                         ),
@@ -159,38 +208,7 @@ class NutrientsScreen extends StatelessWidget {
                         child: Center(child: Text(AdminStrings.noNutrients(locale))),
                       )
                     else
-                      Expanded(
-                        child: ListView.builder(
-                          itemCount: state.page!.nutrients.length,
-                          itemBuilder: (context, index) {
-                            final nutrient = state.page!.nutrients[index];
-                            return ListTile(
-                              title: Text(nutrient.nameAr),
-                              subtitle: Text(
-                                '${nutrient.nutrientCode} • '
-                                '${AdminStrings.nutrientGroupName(locale, nutrient.nutrientGroup)} • '
-                                '${nutrient.measurementUnit.symbol}',
-                              ),
-                              trailing: Text(
-                                nutrient.isActive
-                                    ? AdminStrings.active(locale)
-                                    : AdminStrings.inactive(locale),
-                              ),
-                              onTap: () async {
-                                final saved = await context.push<bool>(
-                                  '/nutrients/edit',
-                                  extra: nutrient,
-                                );
-                                if (saved == true && context.mounted) {
-                                  context.read<NutrientsCubit>().load(
-                                    page: state.page!.currentPage,
-                                  );
-                                }
-                              },
-                            );
-                          },
-                        ),
-                      ),
+                      Expanded(child: _buildResults(context, locale, nutrients)),
                     if (!state.loading &&
                         state.page != null &&
                         state.page!.lastPage > 1)
@@ -231,6 +249,253 @@ class NutrientsScreen extends StatelessWidget {
           );
         },
       ),
+    );
+  }
+
+  int _activeFilterCount(NutrientsState state) =>
+      (state.nutrientGroup == null ? 0 : 1) +
+      (state.isActive == null ? 0 : 1);
+
+  Future<void> _openFilters(
+    BuildContext context,
+    AdminLocale locale,
+    NutrientsCubit cubit,
+    NutrientsState state,
+  ) async {
+    await showDialog<void>(
+      context: context,
+      builder: (dialogContext) => StatefulBuilder(
+        builder: (context, setDialogState) => AlertDialog(
+          title: const Text('Filters'),
+          content: SizedBox(
+            width: 620,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(
+                  width: 180,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      OutlinedButton(
+                        onPressed: () => setDialogState(
+                          () => _activeFilter = 'group',
+                        ),
+                        child: const Align(
+                          alignment: Alignment.centerLeft,
+                          child: Text('Nutrient group'),
+                        ),
+                      ),
+                      const SizedBox(height: AdminTokens.spacingXs),
+                      OutlinedButton(
+                        onPressed: () =>
+                            setDialogState(() => _activeFilter = 'status'),
+                        child: const Align(
+                          alignment: Alignment.centerLeft,
+                          child: Text('Status'),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const VerticalDivider(),
+                Expanded(
+                  child: _activeFilter == 'group'
+                      ? Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Text('Nutrient group'),
+                            const SizedBox(height: AdminTokens.spacingSm),
+                            Wrap(
+                              spacing: AdminTokens.spacingXs,
+                              runSpacing: AdminTokens.spacingXs,
+                              children: [
+                                ChoiceChip(
+                                  label: const Text('All'),
+                                  selected: cubit.state.nutrientGroup == null,
+                                  onSelected: (_) async {
+                                    await cubit.setGroup(null);
+                                    if (context.mounted) setDialogState(() {});
+                                  },
+                                ),
+                                ...Nutrient.groups.map(
+                                  (group) => ChoiceChip(
+                                    label: Text(
+                                      AdminStrings.nutrientGroupName(
+                                        locale,
+                                        group,
+                                      ),
+                                    ),
+                                    selected: cubit.state.nutrientGroup == group,
+                                    onSelected: (_) async {
+                                      await cubit.setGroup(group);
+                                      if (context.mounted) setDialogState(() {});
+                                    },
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        )
+                      : Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Text('Status'),
+                            const SizedBox(height: AdminTokens.spacingSm),
+                            ChoiceChip(
+                              label: const Text('All'),
+                              selected: cubit.state.isActive == null,
+                              onSelected: (_) async {
+                                await cubit.setActive(null);
+                                if (context.mounted) setDialogState(() {});
+                              },
+                            ),
+                            const SizedBox(height: AdminTokens.spacingXs),
+                            ChoiceChip(
+                              label: const Text('Active'),
+                              selected: cubit.state.isActive == true,
+                              onSelected: (_) async {
+                                await cubit.setActive(true);
+                                if (context.mounted) setDialogState(() {});
+                              },
+                            ),
+                            const SizedBox(height: AdminTokens.spacingXs),
+                            ChoiceChip(
+                              label: const Text('Inactive'),
+                              selected: cubit.state.isActive == false,
+                              onSelected: (_) async {
+                                await cubit.setActive(false);
+                                if (context.mounted) setDialogState(() {});
+                              },
+                            ),
+                          ],
+                        ),
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () async {
+                await cubit.setGroup(null);
+                await cubit.setActive(null);
+                if (dialogContext.mounted) Navigator.of(dialogContext).pop();
+              },
+              child: const Text('Clear'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.of(dialogContext).pop(),
+              child: const Text('Done'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildResults(
+    BuildContext context,
+    AdminLocale locale,
+    List<Nutrient> nutrients,
+  ) {
+    Future<void> open(Nutrient nutrient) async {
+      final saved =
+          await context.push<bool>('/nutrients/edit', extra: nutrient);
+      if (saved == true && context.mounted) {
+        context.read<NutrientsCubit>().load();
+      }
+    }
+
+    if (_cards) {
+      final columns = _compact ? 3 : 2;
+      return GridView.builder(
+        padding: const EdgeInsets.symmetric(
+          horizontal: AdminTokens.spacingMd,
+          vertical: AdminTokens.spacingXs,
+        ),
+        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: columns,
+          crossAxisSpacing: AdminTokens.spacingSm,
+          mainAxisSpacing: AdminTokens.spacingSm,
+          childAspectRatio: _compact ? 2.6 : 1.9,
+        ),
+        itemCount: nutrients.length,
+        itemBuilder: (context, index) {
+          final nutrient = nutrients[index];
+          return AdminSurfaceCard(
+            onTap: () => open(nutrient),
+            padding: EdgeInsets.all(
+              _compact ? AdminTokens.spacingSm : AdminTokens.spacingMd,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  nutrient.nameAr,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.titleSmall,
+                ),
+                const SizedBox(height: AdminTokens.spacingXxs),
+                Text(
+                  '${nutrient.nutrientCode} • ${nutrient.measurementUnit.symbol}',
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+                if (!_compact) ...[
+                  const Spacer(),
+                  Text(
+                    AdminStrings.nutrientGroupName(
+                      locale,
+                      nutrient.nutrientGroup,
+                    ),
+                  ),
+                  Text(
+                    nutrient.isActive
+                        ? AdminStrings.active(locale)
+                        : AdminStrings.inactive(locale),
+                  ),
+                ],
+              ],
+            ),
+          );
+        },
+      );
+    }
+
+    return ListView.builder(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AdminTokens.spacingMd,
+      ),
+      itemCount: nutrients.length,
+      itemBuilder: (context, index) {
+        final nutrient = nutrients[index];
+        return ListTile(
+          dense: _compact,
+          contentPadding: EdgeInsets.symmetric(
+            horizontal: AdminTokens.spacingSm,
+            vertical: _compact ? 0 : AdminTokens.spacingXs,
+          ),
+          title: Text(nutrient.nameAr),
+          subtitle: Text(
+            _compact
+                ? '${nutrient.nutrientCode} • ${nutrient.measurementUnit.symbol}'
+                : '${nutrient.nutrientCode} • '
+                    '${AdminStrings.nutrientGroupName(locale, nutrient.nutrientGroup)} • '
+                    '${nutrient.measurementUnit.symbol}',
+          ),
+          trailing: _compact
+              ? null
+              : Text(
+                  nutrient.isActive
+                      ? AdminStrings.active(locale)
+                      : AdminStrings.inactive(locale),
+                ),
+          onTap: () => open(nutrient),
+        );
+      },
     );
   }
 }

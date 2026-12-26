@@ -193,6 +193,27 @@ class FoodItemRepository {
     return _parseNutrientValue(response);
   }
 
+  Future<void> deleteNutrientValue(
+    int foodItemId,
+    int foodNutrientValueId,
+  ) async {
+    final response = await apiConsumer.send(
+      ApiRequest(
+        path:
+            '/staff/reference/food-items/$foodItemId/nutrient-values/$foodNutrientValueId',
+        method: 'DELETE',
+      ),
+    );
+    if (response.statusCode == 409) {
+      throw StateError('Food item release is not a draft.');
+    }
+    if (response.statusCode != 204) {
+      throw StateError(
+        'Delete food nutrient value failed: ${response.statusCode}',
+      );
+    }
+  }
+
   Future<FoodAllergenLink> createAllergenLink(
     int foodItemId,
     Map<String, Object?> payload,
@@ -296,6 +317,22 @@ class FoodItemRepository {
       throw StateError('Update food portion failed: ${response.statusCode}');
     }
     return _parsePortion(response);
+  }
+
+  Future<void> deletePortion(int foodItemId, int foodPortionId) async {
+    final response = await apiConsumer.send(
+      ApiRequest(
+        path:
+            '/staff/reference/food-items/$foodItemId/portions/$foodPortionId',
+        method: 'DELETE',
+      ),
+    );
+    if (response.statusCode == 409) {
+      throw StateError('Food item release is not a draft.');
+    }
+    if (response.statusCode != 204) {
+      throw StateError('Delete food portion failed: ${response.statusCode}');
+    }
   }
 
   Future<FoodPortion> setDefaultPortion(

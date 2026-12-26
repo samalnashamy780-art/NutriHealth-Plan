@@ -19,7 +19,7 @@ class NutrientRepository {
       'per_page': '$perPage',
       'search': ?search,
       'nutrient_group': ?nutrientGroup,
-      'is_active': ?isActive?.toString(),
+      'is_active': ?isActive == null ? null : (isActive ? '1' : '0'),
     };
     final path =
         '/staff/reference/nutrients?${Uri(queryParameters: query).query}';

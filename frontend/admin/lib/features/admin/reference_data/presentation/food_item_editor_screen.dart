@@ -44,6 +44,15 @@ class _FoodItemEditorScreenState extends State<FoodItemEditorScreen> {
   String? _error;
   String? _portionError;
   String? _allergenError;
+  final Set<int> _pendingDeletedPortions = {};
+  final Set<int> _pendingDeletedNutrientValues = {};
+  final Set<int> _pendingDeletedAllergens = {};
+  final List<Map<String, Object?>> _pendingPortionCreates = [];
+  final Map<int, Map<String, Object?>> _pendingPortionUpdates = {};
+  final List<Map<String, Object?>> _pendingNutrientCreates = [];
+  final Map<int, Map<String, Object?>> _pendingNutrientUpdates = {};
+  final List<Map<String, Object?>> _pendingAllergenCreates = [];
+  final Map<int, Map<String, Object?>> _pendingAllergenUpdates = {};
 
   bool get _canEdit =>
       _currentItem == null || _currentItem!.releaseStatus == 'draft';
@@ -117,6 +126,8 @@ class _FoodItemEditorScreenState extends State<FoodItemEditorScreen> {
         await widget.repository.create(payload);
       } else {
         await widget.repository.update(_currentItem!.foodItemId, payload);
+        await _applyPendingNestedDeletes(_currentItem!.foodItemId);
+        await _applyPendingNestedWrites(_currentItem!.foodItemId);
       }
       if (!mounted) return;
       Navigator.of(context).pop(true);
@@ -126,6 +137,48 @@ class _FoodItemEditorScreenState extends State<FoodItemEditorScreen> {
     } finally {
       if (mounted) setState(() => _saving = false);
     }
+  }
+
+  Future<void> _applyPendingNestedDeletes(int foodItemId) async {
+    for (final portionId in _pendingDeletedPortions) {
+      await widget.repository.deletePortion(foodItemId, portionId);
+    }
+    for (final valueId in _pendingDeletedNutrientValues) {
+      await widget.repository.deleteNutrientValue(foodItemId, valueId);
+    }
+    for (final allergenId in _pendingDeletedAllergens) {
+      await widget.repository.deleteAllergenLink(foodItemId, allergenId);
+    }
+    _pendingDeletedPortions.clear();
+    _pendingDeletedNutrientValues.clear();
+    _pendingDeletedAllergens.clear();
+  }
+
+  Future<void> _applyPendingNestedWrites(int foodItemId) async {
+    for (final payload in _pendingPortionCreates) {
+      await widget.repository.createPortion(foodItemId, payload);
+    }
+    for (final entry in _pendingPortionUpdates.entries) {
+      await widget.repository.updatePortion(foodItemId, entry.key, entry.value);
+    }
+    for (final payload in _pendingNutrientCreates) {
+      await widget.repository.createNutrientValue(foodItemId, payload);
+    }
+    for (final entry in _pendingNutrientUpdates.entries) {
+      await widget.repository.updateNutrientValue(foodItemId, entry.key, entry.value);
+    }
+    for (final payload in _pendingAllergenCreates) {
+      await widget.repository.createAllergenLink(foodItemId, payload);
+    }
+    for (final entry in _pendingAllergenUpdates.entries) {
+      await widget.repository.updateAllergenLink(foodItemId, entry.key, entry.value);
+    }
+    _pendingPortionCreates.clear();
+    _pendingPortionUpdates.clear();
+    _pendingNutrientCreates.clear();
+    _pendingNutrientUpdates.clear();
+    _pendingAllergenCreates.clear();
+    _pendingAllergenUpdates.clear();
   }
 
   Future<void> _saveAndContinue() async {
@@ -227,6 +280,16 @@ class _FoodItemEditorScreenState extends State<FoodItemEditorScreen> {
         repository: widget.repository,
         lookups: lookups,
         portion: portion,
+        onSubmit: (payload) async {
+          setState(() {
+            if (portion == null) {
+              _pendingPortionCreates.add(payload);
+            } else {
+              _pendingPortionUpdates[portion.foodPortionId] = payload;
+            }
+          });
+          return true;
+        },
       ),
     );
     if (saved == true && mounted) {
@@ -238,19 +301,20 @@ class _FoodItemEditorScreenState extends State<FoodItemEditorScreen> {
 
   Future<void> _setDefaultPortion(FoodItem item, FoodPortion portion) async {
     setState(() => _portionError = null);
-    try {
-      await widget.repository.setDefaultPortion(
-        item.foodItemId,
-        portion.foodPortionId,
-      );
-      if (mounted) {
-        setState(() {
-          _portions = widget.repository.portions(item.foodItemId);
-        });
+    setState(() {
+      for (final entry in _pendingPortionUpdates.entries) {
+        if (entry.value['is_default'] == true) {
+          _pendingPortionUpdates[entry.key] = {
+            ...entry.value,
+            'is_default': false,
+          };
+        }
       }
-    } catch (error) {
-      if (mounted) setState(() => _portionError = error.toString());
-    }
+      _pendingPortionUpdates[portion.foodPortionId] = {
+        ..._pendingPortionUpdates[portion.foodPortionId] ?? const {},
+        'is_default': true,
+      };
+    });
   }
 
   Future<void> _openNutrientValueEditor(
@@ -265,6 +329,16 @@ class _FoodItemEditorScreenState extends State<FoodItemEditorScreen> {
         repository: widget.repository,
         nutrients: nutrients,
         value: value,
+        onSubmit: (payload) async {
+          setState(() {
+            if (value == null) {
+              _pendingNutrientCreates.add(payload);
+            } else {
+              _pendingNutrientUpdates[value.foodNutrientValueId] = payload;
+            }
+          });
+          return true;
+        },
       ),
     );
     if (saved == true && mounted) {
@@ -286,6 +360,16 @@ class _FoodItemEditorScreenState extends State<FoodItemEditorScreen> {
         repository: widget.repository,
         allergens: allergens,
         link: link,
+        onSubmit: (payload) async {
+          setState(() {
+            if (link == null) {
+              _pendingAllergenCreates.add(payload);
+            } else {
+              _pendingAllergenUpdates[link.foodAllergenId] = payload;
+            }
+          });
+          return true;
+        },
       ),
     );
     if (saved == true && mounted) {
@@ -318,20 +402,10 @@ class _FoodItemEditorScreenState extends State<FoodItemEditorScreen> {
     );
     if (confirmed != true) return;
 
-    setState(() => _allergenError = null);
-    try {
-      await widget.repository.deleteAllergenLink(
-        item.foodItemId,
-        link.foodAllergenId,
-      );
-      if (mounted) {
-        setState(() {
-          _allergenLinks = widget.repository.allergenLinks(item.foodItemId);
-        });
-      }
-    } catch (error) {
-      if (mounted) setState(() => _allergenError = error.toString());
-    }
+    setState(() {
+      _allergenError = null;
+      _pendingDeletedAllergens.add(link.foodAllergenId);
+    });
   }
 
   Widget _buildNutrientValues(FoodItem item) {
@@ -342,6 +416,12 @@ class _FoodItemEditorScreenState extends State<FoodItemEditorScreen> {
         return FutureBuilder<List<FoodNutrientValue>>(
           future: _nutrientValues,
           builder: (context, valueSnapshot) {
+            final visibleValues =
+                (valueSnapshot.data ?? const <FoodNutrientValue>[]).where(
+                  (value) => !_pendingDeletedNutrientValues.contains(
+                    value.foodNutrientValueId,
+                  ),
+                ).toList();
             return AdminSurfaceCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -380,12 +460,12 @@ class _FoodItemEditorScreenState extends State<FoodItemEditorScreen> {
                         color: Theme.of(context).colorScheme.error,
                       ),
                     ),
-                  ] else if (valueSnapshot.data?.isEmpty ?? true) ...[
+                  ] else if (visibleValues.isEmpty) ...[
                     const SizedBox(height: AdminTokens.spacingMd),
                     const Text('No nutrient values recorded.'),
                   ] else ...[
                     const SizedBox(height: AdminTokens.spacingSm),
-                    ...valueSnapshot.data!.asMap().entries.map((entry) {
+                    ...visibleValues.asMap().entries.map((entry) {
                       final index = entry.key;
                       final value = entry.value;
                       return Column(
@@ -443,6 +523,13 @@ class _FoodItemEditorScreenState extends State<FoodItemEditorScreen> {
                                     value: value,
                                   ),
                                 ),
+                              if (_canEdit)
+                                IconButton(
+                                  tooltip: 'Delete nutrient value',
+                                  icon: const Icon(Icons.delete_outline),
+                                  onPressed: () =>
+                                      _deleteNutrientValue(item, value),
+                                ),
                             ],
                           ),
                         ],
@@ -465,6 +552,35 @@ class _FoodItemEditorScreenState extends State<FoodItemEditorScreen> {
     );
   }
 
+  Future<void> _deleteNutrientValue(
+    FoodItem item,
+    FoodNutrientValue value,
+  ) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Delete nutrient value?'),
+        content: const Text(
+          'This removes the nutrient value from the draft release and records the change.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: const Text('Delete'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+    setState(
+      () => _pendingDeletedNutrientValues.add(value.foodNutrientValueId),
+    );
+  }
+
   Widget _buildAllergenLinks(FoodItem item) {
     return FutureBuilder<List<Allergen>>(
       future: _availableAllergens,
@@ -473,6 +589,12 @@ class _FoodItemEditorScreenState extends State<FoodItemEditorScreen> {
         return FutureBuilder<List<FoodAllergenLink>>(
           future: _allergenLinks,
           builder: (context, linkSnapshot) {
+            final visibleLinks =
+                (linkSnapshot.data ?? const <FoodAllergenLink>[]).where(
+                  (link) => !_pendingDeletedAllergens.contains(
+                    link.foodAllergenId,
+                  ),
+                ).toList();
             return AdminSurfaceCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -517,12 +639,12 @@ class _FoodItemEditorScreenState extends State<FoodItemEditorScreen> {
                         color: Theme.of(context).colorScheme.error,
                       ),
                     ),
-                  ] else if (linkSnapshot.data?.isEmpty ?? true) ...[
+                  ] else if (visibleLinks.isEmpty) ...[
                     const SizedBox(height: AdminTokens.spacingMd),
                     const Text('No allergen information recorded.'),
                   ] else ...[
                     const SizedBox(height: AdminTokens.spacingSm),
-                    ...linkSnapshot.data!.asMap().entries.map((entry) {
+                    ...visibleLinks.asMap().entries.map((entry) {
                       final index = entry.key;
                       final link = entry.value;
                       return Column(
@@ -620,6 +742,11 @@ class _FoodItemEditorScreenState extends State<FoodItemEditorScreen> {
     return FutureBuilder<List<FoodPortion>>(
       future: _portions,
       builder: (context, snapshot) {
+        final visiblePortions =
+            (snapshot.data ?? const <FoodPortion>[]).where(
+              (portion) =>
+                  !_pendingDeletedPortions.contains(portion.foodPortionId),
+            ).toList();
         return AdminSurfaceCard(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -645,12 +772,12 @@ class _FoodItemEditorScreenState extends State<FoodItemEditorScreen> {
                   snapshot.error.toString(),
                   style: TextStyle(color: Theme.of(context).colorScheme.error),
                 ),
-              ] else if (snapshot.hasData && snapshot.data!.isEmpty) ...[
+              ] else if (visiblePortions.isEmpty) ...[
                 const SizedBox(height: AdminTokens.spacingMd),
                 const Text('No portions recorded.'),
-              ] else if (snapshot.hasData) ...[
+              ] else ...[
                 const SizedBox(height: AdminTokens.spacingSm),
-                ...snapshot.data!.asMap().entries.map((entry) {
+                ...visiblePortions.asMap().entries.map((entry) {
                   final index = entry.key;
                   final portion = entry.value;
                   return Column(
@@ -703,6 +830,12 @@ class _FoodItemEditorScreenState extends State<FoodItemEditorScreen> {
                                 portion: portion,
                               ),
                             ),
+                          if (_canEdit)
+                            IconButton(
+                              tooltip: 'Delete portion',
+                              icon: const Icon(Icons.delete_outline),
+                              onPressed: () => _deletePortion(item, portion),
+                            ),
                         ],
                       ),
                     ],
@@ -725,6 +858,36 @@ class _FoodItemEditorScreenState extends State<FoodItemEditorScreen> {
         );
       },
     );
+  }
+
+  Future<void> _deletePortion(
+    FoodItem item,
+    FoodPortion portion,
+  ) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Delete food portion?'),
+        content: const Text(
+          'This removes the portion from the draft release and records the change.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: const Text('Delete'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+    setState(() {
+      _portionError = null;
+      _pendingDeletedPortions.add(portion.foodPortionId);
+    });
   }
 
   Widget _buildForm(FoodItemLookups lookups) {

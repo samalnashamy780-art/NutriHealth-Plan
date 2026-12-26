@@ -149,6 +149,27 @@ class FoodPortionController
         ]);
     }
 
+    public function destroy(Request $request, int $food_item_id, int $food_portion_id): JsonResponse
+    {
+        DB::transaction(function () use ($request, $food_item_id, $food_portion_id): void {
+            $foodItem = FoodItem::query()->lockForUpdate()->findOrFail($food_item_id);
+            $this->ensureDraft($foodItem);
+            $portion = $foodItem->portions()->lockForUpdate()->findOrFail($food_portion_id);
+            $oldData = $this->snapshot($portion);
+            $portion->delete();
+            $this->recordChange(
+                $request,
+                $foodItem,
+                $portion,
+                'delete',
+                $oldData,
+                [],
+            );
+        });
+
+        return response()->json(null, 204);
+    }
+
     private function rules(?FoodPortion $portion = null): array
     {
         return [

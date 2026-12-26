@@ -13,6 +13,7 @@ class FoodNutrientValueEditorDialog extends StatefulWidget {
     required this.repository,
     required this.nutrients,
     this.value,
+    this.onSubmit,
     super.key,
   });
 
@@ -20,6 +21,7 @@ class FoodNutrientValueEditorDialog extends StatefulWidget {
   final FoodItemRepository repository;
   final List<Nutrient> nutrients;
   final FoodNutrientValue? value;
+  final Future<bool> Function(Map<String, Object?> payload)? onSubmit;
 
   @override
   State<FoodNutrientValueEditorDialog> createState() =>
@@ -114,19 +116,24 @@ class _FoodNutrientValueEditorDialogState
     };
 
     try {
-      if (value == null) {
-        await widget.repository.createNutrientValue(
-          widget.foodItem.foodItemId,
-          payload,
-        );
+      if (widget.onSubmit != null) {
+        final staged = await widget.onSubmit!(payload);
+        if (staged && mounted) Navigator.of(context).pop(true);
       } else {
-        await widget.repository.updateNutrientValue(
-          widget.foodItem.foodItemId,
-          value.foodNutrientValueId,
-          payload,
-        );
+        if (value == null) {
+          await widget.repository.createNutrientValue(
+            widget.foodItem.foodItemId,
+            payload,
+          );
+        } else {
+          await widget.repository.updateNutrientValue(
+            widget.foodItem.foodItemId,
+            value.foodNutrientValueId,
+            payload,
+          );
+        }
+        if (mounted) Navigator.of(context).pop(true);
       }
-      if (mounted) Navigator.of(context).pop(true);
     } catch (error) {
       if (mounted) setState(() => _error = error.toString());
     } finally {
