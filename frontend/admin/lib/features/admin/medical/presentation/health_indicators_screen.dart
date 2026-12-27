@@ -145,7 +145,7 @@ class _HealthIndicatorsScreenState extends State<HealthIndicatorsScreen> {
             onPressed: _reload,
             icon: const Icon(Icons.refresh),
           ),
-          const LibraryExportButton(),
+          const LibraryExportButton(section: 'health_indicators'),
           IconButton(
             tooltip: locale == AdminLocale.ar
                 ? 'إضافة مؤشر صحي'

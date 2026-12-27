@@ -155,7 +155,7 @@ class _MeasurementUnitsScreenState extends State<MeasurementUnitsScreen> {
                 onPressed: () => _openImport(context),
                 icon: const Icon(Icons.upload_file),
               ),
-              const LibraryExportButton(),
+              const LibraryExportButton(section: 'measurement_units'),
               IconButton(
                 tooltip: locale == AdminLocale.ar ? 'إضافة وحدة' : 'Create',
                 onPressed: () => _openEditor(context),

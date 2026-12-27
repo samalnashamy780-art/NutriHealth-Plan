@@ -154,7 +154,7 @@ class _DishesScreenState extends State<DishesScreen> {
                 onPressed: () => context.read<DishesCubit>().load(),
                 icon: const Icon(Icons.refresh),
               ),
-              const LibraryExportButton(),
+              const LibraryExportButton(section: 'dishes'),
               IconButton(
                 tooltip: locale == AdminLocale.ar ? 'إضافة طبق' : 'Create',
                 onPressed: () => _openEditor(context),

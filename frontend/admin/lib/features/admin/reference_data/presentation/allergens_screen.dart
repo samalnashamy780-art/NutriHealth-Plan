@@ -142,7 +142,7 @@ class _AllergensScreenState extends State<AllergensScreen> {
             onPressed: _reload,
             icon: const Icon(Icons.refresh),
           ),
-          const LibraryExportButton(),
+          const LibraryExportButton(section: 'allergens'),
           IconButton(
             tooltip: locale == AdminLocale.ar
                 ? 'إضافة مسبب حساسية'

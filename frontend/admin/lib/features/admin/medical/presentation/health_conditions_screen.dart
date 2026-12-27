@@ -111,7 +111,9 @@ class _HealthConditionsScreenState extends State<HealthConditionsScreen>
             onPressed: _reload,
             icon: const Icon(Icons.refresh),
           ),
-          const LibraryExportButton(),
+          LibraryExportButton(
+            section: _tabs.index == 0 ? 'health_conditions' : 'disease_stages',
+          ),
           IconButton(
             tooltip: locale == AdminLocale.ar ? 'إضافة' : 'Create',
             onPressed: () async {

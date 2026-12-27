@@ -77,7 +77,7 @@ class _RecipesScreenState extends State<RecipesScreen> {
             onPressed: _reload,
             icon: const Icon(Icons.refresh),
           ),
-          const LibraryExportButton(),
+          const LibraryExportButton(section: 'recipes'),
           IconButton(
             tooltip: locale == AdminLocale.ar ? 'إضافة وصفة' : 'Create recipe',
             onPressed: () async {

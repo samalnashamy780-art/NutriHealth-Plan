@@ -12,6 +12,7 @@ import '../../features/admin/dashboard/data/dashboard_repository.dart';
 import '../../features/admin/dashboard/presentation/dashboard_section.dart';
 import '../../shared/widgets/admin/design_system.dart';
 import '../../shared/widgets/admin/library_export_button.dart';
+import '../../shared/widgets/admin/library_export_path_controller.dart';
 
 class _NavItem {
   const _NavItem({
@@ -191,9 +192,23 @@ class AdminNavigationShell extends StatefulWidget {
 }
 
 class _AdminNavigationShellState extends State<AdminNavigationShell> {
+  final LibraryExportPathController _exportPathController =
+      LibraryExportPathController();
   String? _role;
   bool _hasSession = false;
   String? _lastPath;
+
+  @override
+  void initState() {
+    super.initState();
+    _exportPathController.ensureLoaded();
+  }
+
+  @override
+  void dispose() {
+    _exportPathController.dispose();
+    super.dispose();
+  }
 
   @override
   void didChangeDependencies() {
@@ -241,6 +256,7 @@ class _AdminNavigationShellState extends State<AdminNavigationShell> {
 
         return LibraryExportScope(
           apiConsumer: widget.providers.apiConsumer,
+          pathController: _exportPathController,
           child: Scaffold(
           appBar: AppBar(
             automaticallyImplyLeading: !isWide && !isLoginRoute,

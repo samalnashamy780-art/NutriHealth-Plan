@@ -80,7 +80,7 @@ class _FoodItemsScreenState extends State<FoodItemsScreen> {
                 onPressed: () => context.read<FoodItemsCubit>().load(),
                 icon: const Icon(Icons.refresh),
               ),
-              const LibraryExportButton(),
+              const LibraryExportButton(section: 'food_items'),
               IconButton(
                 tooltip: locale == AdminLocale.ar ? 'إضافة صنف' : 'Create',
                 onPressed: () => _openEditor(context),

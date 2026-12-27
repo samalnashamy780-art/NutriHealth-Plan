@@ -154,7 +154,7 @@ class _FoodGroupsScreenState extends State<FoodGroupsScreen> {
                 onPressed: () => context.read<FoodGroupsCubit>().load(),
                 icon: const Icon(Icons.refresh),
               ),
-              const LibraryExportButton(),
+              const LibraryExportButton(section: 'food_groups'),
               IconButton(
                 tooltip: locale == AdminLocale.ar ? 'إضافة مجموعة' : 'Create',
                 onPressed: () => _openEditor(context),

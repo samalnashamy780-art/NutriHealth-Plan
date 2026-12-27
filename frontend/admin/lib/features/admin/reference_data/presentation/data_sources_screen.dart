@@ -45,7 +45,7 @@ class _DataSourcesScreenState extends State<DataSourcesScreen> {
             appBar: AppBar(
               title: Text(AdminStrings.dataSources(locale)),
               actions: [
-                const LibraryExportButton(),
+                const LibraryExportButton(section: 'data_sources'),
                 IconButton(
                   tooltip: AdminStrings.dataSourceCreate(locale),
                   onPressed: () async {

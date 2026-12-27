@@ -80,7 +80,7 @@ class _NutrientsScreenState extends State<NutrientsScreen> {
             appBar: AppBar(
               title: Text(AdminStrings.nutrients(locale)),
               actions: [
-                const LibraryExportButton(),
+                const LibraryExportButton(section: 'nutrients'),
                 IconButton(
                   tooltip: AdminStrings.nutrientCreate(locale),
                   onPressed: () async {

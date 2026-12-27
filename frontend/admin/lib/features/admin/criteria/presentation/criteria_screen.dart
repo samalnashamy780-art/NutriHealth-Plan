@@ -163,7 +163,10 @@ class _CriteriaScreenState extends State<CriteriaScreen>
             onPressed: () => setState(_reload),
             icon: const Icon(Icons.refresh),
           ),
-          const LibraryExportButton(),
+          LibraryExportButton(
+            section:
+                _tabs.index == 0 ? 'nutrient_criteria' : 'indicator_criteria',
+          ),
           IconButton(
             tooltip: AdminStrings.criteriaCreate(
               locale,

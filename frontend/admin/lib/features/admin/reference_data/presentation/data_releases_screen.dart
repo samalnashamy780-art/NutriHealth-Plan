@@ -45,7 +45,7 @@ class _DataReleasesScreenState extends State<DataReleasesScreen> {
             appBar: AppBar(
               title: Text(AdminStrings.dataReleases(locale)),
               actions: [
-                const LibraryExportButton(),
+                const LibraryExportButton(section: 'data_releases'),
                 IconButton(
                   tooltip: AdminStrings.dataReleaseCreate(locale),
                   onPressed: () async {

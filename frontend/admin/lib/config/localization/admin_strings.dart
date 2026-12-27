@@ -1415,4 +1415,46 @@ abstract final class AdminStrings {
       locale == AdminLocale.ar
           ? 'تعذر تصدير المكتبة:'
           : 'Could not export library:';
+
+  static String exportSavePathLabel(AdminLocale locale) =>
+      locale == AdminLocale.ar ? 'مسار حفظ الملف' : 'Save file path';
+
+  static String exportSavePathLabelWeb(AdminLocale locale) =>
+      locale == AdminLocale.ar ? 'اسم الملف للتنزيل' : 'Download file name';
+
+  static String exportBrowse(AdminLocale locale) =>
+      locale == AdminLocale.ar ? 'تصفح' : 'Browse';
+
+  static String exportDownload(AdminLocale locale) =>
+      locale == AdminLocale.ar ? 'تنزيل / حفظ' : 'Download / Save';
+
+  static String exportSavedSuccess(AdminLocale locale, String target) =>
+      locale == AdminLocale.ar
+          ? 'تم حفظ/تنزيل الملف: $target'
+          : 'File saved/downloaded: $target';
+
+  static String exportSaveError(AdminLocale locale) =>
+      locale == AdminLocale.ar
+          ? 'تعذر حفظ/تنزيل الملف:'
+          : 'Could not save/download file:';
+
+  static String exportWebBrowseHint(AdminLocale locale) =>
+      locale == AdminLocale.ar
+          ? 'في المتصفح، يحدد المتصفح مجلد التنزيل تلقائيًا. يمكنك تعديل اسم الملف ثم الضغط على «تنزيل / حفظ».'
+          : 'In the browser, your browser controls the download folder. You can edit the file name and click Download / Save.';
+
+  static String exportQuickDownload(AdminLocale locale) =>
+      locale == AdminLocale.ar
+          ? 'تنزيل سريع إلى المسار المحفوظ'
+          : 'Quick download to saved path';
+
+  static String exportInvalidPath(AdminLocale locale) =>
+      locale == AdminLocale.ar
+          ? 'مسار الحفظ غير صالح. تحقق من المسار وأعد المحاولة.'
+          : 'Invalid save path. Please check the path and try again.';
+
+  static String exportPathRequired(AdminLocale locale) =>
+      locale == AdminLocale.ar
+          ? 'حدد مسار الحفظ أولًا عبر مربع النص أو زر «تصفح».'
+          : 'Please specify a save path using the text field or Browse button.';
 }
