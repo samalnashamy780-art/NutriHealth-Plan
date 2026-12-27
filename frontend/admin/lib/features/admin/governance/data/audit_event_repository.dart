@@ -49,4 +49,27 @@ class AuditEventRepository {
       total: meta['total'] as int,
     );
   }
+
+  Future<String> export({
+    String format = 'json',
+    int? dataReleaseId,
+    String? eventType,
+    String? reviewDecision,
+  }) async {
+    final query = <String, String>{
+      'format': format,
+      'data_release_id': ?dataReleaseId?.toString(),
+      'event_type': ?eventType,
+      'review_decision': ?reviewDecision,
+    };
+    final response = await apiConsumer.send(
+      ApiRequest(
+        path: '/staff/audit/events/export?${Uri(queryParameters: query).query}',
+      ),
+    );
+    if (response.statusCode != 200) {
+      throw StateError('Audit export request failed: ${response.statusCode}');
+    }
+    return response.body?.toString() ?? '';
+  }
 }

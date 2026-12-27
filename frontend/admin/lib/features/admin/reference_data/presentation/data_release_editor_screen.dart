@@ -4,6 +4,7 @@ import '../../../../config/localization/admin_strings.dart';
 import '../../../../config/theme/admin_tokens.dart';
 import '../../../../core/session/session_ports.dart';
 import '../../../../shared/widgets/admin/design_system.dart';
+import '../../../../shared/widgets/admin/editor_guards.dart';
 import '../data/data_release_repository.dart';
 import '../data/data_source_repository.dart';
 import '../domain/data_release.dart';
@@ -35,10 +36,17 @@ class _DataReleaseEditorScreenState extends State<DataReleaseEditorScreen> {
   final _notes = TextEditingController();
   late final Future<List<DataSource>> _sources;
   int? _sourceId;
+  bool _dirty = false;
   bool _saving = false;
   String? _error;
   Future<String?>? _roleFuture;
   Future<Map<String, dynamic>>? _validationFuture;
+
+  void _markDirty() {
+    if (!_dirty) {
+      setState(() => _dirty = true);
+    }
+  }
 
   @override
   void initState() {
@@ -55,10 +63,16 @@ class _DataReleaseEditorScreenState extends State<DataReleaseEditorScreen> {
       _notes.text = release.notes ?? '';
       _sourceId = release.dataSourceId;
     }
+    _version.addListener(_markDirty);
+    _releaseDate.addListener(_markDirty);
+    _notes.addListener(_markDirty);
   }
 
   @override
   void dispose() {
+    _version.removeListener(_markDirty);
+    _releaseDate.removeListener(_markDirty);
+    _notes.removeListener(_markDirty);
     _version.dispose();
     _releaseDate.dispose();
     _notes.dispose();
@@ -92,6 +106,7 @@ class _DataReleaseEditorScreenState extends State<DataReleaseEditorScreen> {
         await widget.repository.update(release.dataReleaseId, payload);
       }
       if (!mounted) return;
+      _dirty = false;
       Navigator.of(context).pop(true);
     } catch (error) {
       if (!mounted) return;
@@ -99,6 +114,24 @@ class _DataReleaseEditorScreenState extends State<DataReleaseEditorScreen> {
     } finally {
       if (mounted) setState(() => _saving = false);
     }
+  }
+
+  Future<void> _confirmAndRunAction({
+    required AdminLocale locale,
+    required String actionKey,
+    required Future<DataRelease> Function() action,
+    bool destructive = false,
+  }) async {
+    final confirmed = await confirmSensitiveAction(
+      context,
+      locale: locale,
+      title: AdminStrings.governanceConfirmTitle(locale, actionKey),
+      body: AdminStrings.governanceConfirmBody(locale, actionKey),
+      confirmLabel: AdminStrings.governanceActionLabel(locale, actionKey),
+      destructive: destructive,
+    );
+    if (!confirmed || !mounted) return;
+    await _runAction(action);
   }
 
   Future<void> _runAction(Future<DataRelease> Function() action) async {
@@ -109,6 +142,7 @@ class _DataReleaseEditorScreenState extends State<DataReleaseEditorScreen> {
     try {
       await action();
       if (!mounted) return;
+      _dirty = false;
       Navigator.of(context).pop(true);
     } catch (error) {
       if (!mounted) return;
@@ -174,7 +208,7 @@ class _DataReleaseEditorScreenState extends State<DataReleaseEditorScreen> {
     );
   }
 
-  Widget _governanceActions(DataRelease release) {
+  Widget _governanceActions(DataRelease release, AdminLocale locale) {
     if (_roleFuture == null) return const SizedBox.shrink();
     return FutureBuilder<String?>(
       future: _roleFuture,
@@ -189,44 +223,63 @@ class _DataReleaseEditorScreenState extends State<DataReleaseEditorScreen> {
             FilledButton(
               onPressed: _saving
                   ? null
-                  : () => _runAction(
-                      () => widget.repository.submit(release.dataReleaseId),
+                  : () => _confirmAndRunAction(
+                      locale: locale,
+                      actionKey: 'submit',
+                      action: () =>
+                          widget.repository.submit(release.dataReleaseId),
                     ),
-              child: const Text('Submit for review'),
+              child: Text(AdminStrings.governanceActionLabel(locale, 'submit')),
             ),
           if (release.releaseStatus == 'rejected' && isEditor)
             FilledButton(
               onPressed: _saving
                   ? null
-                  : () => _runAction(
-                      () => widget.repository.returnToDraft(
+                  : () => _confirmAndRunAction(
+                      locale: locale,
+                      actionKey: 'return_to_draft',
+                      action: () => widget.repository.returnToDraft(
                         release.dataReleaseId,
                       ),
                     ),
-              child: const Text('Return to draft'),
+              child: Text(
+                AdminStrings.governanceActionLabel(locale, 'return_to_draft'),
+              ),
             ),
           if (release.releaseStatus == 'in_review' && isReviewer)
             FilledButton(
               onPressed: _saving ? null : () => _review(role),
-              child: const Text('Review'),
+              child: Text(AdminStrings.governanceActionLabel(locale, 'review')),
             ),
           if (release.releaseStatus == 'approved' && isReviewer)
             FilledButton(
               onPressed: _saving
                   ? null
-                  : () => _runAction(
-                      () => widget.repository.publish(release.dataReleaseId),
+                  : () => _confirmAndRunAction(
+                      locale: locale,
+                      actionKey: 'publish',
+                      destructive: true,
+                      action: () =>
+                          widget.repository.publish(release.dataReleaseId),
                     ),
-              child: const Text('Publish'),
+              child: Text(
+                AdminStrings.governanceActionLabel(locale, 'publish'),
+              ),
             ),
           if (release.releaseStatus == 'published' && role == 'administrator')
             FilledButton(
               onPressed: _saving
                   ? null
-                  : () => _runAction(
-                      () => widget.repository.archive(release.dataReleaseId),
+                  : () => _confirmAndRunAction(
+                      locale: locale,
+                      actionKey: 'archive',
+                      destructive: true,
+                      action: () =>
+                          widget.repository.archive(release.dataReleaseId),
                     ),
-              child: const Text('Archive'),
+              child: Text(
+                AdminStrings.governanceActionLabel(locale, 'archive'),
+              ),
             ),
         ];
         if (actions.isEmpty) return const SizedBox.shrink();
@@ -249,7 +302,10 @@ class _DataReleaseEditorScreenState extends State<DataReleaseEditorScreen> {
     final release = widget.release;
     final editable = release == null || release.isDraft;
 
-    return Scaffold(
+    return UnsavedChangesPopScope(
+      hasUnsavedChanges: editable && _dirty,
+      isBusy: _saving,
+      child: Scaffold(
       appBar: AppBar(
         title: Text(
           release == null
@@ -315,8 +371,10 @@ class _DataReleaseEditorScreenState extends State<DataReleaseEditorScreen> {
                                   .toList(),
                               onChanged: sources.isEmpty
                                   ? null
-                                  : (value) =>
-                                        setState(() => _sourceId = value),
+                                  : (value) => setState(() {
+                                        _sourceId = value;
+                                        _dirty = true;
+                                      }),
                               validator: (value) => value == null
                                   ? AdminStrings.required(locale)
                                   : null,
@@ -467,11 +525,20 @@ class _DataReleaseEditorScreenState extends State<DataReleaseEditorScreen> {
                                 OutlinedButton(
                                   onPressed: _saving
                                       ? null
-                                      : () => Navigator.of(context).pop(),
+                                      : () async {
+                                          if (_dirty &&
+                                              !await confirmDiscardChanges(
+                                                context,
+                                                locale,
+                                              )) {
+                                            return;
+                                          }
+                                          if (context.mounted) {
+                                            Navigator.of(context).pop();
+                                          }
+                                        },
                                   child: Text(
-                                    locale == AdminLocale.ar
-                                        ? 'إلغاء'
-                                        : 'Cancel',
+                                    AdminStrings.cancel(locale),
                                   ),
                                 ),
                                 const SizedBox(width: 12),
@@ -494,7 +561,8 @@ class _DataReleaseEditorScreenState extends State<DataReleaseEditorScreen> {
                               ],
                             ),
                           ],
-                          if (release != null) _governanceActions(release),
+                          if (release != null)
+                            _governanceActions(release, locale),
                         ],
                       ),
                     ),
@@ -505,6 +573,7 @@ class _DataReleaseEditorScreenState extends State<DataReleaseEditorScreen> {
           );
         },
       ),
+    ),
     );
   }
 }

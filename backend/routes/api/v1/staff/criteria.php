@@ -1,10 +1,14 @@
 <?php
+use App\Http\Controllers\Api\CriteriaTestBenchController;
 use App\Http\Controllers\Api\IndicatorCriterionController;
 use App\Http\Controllers\Api\NutrientCriterionController;
 use Illuminate\Support\Facades\Route;
 
 $readRoles = implode(',', config('roles.criteria.read'));
 $writeRoles = implode(',', config('roles.criteria.write'));
+
+Route::post('criteria/evaluate-profile', [CriteriaTestBenchController::class, 'evaluate'])
+    ->middleware("role:{$readRoles}");
 
 Route::get('criteria/nutrient', [NutrientCriterionController::class, 'index'])
     ->middleware("role:{$readRoles}");

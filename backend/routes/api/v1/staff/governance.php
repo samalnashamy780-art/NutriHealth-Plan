@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Api\DataReleaseBatchImportController;
+use App\Http\Controllers\Api\DataReleaseCompareController;
 use App\Http\Controllers\Api\DataReleaseController;
 use App\Http\Controllers\Api\DataReleaseGovernanceController;
 use App\Http\Controllers\Api\DataSourceController;
@@ -9,6 +11,8 @@ $dataReleaseReadRoles = implode(',', config('roles.data_releases.read'));
 $dataReleaseWriteRoles = implode(',', config('roles.data_releases.write'));
 
 Route::get('governance/data-releases', [DataReleaseController::class, 'index'])
+    ->middleware("role:{$dataReleaseReadRoles}");
+Route::get('governance/data-releases/compare', [DataReleaseCompareController::class, 'compare'])
     ->middleware("role:{$dataReleaseReadRoles}");
 Route::get('governance/data-releases/{data_release_id}', [DataReleaseController::class, 'show'])
     ->middleware("role:{$dataReleaseReadRoles}");
@@ -22,6 +26,8 @@ $dataReleaseReviewRoles = implode(',', config('roles.data_releases.review'));
 $dataReleasePublishRoles = implode(',', config('roles.data_releases.publish'));
 $dataReleaseArchiveRoles = implode(',', config('roles.data_releases.archive'));
 
+Route::post('governance/data-releases/{data_release_id}/import', [DataReleaseBatchImportController::class, 'import'])
+    ->middleware("role:{$dataReleaseWriteRoles}");
 Route::post('governance/data-releases/{data_release_id}/submit', [DataReleaseGovernanceController::class, 'submit'])
     ->middleware("role:{$dataReleaseSubmitRoles}");
 Route::get('governance/data-releases/{data_release_id}/validation', [DataReleaseGovernanceController::class, 'validation'])

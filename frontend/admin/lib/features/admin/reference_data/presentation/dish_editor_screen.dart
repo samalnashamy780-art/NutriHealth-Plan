@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../../../../config/localization/admin_strings.dart';
+import '../../../../config/theme/admin_tokens.dart';
+import '../../../../shared/widgets/admin/design_system.dart';
+import '../../../../shared/widgets/admin/editor_guards.dart';
 import '../data/dish_repository.dart';
 import '../domain/dish.dart';
 
@@ -20,8 +24,13 @@ class _DishEditorScreenState extends State<DishEditorScreen> {
   final _nameEn = TextEditingController();
   final _description = TextEditingController();
   bool _isActive = true;
+  bool _dirty = false;
   bool _saving = false;
   String? _error;
+
+  void _markDirty() {
+    if (!_dirty) setState(() => _dirty = true);
+  }
 
   @override
   void initState() {
@@ -34,10 +43,18 @@ class _DishEditorScreenState extends State<DishEditorScreen> {
       _description.text = dish.description ?? '';
       _isActive = dish.isActive;
     }
+    _code.addListener(_markDirty);
+    _nameAr.addListener(_markDirty);
+    _nameEn.addListener(_markDirty);
+    _description.addListener(_markDirty);
   }
 
   @override
   void dispose() {
+    _code.removeListener(_markDirty);
+    _nameAr.removeListener(_markDirty);
+    _nameEn.removeListener(_markDirty);
+    _description.removeListener(_markDirty);
     _code.dispose();
     _nameAr.dispose();
     _nameEn.dispose();
@@ -69,6 +86,7 @@ class _DishEditorScreenState extends State<DishEditorScreen> {
         await widget.repository.update(widget.dish!.dishId, payload);
       }
       if (!mounted) return;
+      _dirty = false;
       Navigator.of(context).pop(true);
     } catch (error) {
       if (!mounted) return;
@@ -81,56 +99,126 @@ class _DishEditorScreenState extends State<DishEditorScreen> {
   @override
   Widget build(BuildContext context) {
     final editing = widget.dish != null;
-    return Scaffold(
-      appBar: AppBar(title: Text(editing ? 'Edit dish' : 'Create dish')),
-      body: Form(
-        key: _formKey,
-        child: ListView(
-          padding: const EdgeInsets.all(24),
-          children: [
-            TextFormField(
-              controller: _code,
-              enabled: !editing,
-              decoration: const InputDecoration(labelText: 'Dish code'),
+    final locale = Localizations.localeOf(context).languageCode == 'ar'
+        ? AdminLocale.ar
+        : AdminLocale.en;
+    final colorScheme = Theme.of(context).colorScheme;
+
+    return UnsavedChangesPopScope(
+      hasUnsavedChanges: _dirty,
+      isBusy: _saving,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(
+            editing
+                ? (locale == AdminLocale.ar ? 'تعديل طبق' : 'Edit dish')
+                : (locale == AdminLocale.ar ? 'إضافة طبق' : 'Create dish'),
+          ),
+        ),
+        body: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 680),
+            child: Form(
+              key: _formKey,
+              child: ListView(
+                padding: const EdgeInsets.all(AdminTokens.spacingLg),
+                children: [
+                  AdminSurfaceCard(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        TextFormField(
+                          controller: _code,
+                          enabled: !editing,
+                          textDirection: TextDirection.ltr,
+                          decoration: InputDecoration(
+                            labelText: locale == AdminLocale.ar
+                                ? 'رمز الطبق'
+                                : 'Dish code',
+                          ),
+                        ),
+                        const SizedBox(height: AdminTokens.spacingSm),
+                        TextFormField(
+                          controller: _nameAr,
+                          decoration: InputDecoration(
+                            labelText: AdminStrings.commonArabicName(locale),
+                          ),
+                          validator: (value) =>
+                              value == null || value.trim().isEmpty
+                              ? AdminStrings.required(locale)
+                              : null,
+                        ),
+                        const SizedBox(height: AdminTokens.spacingSm),
+                        TextFormField(
+                          controller: _nameEn,
+                          decoration: InputDecoration(
+                            labelText: AdminStrings.commonEnglishName(locale),
+                          ),
+                        ),
+                        const SizedBox(height: AdminTokens.spacingSm),
+                        TextFormField(
+                          controller: _description,
+                          decoration: InputDecoration(
+                            labelText: AdminStrings.commonDescription(locale),
+                          ),
+                          maxLines: 3,
+                        ),
+                        const SizedBox(height: AdminTokens.spacingXs),
+                        SwitchListTile(
+                          contentPadding: EdgeInsets.zero,
+                          title: Text(AdminStrings.commonActive(locale)),
+                          value: _isActive,
+                          onChanged: (value) => setState(() {
+                            _isActive = value;
+                            _dirty = true;
+                          }),
+                        ),
+                        if (_error != null) ...[
+                          const SizedBox(height: AdminTokens.spacingSm),
+                          Text(
+                            _error!,
+                            style: TextStyle(color: colorScheme.error),
+                          ),
+                        ],
+                        const SizedBox(height: AdminTokens.spacingMd),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            OutlinedButton(
+                              onPressed: _saving
+                                  ? null
+                                  : () async {
+                                      final navigator = Navigator.of(context);
+                                      if (_dirty &&
+                                          !await confirmDiscardChanges(
+                                            context,
+                                            locale,
+                                          )) {
+                                        return;
+                                      }
+                                      if (!mounted) return;
+                                      navigator.pop();
+                                    },
+                              child: Text(AdminStrings.cancel(locale)),
+                            ),
+                            const SizedBox(width: AdminTokens.spacingSm),
+                            FilledButton(
+                              onPressed: _saving ? null : _save,
+                              child: Text(
+                                _saving
+                                    ? AdminStrings.commonSaving(locale)
+                                    : AdminStrings.commonSave(locale),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
-            TextFormField(
-              controller: _nameAr,
-              decoration: const InputDecoration(labelText: 'Arabic name'),
-              validator: (value) =>
-                  value == null || value.trim().isEmpty ? 'Required' : null,
-            ),
-            TextFormField(
-              controller: _nameEn,
-              decoration: const InputDecoration(labelText: 'English name'),
-            ),
-            TextFormField(
-              controller: _description,
-              decoration: const InputDecoration(labelText: 'Description'),
-              maxLines: 3,
-            ),
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              title: const Text('Active'),
-              value: _isActive,
-              onChanged: (value) => setState(() => _isActive = value),
-            ),
-            const SizedBox(height: 16),
-            if (_error != null)
-              Text(_error!, style: const TextStyle(color: Colors.red)),
-            Row(
-              children: [
-                OutlinedButton(
-                  onPressed: _saving ? null : () => Navigator.of(context).pop(),
-                  child: const Text('Cancel'),
-                ),
-                const SizedBox(width: 12),
-                FilledButton(
-                  onPressed: _saving ? null : _save,
-                  child: Text(_saving ? 'Saving...' : 'Save'),
-                ),
-              ],
-            ),
-          ],
+          ),
         ),
       ),
     );

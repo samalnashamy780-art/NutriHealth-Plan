@@ -53,4 +53,27 @@ class AuthRepository {
     await sessionStore.clear();
     apiConsumer.setAccessToken('');
   }
+
+  Future<void> changePassword({
+    required String currentPassword,
+    required String newPassword,
+    required String confirmPassword,
+  }) async {
+    final response = await apiConsumer.send(
+      ApiRequest(
+        path: '/auth/password',
+        method: 'POST',
+        body: {
+          'current_password': currentPassword,
+          'new_password': newPassword,
+          'new_password_confirmation': confirmPassword,
+        },
+      ),
+    );
+    if (response.statusCode != 200) {
+      throw StateError('Change password failed: ${response.statusCode}');
+    }
+    await sessionStore.clear();
+    apiConsumer.setAccessToken('');
+  }
 }

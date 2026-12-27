@@ -80,3 +80,43 @@ it('denies audit event access to editors and members', function () {
         ->getJson('/api/v1/staff/audit/events')
         ->assertForbidden();
 });
+
+it('exports audit events as json and csv for reviewers and denies editors', function () {
+    [, $releaseId] = auditSourceAndRelease();
+    $actorId = User::factory()->create([
+        'account_status' => 'active',
+        'account_role' => 'administrator',
+    ])->user_id;
+    DB::table('data_audit_events')->insert([
+        'event_type' => 'review',
+        'data_release_id' => $releaseId,
+        'actor_user_id' => $actorId,
+        'entity_type' => 'data_releases',
+        'entity_id' => $releaseId,
+        'action_name' => null,
+        'review_decision' => 'approved',
+        'comments' => 'Export test',
+        'old_data' => json_encode(['release_status' => 'in_review']),
+        'new_data' => json_encode(['release_status' => 'approved']),
+    ]);
+
+    auth()->forgetGuards();
+    $this->withToken(auditToken('data_editor'))
+        ->getJson('/api/v1/staff/audit/events/export?format=json')
+        ->assertForbidden();
+
+    $reviewerToken = auditToken('reviewer');
+    auth()->forgetGuards();
+    $this->withToken($reviewerToken)
+        ->getJson("/api/v1/staff/audit/events/export?format=json&data_release_id={$releaseId}")
+        ->assertOk()
+        ->assertJsonPath('meta.format', 'json')
+        ->assertJsonPath('meta.exported_count', 1);
+
+    auth()->forgetGuards();
+    $csvResponse = $this->withToken($reviewerToken)
+        ->get("/api/v1/staff/audit/events/export?format=csv&data_release_id={$releaseId}")
+        ->assertOk();
+    expect($csvResponse->streamedContent())->toContain('audit_event_id,event_type');
+    expect($csvResponse->streamedContent())->toContain('Export test');
+});

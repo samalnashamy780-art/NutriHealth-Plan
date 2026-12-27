@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../config/localization/admin_locale_settings.dart';
 import '../../config/theme/admin_theme_settings.dart';
 import '../../core/di/admin_providers.dart';
 import '../../features/admin/auth/data/auth_repository.dart';
@@ -34,6 +35,11 @@ import '../../features/admin/reference_data/presentation/allergens_screen.dart';
 import '../../features/admin/reference_data/presentation/allergen_editor_screen.dart';
 import '../../features/admin/governance/data/audit_event_repository.dart';
 import '../../features/admin/governance/presentation/audit_events_screen.dart';
+import '../../features/admin/governance/presentation/data_release_compare_screen.dart';
+import '../../features/admin/governance/presentation/data_release_import_screen.dart';
+import '../../features/admin/governance/presentation/review_queue_screen.dart';
+import '../../features/admin/team/data/team_account_repository.dart';
+import '../../features/admin/team/presentation/team_accounts_screen.dart';
 import '../../features/admin/medical/data/health_indicator_repository.dart';
 import '../../features/admin/medical/domain/health_indicator.dart';
 import '../../features/admin/medical/presentation/health_indicator_editor_screen.dart';
@@ -49,6 +55,7 @@ import '../../features/admin/recipes/presentation/recipe_editor_screen.dart';
 import '../../features/admin/criteria/data/criteria_repository.dart';
 import '../../features/admin/criteria/presentation/criteria_editor_screen.dart';
 import '../../features/admin/criteria/presentation/criteria_screen.dart';
+import '../../features/admin/criteria/presentation/criteria_test_bench_screen.dart';
 import '../../features/admin/reference_data/domain/dish.dart';
 import '../../features/admin/reference_data/domain/food_item.dart';
 import '../../features/admin/reference_data/domain/nutrient.dart';
@@ -58,16 +65,38 @@ import '../../features/admin/reference_data/domain/data_release.dart';
 import 'admin_navigation_shell.dart';
 
 class AdminRouter {
-  AdminRouter({required this.providers, required this.themeSettings});
+  AdminRouter({
+    required this.providers,
+    required this.themeSettings,
+    required this.localeSettings,
+  });
 
   final AdminProviders providers;
   final AdminThemeSettingsController themeSettings;
+  final AdminLocaleSettingsController localeSettings;
 
   late final GoRouter router = GoRouter(
+    redirect: (context, state) async {
+      final token = await providers.sessionStore.readToken();
+      final isAuthenticated = token != null && token.isNotEmpty;
+      final isLoginRoute = state.uri.path == '/login';
+
+      if (!isAuthenticated && !isLoginRoute) {
+        return '/login';
+      }
+      if (isAuthenticated && isLoginRoute) {
+        return '/';
+      }
+      return null;
+    },
     routes: [
       ShellRoute(
-        builder: (context, state, child) =>
-            AdminNavigationShell(themeSettings: themeSettings, child: child),
+        builder: (context, state, child) => AdminNavigationShell(
+          themeSettings: themeSettings,
+          localeSettings: localeSettings,
+          providers: providers,
+          child: child,
+        ),
         routes: [
           GoRoute(
             path: '/',
@@ -123,6 +152,12 @@ class AdminRouter {
               repository: RecipeRepository(apiConsumer: providers.apiConsumer),
               apiConsumer: providers.apiConsumer,
               recipeId: int.parse(state.pathParameters['recipeId']!),
+            ),
+          ),
+          GoRoute(
+            path: '/criteria/test-bench',
+            builder: (context, state) => CriteriaTestBenchScreen(
+              apiConsumer: providers.apiConsumer,
             ),
           ),
           GoRoute(
@@ -387,6 +422,38 @@ class AdminRouter {
                 apiConsumer: providers.apiConsumer,
               ),
               allergen: state.extra as Allergen?,
+            ),
+          ),
+          GoRoute(
+            path: '/team',
+            builder: (context, state) => TeamAccountsScreen(
+              repository: TeamAccountRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+            ),
+          ),
+          GoRoute(
+            path: '/review-queue',
+            builder: (context, state) => ReviewQueueScreen(
+              repository: DataReleaseRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+            ),
+          ),
+          GoRoute(
+            path: '/data-releases/import',
+            builder: (context, state) => DataReleaseImportScreen(
+              repository: DataReleaseRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
+            ),
+          ),
+          GoRoute(
+            path: '/data-releases/compare',
+            builder: (context, state) => DataReleaseCompareScreen(
+              repository: DataReleaseRepository(
+                apiConsumer: providers.apiConsumer,
+              ),
             ),
           ),
           GoRoute(

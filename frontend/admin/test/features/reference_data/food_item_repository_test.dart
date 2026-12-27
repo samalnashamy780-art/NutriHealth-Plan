@@ -596,12 +596,25 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Save portion'));
     await tester.pumpAndSettle();
-    await tester.ensureVisible(
-      find.widgetWithText(FilledButton, 'Save', skipOffstage: false),
+
+    // Pending portion creation is sent when Save is tapped.
+    expect(
+      api.requests.any(
+        (request) =>
+            request.method == 'POST' && request.path.endsWith('/portions'),
+      ),
+      isFalse,
     );
-    await tester.tap(
-      find.widgetWithText(FilledButton, 'Save', skipOffstage: false).last,
+
+    final saveButton = find.widgetWithText(FilledButton, 'Save');
+    await tester.scrollUntilVisible(
+      saveButton,
+      400,
+      scrollable: find.byType(Scrollable).first,
     );
+    await tester.ensureVisible(saveButton);
+    await tester.pumpAndSettle();
+    await tester.tap(saveButton);
     await tester.pumpAndSettle();
     final createRequest = api.requests.singleWhere(
       (request) =>
@@ -618,13 +631,46 @@ void main() {
       'is_default': false,
     });
 
+    // Save pops the editor; reopen with a fresh navigator to verify deferred default update.
+    await tester.pumpWidget(
+      MaterialApp(
+        key: const ValueKey('reopened-portion-app'),
+        home: FoodItemEditorScreen(
+          repository: FoodItemRepository(apiConsumer: api),
+          item: item,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.byTooltip('Set as default'),
+      400,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.tap(find.byTooltip('Set as default'));
     await tester.pumpAndSettle();
     expect(
       api.requests.any(
         (request) =>
-            request.method == 'POST' &&
-            request.path.endsWith('/portions/21/default'),
+            request.method == 'PATCH' && request.path.endsWith('/portions/21'),
+      ),
+      isFalse,
+    );
+    await tester.scrollUntilVisible(
+      saveButton,
+      400,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.ensureVisible(saveButton);
+    await tester.pumpAndSettle();
+    await tester.tap(saveButton);
+    await tester.pumpAndSettle();
+    expect(
+      api.requests.any(
+        (request) =>
+            request.method == 'PATCH' &&
+            request.path == '/staff/reference/food-items/12/portions/21' &&
+            (request.body as Map)['is_default'] == true,
       ),
       isTrue,
     );
@@ -766,12 +812,15 @@ void main() {
     );
     await tester.tap(find.text('Save allergen'));
     await tester.pumpAndSettle();
-    await tester.ensureVisible(
-      find.widgetWithText(FilledButton, 'Save', skipOffstage: false),
+    final saveButton = find.widgetWithText(FilledButton, 'Save');
+    await tester.scrollUntilVisible(
+      saveButton,
+      400,
+      scrollable: find.byType(Scrollable).first,
     );
-    await tester.tap(
-      find.widgetWithText(FilledButton, 'Save', skipOffstage: false).last,
-    );
+    await tester.ensureVisible(saveButton);
+    await tester.pumpAndSettle();
+    await tester.tap(saveButton);
     await tester.pumpAndSettle();
     final createRequest = api.requests.singleWhere(
       (request) =>
@@ -783,6 +832,17 @@ void main() {
       'notes': 'May contain trace amounts.',
     });
 
+    // Save pops the editor; reopen with a fresh navigator to verify deferred allergen removal.
+    await tester.pumpWidget(
+      MaterialApp(
+        key: const ValueKey('reopened-allergen-app'),
+        home: FoodItemEditorScreen(
+          repository: FoodItemRepository(apiConsumer: api),
+          item: item,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
     await tester.scrollUntilVisible(
       find.byTooltip('Remove allergen information'),
       400,
@@ -801,7 +861,14 @@ void main() {
       ),
       isFalse,
     );
-    await tester.tap(find.text('Save'));
+    await tester.scrollUntilVisible(
+      saveButton,
+      400,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.ensureVisible(saveButton);
+    await tester.pumpAndSettle();
+    await tester.tap(saveButton);
     await tester.pumpAndSettle();
     expect(
       api.requests.any(

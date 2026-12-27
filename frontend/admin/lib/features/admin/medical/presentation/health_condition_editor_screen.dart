@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../../../../config/localization/admin_strings.dart';
+import '../../../../config/theme/admin_tokens.dart';
 import '../../../../shared/validation/catalog_code.dart';
+import '../../../../shared/widgets/admin/design_system.dart';
+import '../../../../shared/widgets/admin/editor_guards.dart';
 import '../data/health_condition_repository.dart';
 import '../domain/health_condition.dart';
 
@@ -29,6 +32,7 @@ class _HealthConditionEditorScreenState
   final _description = TextEditingController();
   String _category = 'other';
   bool _active = true;
+  bool _dirty = false;
   bool _saving = false;
   String? _error;
 
@@ -47,6 +51,10 @@ class _HealthConditionEditorScreenState
     'other',
   ];
 
+  void _markDirty() {
+    if (!_dirty) setState(() => _dirty = true);
+  }
+
   @override
   void initState() {
     super.initState();
@@ -59,6 +67,23 @@ class _HealthConditionEditorScreenState
       _category = condition.conditionCategory;
       _active = condition.isActive;
     }
+    _code.addListener(_markDirty);
+    _nameAr.addListener(_markDirty);
+    _nameEn.addListener(_markDirty);
+    _description.addListener(_markDirty);
+  }
+
+  @override
+  void dispose() {
+    _code.removeListener(_markDirty);
+    _nameAr.removeListener(_markDirty);
+    _nameEn.removeListener(_markDirty);
+    _description.removeListener(_markDirty);
+    _code.dispose();
+    _nameAr.dispose();
+    _nameEn.dispose();
+    _description.dispose();
+    super.dispose();
   }
 
   Future<void> _save() async {
@@ -87,6 +112,7 @@ class _HealthConditionEditorScreenState
         );
       }
       if (!mounted) return;
+      _dirty = false;
       Navigator.of(context).pop(true);
     } catch (error) {
       if (!mounted) return;
@@ -101,99 +127,166 @@ class _HealthConditionEditorScreenState
     final locale = Localizations.localeOf(context).languageCode == 'ar'
         ? AdminLocale.ar
         : AdminLocale.en;
-    return Scaffold(
-      appBar: AppBar(
-        leading: IconButton(
-          onPressed: () => Navigator.of(context).pop(),
-          icon: const Icon(Icons.arrow_back),
+    final colorScheme = Theme.of(context).colorScheme;
+
+    return UnsavedChangesPopScope(
+      hasUnsavedChanges: _dirty,
+      isBusy: _saving,
+      child: Scaffold(
+        appBar: AppBar(
+          leading: IconButton(
+            tooltip: locale == AdminLocale.ar ? 'رجوع' : 'Back',
+            onPressed: () async {
+              final navigator = Navigator.of(context);
+              if (_dirty && !await confirmDiscardChanges(context, locale)) {
+                return;
+              }
+              if (!mounted) return;
+              navigator.pop();
+            },
+            icon: const Icon(Icons.arrow_back),
+          ),
+          title: Text(
+            widget.condition == null
+                ? (locale == AdminLocale.ar
+                      ? 'إضافة حالة صحية'
+                      : 'Create health condition')
+                : (locale == AdminLocale.ar
+                      ? 'تعديل حالة صحية'
+                      : 'Edit health condition'),
+          ),
         ),
-        title: Text(
-          widget.condition == null
-              ? 'Create health condition'
-              : 'Edit health condition',
-        ),
-      ),
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 680),
-          child: Form(
-            key: _formKey,
-            child: ListView(
-              padding: const EdgeInsets.all(24),
-              children: [
-                TextFormField(
-                  controller: _code,
-                  decoration: InputDecoration(
-                    labelText: 'Code',
-                    helperText: AdminStrings.catalogCodeFormatHint(locale),
-                  ),
-                  validator: (value) {
-                    if (value == null || value.trim().isEmpty) return null;
-                    return hasValidCatalogCodeFormat(value)
-                        ? null
-                        : AdminStrings.invalidCatalogCodeFormat(locale);
-                  },
-                ),
-                const SizedBox(height: 16),
-                TextFormField(
-                  controller: _nameAr,
-                  decoration: const InputDecoration(labelText: 'Arabic name'),
-                  validator: (value) =>
-                      value == null || value.trim().isEmpty ? 'Required' : null,
-                ),
-                const SizedBox(height: 16),
-                TextFormField(
-                  controller: _nameEn,
-                  decoration: const InputDecoration(labelText: 'English name'),
-                ),
-                const SizedBox(height: 16),
-                DropdownButtonFormField<String>(
-                  initialValue: _category,
-                  decoration: const InputDecoration(labelText: 'Category'),
-                  items: categories
-                      .map(
-                        (value) =>
-                            DropdownMenuItem(value: value, child: Text(value)),
-                      )
-                      .toList(),
-                  onChanged: (value) =>
-                      setState(() => _category = value ?? 'other'),
-                ),
-                const SizedBox(height: 16),
-                TextFormField(
-                  controller: _description,
-                  decoration: const InputDecoration(labelText: 'Description'),
-                  maxLines: 3,
-                ),
-                SwitchListTile(
-                  value: _active,
-                  onChanged: (value) => setState(() => _active = value),
-                  title: const Text('Active'),
-                ),
-                if (_error != null)
-                  Text(
-                    _error!,
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.error,
+        body: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 680),
+            child: Form(
+              key: _formKey,
+              child: ListView(
+                padding: const EdgeInsets.all(AdminTokens.spacingLg),
+                children: [
+                  AdminSurfaceCard(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        TextFormField(
+                          controller: _code,
+                          textDirection: TextDirection.ltr,
+                          decoration: InputDecoration(
+                            labelText: AdminStrings.dataSourceColumnCode(locale),
+                            helperText: AdminStrings.catalogCodeFormatHint(
+                              locale,
+                            ),
+                          ),
+                          validator: (value) {
+                            if (value == null || value.trim().isEmpty) {
+                              return null;
+                            }
+                            return hasValidCatalogCodeFormat(value)
+                                ? null
+                                : AdminStrings.invalidCatalogCodeFormat(locale);
+                          },
+                        ),
+                        const SizedBox(height: AdminTokens.spacingSm),
+                        TextFormField(
+                          controller: _nameAr,
+                          decoration: InputDecoration(
+                            labelText: AdminStrings.commonArabicName(locale),
+                          ),
+                          validator: (value) =>
+                              value == null || value.trim().isEmpty
+                              ? AdminStrings.required(locale)
+                              : null,
+                        ),
+                        const SizedBox(height: AdminTokens.spacingSm),
+                        TextFormField(
+                          controller: _nameEn,
+                          decoration: InputDecoration(
+                            labelText: AdminStrings.commonEnglishName(locale),
+                          ),
+                        ),
+                        const SizedBox(height: AdminTokens.spacingSm),
+                        DropdownButtonFormField<String>(
+                          initialValue: _category,
+                          decoration: InputDecoration(
+                            labelText: locale == AdminLocale.ar
+                                ? 'التصنيف'
+                                : 'Category',
+                          ),
+                          items: categories
+                              .map(
+                                (value) => DropdownMenuItem(
+                                  value: value,
+                                  child: Text(value),
+                                ),
+                              )
+                              .toList(),
+                          onChanged: (value) => setState(() {
+                            _category = value ?? 'other';
+                            _dirty = true;
+                          }),
+                        ),
+                        const SizedBox(height: AdminTokens.spacingSm),
+                        TextFormField(
+                          controller: _description,
+                          decoration: InputDecoration(
+                            labelText: AdminStrings.commonDescription(locale),
+                          ),
+                          maxLines: 3,
+                        ),
+                        const SizedBox(height: AdminTokens.spacingXs),
+                        SwitchListTile(
+                          contentPadding: EdgeInsets.zero,
+                          value: _active,
+                          onChanged: (value) => setState(() {
+                            _active = value;
+                            _dirty = true;
+                          }),
+                          title: Text(AdminStrings.commonActive(locale)),
+                        ),
+                        if (_error != null) ...[
+                          const SizedBox(height: AdminTokens.spacingSm),
+                          Text(
+                            _error!,
+                            style: TextStyle(color: colorScheme.error),
+                          ),
+                        ],
+                        const SizedBox(height: AdminTokens.spacingMd),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            OutlinedButton(
+                              onPressed: _saving
+                                  ? null
+                                  : () async {
+                                      final navigator = Navigator.of(context);
+                                      if (_dirty &&
+                                          !await confirmDiscardChanges(
+                                            context,
+                                            locale,
+                                          )) {
+                                        return;
+                                      }
+                                      if (!mounted) return;
+                                      navigator.pop();
+                                    },
+                              child: Text(AdminStrings.cancel(locale)),
+                            ),
+                            const SizedBox(width: AdminTokens.spacingSm),
+                            FilledButton(
+                              onPressed: _saving ? null : _save,
+                              child: Text(
+                                _saving
+                                    ? AdminStrings.commonSaving(locale)
+                                    : AdminStrings.commonSave(locale),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
                     ),
                   ),
-                const SizedBox(height: 16),
-                Row(
-                  children: [
-                    OutlinedButton(
-                      onPressed: _saving
-                          ? null
-                          : () => Navigator.of(context).pop(),
-                      child: const Text('Cancel'),
-                    ),
-                    const SizedBox(width: 12),
-                    FilledButton(
-                      onPressed: _saving ? null : _save,
-                      child: Text(_saving ? 'Saving...' : 'Save'),
-                    ),
-                  ],
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

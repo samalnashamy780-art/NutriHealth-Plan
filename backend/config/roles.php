@@ -61,4 +61,10 @@ return [
     'audit' => [
         'read' => ['reviewer', 'administrator'],
     ],
+    'dashboard' => [
+        'read' => ['data_editor', 'reviewer', 'administrator'],
+    ],
+    'team' => [
+        'manage' => ['administrator'],
+    ],
 ];

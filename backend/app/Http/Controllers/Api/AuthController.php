@@ -57,6 +57,30 @@ class AuthController
         ]);
     }
 
+    public function changePassword(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'current_password' => ['required', 'string'],
+            'new_password' => ['required', 'string', 'min:8', 'confirmed'],
+        ]);
+
+        /** @var User $user */
+        $user = $request->user();
+        if (! Hash::check($validated['current_password'], $user->password_hash)) {
+            throw ValidationException::withMessages([
+                'current_password' => ['The current password is incorrect.'],
+            ]);
+        }
+
+        $user->password_hash = $validated['new_password'];
+        $user->save();
+        $user->tokens()->delete();
+
+        return response()->json([
+            'data' => ['password_changed' => true],
+        ]);
+    }
+
     private function accountData(User $user): array
     {
         return [

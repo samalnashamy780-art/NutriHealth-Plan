@@ -119,6 +119,49 @@ class DataReleaseRepository {
   Future<DataRelease> archive(int dataReleaseId) =>
       _governanceAction(dataReleaseId, 'archive');
 
+  Future<Map<String, dynamic>> compare({
+    required int baseReleaseId,
+    required int targetReleaseId,
+  }) async {
+    final response = await apiConsumer.send(
+      ApiRequest(
+        path:
+            '/staff/governance/data-releases/compare?base_release_id=$baseReleaseId&target_release_id=$targetReleaseId',
+      ),
+    );
+    if (response.statusCode != 200) {
+      throw StateError('Data release compare failed: ${response.statusCode}');
+    }
+    final body = response.body;
+    if (body is! Map<String, dynamic> || body['data'] is! Map) {
+      throw const FormatException('Invalid data release compare response.');
+    }
+    return Map<String, dynamic>.from(body['data'] as Map);
+  }
+
+  Future<Map<String, dynamic>> importBatch({
+    required int dataReleaseId,
+    required List<Map<String, Object?>> foodItems,
+  }) async {
+    final response = await apiConsumer.send(
+      ApiRequest(
+        path: '/staff/governance/data-releases/$dataReleaseId/import',
+        method: 'POST',
+        body: {'food_items': foodItems},
+      ),
+    );
+    if (response.statusCode == 201 && response.body is Map<String, dynamic>) {
+      return Map<String, dynamic>.from(response.body as Map);
+    }
+    if (response.statusCode == 422 && response.body is Map<String, dynamic>) {
+      return {
+        ...Map<String, dynamic>.from(response.body as Map),
+        'failed': true,
+      };
+    }
+    throw StateError('Batch import failed: ${response.statusCode}');
+  }
+
   Future<DataRelease> _governanceAction(
     int dataReleaseId,
     String action,

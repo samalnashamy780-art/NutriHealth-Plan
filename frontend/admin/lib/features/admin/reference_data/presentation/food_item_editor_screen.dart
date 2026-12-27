@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../../../../config/localization/admin_strings.dart';
 import '../../../../config/theme/admin_tokens.dart';
 import '../../../../shared/widgets/admin/design_system.dart';
+import '../../../../shared/widgets/admin/editor_guards.dart';
 import '../domain/allergen.dart';
 import '../domain/food_allergen_link.dart';
 import '../data/food_item_repository.dart';
@@ -40,7 +42,26 @@ class _FoodItemEditorScreenState extends State<FoodItemEditorScreen> {
   int? _releaseId;
   FoodItem? _currentItem;
   bool _isActive = true;
+  bool _dirty = false;
   bool _saving = false;
+
+  bool get _hasUnsavedChanges =>
+      _dirty ||
+      _pendingDeletedPortions.isNotEmpty ||
+      _pendingDeletedNutrientValues.isNotEmpty ||
+      _pendingDeletedAllergens.isNotEmpty ||
+      _pendingPortionCreates.isNotEmpty ||
+      _pendingPortionUpdates.isNotEmpty ||
+      _pendingNutrientCreates.isNotEmpty ||
+      _pendingNutrientUpdates.isNotEmpty ||
+      _pendingAllergenCreates.isNotEmpty ||
+      _pendingAllergenUpdates.isNotEmpty;
+
+  void _markDirty() {
+    if (!_dirty) {
+      setState(() => _dirty = true);
+    }
+  }
   String? _error;
   String? _portionError;
   String? _allergenError;
@@ -87,10 +108,18 @@ class _FoodItemEditorScreenState extends State<FoodItemEditorScreen> {
       _releaseId = item.dataReleaseId;
       _isActive = item.isActive;
     }
+    _code.addListener(_markDirty);
+    _nameAr.addListener(_markDirty);
+    _nameEn.addListener(_markDirty);
+    _description.addListener(_markDirty);
   }
 
   @override
   void dispose() {
+    _code.removeListener(_markDirty);
+    _nameAr.removeListener(_markDirty);
+    _nameEn.removeListener(_markDirty);
+    _description.removeListener(_markDirty);
     _code.dispose();
     _nameAr.dispose();
     _nameEn.dispose();
@@ -130,6 +159,7 @@ class _FoodItemEditorScreenState extends State<FoodItemEditorScreen> {
         await _applyPendingNestedWrites(_currentItem!.foodItemId);
       }
       if (!mounted) return;
+      _dirty = false;
       Navigator.of(context).pop(true);
     } catch (error) {
       if (!mounted) return;
@@ -223,7 +253,13 @@ class _FoodItemEditorScreenState extends State<FoodItemEditorScreen> {
   @override
   Widget build(BuildContext context) {
     final editing = _currentItem != null;
-    return Scaffold(
+    final locale = Localizations.localeOf(context).languageCode == 'ar'
+        ? AdminLocale.ar
+        : AdminLocale.en;
+    return UnsavedChangesPopScope(
+      hasUnsavedChanges: _canEdit && _hasUnsavedChanges,
+      isBusy: _saving,
+      child: Scaffold(
       appBar: AppBar(
         title: Text(editing ? 'Edit food item' : 'Create food item'),
       ),
@@ -236,9 +272,10 @@ class _FoodItemEditorScreenState extends State<FoodItemEditorScreen> {
           if (!snapshot.hasData) {
             return const Center(child: CircularProgressIndicator());
           }
-          return _buildForm(snapshot.data!);
+          return _buildForm(snapshot.data!, locale);
         },
       ),
+    ),
     );
   }
 
@@ -890,7 +927,7 @@ class _FoodItemEditorScreenState extends State<FoodItemEditorScreen> {
     });
   }
 
-  Widget _buildForm(FoodItemLookups lookups) {
+  Widget _buildForm(FoodItemLookups lookups, AdminLocale locale) {
     final item = _currentItem;
     final compact = AdminTokens.isCompact(context);
     final sectionGap = compact ? AdminTokens.spacingMd : AdminTokens.spacingLg;
@@ -1148,7 +1185,16 @@ class _FoodItemEditorScreenState extends State<FoodItemEditorScreen> {
                   OutlinedButton(
                     onPressed: _saving
                         ? null
-                        : () => Navigator.of(context).pop(),
+                        : () async {
+                            final navigator = Navigator.of(context);
+                            if (_hasUnsavedChanges &&
+                                _canEdit &&
+                                !await confirmDiscardChanges(context, locale)) {
+                              return;
+                            }
+                            if (!mounted) return;
+                            navigator.pop();
+                          },
                     child: const Text('Cancel'),
                   ),
                   const SizedBox(width: AdminTokens.spacingSm),
