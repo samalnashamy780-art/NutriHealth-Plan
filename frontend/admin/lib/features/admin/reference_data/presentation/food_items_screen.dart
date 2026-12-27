@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../config/localization/admin_strings.dart';
 import '../../../../config/theme/admin_tokens.dart';
 import '../../../../shared/widgets/admin/design_system.dart';
+import '../../../../shared/widgets/admin/library_export_button.dart';
 import '../../../../shared/widgets/admin/smart_data_toolbar.dart';
 import '../data/food_item_repository.dart';
 import '../domain/food_item.dart';
@@ -79,6 +80,7 @@ class _FoodItemsScreenState extends State<FoodItemsScreen> {
                 onPressed: () => context.read<FoodItemsCubit>().load(),
                 icon: const Icon(Icons.refresh),
               ),
+              const LibraryExportButton(),
               IconButton(
                 tooltip: locale == AdminLocale.ar ? 'إضافة صنف' : 'Create',
                 onPressed: () => _openEditor(context),

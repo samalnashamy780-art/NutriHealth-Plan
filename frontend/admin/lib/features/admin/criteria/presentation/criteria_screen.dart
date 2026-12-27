@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../config/localization/admin_strings.dart';
 import '../../../../config/theme/admin_tokens.dart';
 import '../../../../shared/widgets/admin/design_system.dart';
+import '../../../../shared/widgets/admin/library_export_button.dart';
 import '../../../../shared/widgets/admin/smart_data_toolbar.dart';
 import '../../criteria/data/criteria_repository.dart';
 import '../domain/indicator_criterion.dart';
@@ -162,6 +163,7 @@ class _CriteriaScreenState extends State<CriteriaScreen>
             onPressed: () => setState(_reload),
             icon: const Icon(Icons.refresh),
           ),
+          const LibraryExportButton(),
           IconButton(
             tooltip: AdminStrings.criteriaCreate(
               locale,

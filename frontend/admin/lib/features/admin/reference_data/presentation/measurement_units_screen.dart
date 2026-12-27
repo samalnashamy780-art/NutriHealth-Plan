@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../config/localization/admin_strings.dart';
 import '../../../../config/theme/admin_tokens.dart';
 import '../../../../shared/widgets/admin/design_system.dart';
+import '../../../../shared/widgets/admin/library_export_button.dart';
 import '../../../../shared/widgets/admin/smart_data_toolbar.dart';
 import '../data/measurement_unit_repository.dart';
 import '../domain/measurement_unit.dart';
@@ -154,6 +155,7 @@ class _MeasurementUnitsScreenState extends State<MeasurementUnitsScreen> {
                 onPressed: () => _openImport(context),
                 icon: const Icon(Icons.upload_file),
               ),
+              const LibraryExportButton(),
               IconButton(
                 tooltip: locale == AdminLocale.ar ? 'إضافة وحدة' : 'Create',
                 onPressed: () => _openEditor(context),

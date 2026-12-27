@@ -1399,4 +1399,20 @@ abstract final class AdminStrings {
 
   static String commonDisplayOrder(AdminLocale locale) =>
       locale == AdminLocale.ar ? 'ترتيب العرض' : 'Display order';
+
+  static String exportLibraryJson(AdminLocale locale) =>
+      locale == AdminLocale.ar ? 'تصدير المكتبة JSON' : 'Export library JSON';
+
+  static String exportLibraryJsonTitle(AdminLocale locale) =>
+      locale == AdminLocale.ar ? 'تصدير المكتبة (JSON)' : 'Library export (JSON)';
+
+  static String exportLibraryJsonCopied(AdminLocale locale) =>
+      locale == AdminLocale.ar
+          ? 'تم نسخ ملف المكتبة JSON إلى الحافظة.'
+          : 'Library JSON copied to clipboard.';
+
+  static String exportLibraryJsonError(AdminLocale locale) =>
+      locale == AdminLocale.ar
+          ? 'تعذر تصدير المكتبة:'
+          : 'Could not export library:';
 }

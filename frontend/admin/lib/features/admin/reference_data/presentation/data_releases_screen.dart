@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../config/localization/admin_strings.dart';
 import '../../../../config/theme/admin_tokens.dart';
 import '../../../../shared/widgets/admin/design_system.dart';
+import '../../../../shared/widgets/admin/library_export_button.dart';
 import '../../../../shared/widgets/admin/smart_data_toolbar.dart';
 import '../data/data_release_repository.dart';
 import '../domain/data_release.dart';
@@ -44,6 +45,7 @@ class _DataReleasesScreenState extends State<DataReleasesScreen> {
             appBar: AppBar(
               title: Text(AdminStrings.dataReleases(locale)),
               actions: [
+                const LibraryExportButton(),
                 IconButton(
                   tooltip: AdminStrings.dataReleaseCreate(locale),
                   onPressed: () async {

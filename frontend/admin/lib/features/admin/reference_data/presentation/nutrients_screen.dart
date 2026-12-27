@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../../../config/localization/admin_strings.dart';
 import '../../../../config/theme/admin_tokens.dart';
 import '../../../../shared/widgets/admin/design_system.dart';
+import '../../../../shared/widgets/admin/library_export_button.dart';
 import '../../../../shared/widgets/admin/smart_data_toolbar.dart';
 import '../data/nutrient_repository.dart';
 import '../domain/nutrient.dart';
@@ -79,6 +80,7 @@ class _NutrientsScreenState extends State<NutrientsScreen> {
             appBar: AppBar(
               title: Text(AdminStrings.nutrients(locale)),
               actions: [
+                const LibraryExportButton(),
                 IconButton(
                   tooltip: AdminStrings.nutrientCreate(locale),
                   onPressed: () async {

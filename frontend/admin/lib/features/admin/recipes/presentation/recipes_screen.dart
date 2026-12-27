@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../config/localization/admin_strings.dart';
 import '../../../../config/theme/admin_tokens.dart';
 import '../../../../shared/widgets/admin/design_system.dart';
+import '../../../../shared/widgets/admin/library_export_button.dart';
 import '../../../../shared/widgets/admin/smart_data_toolbar.dart';
 import '../data/recipe_repository.dart';
 import '../domain/recipe.dart';
@@ -76,6 +77,7 @@ class _RecipesScreenState extends State<RecipesScreen> {
             onPressed: _reload,
             icon: const Icon(Icons.refresh),
           ),
+          const LibraryExportButton(),
           IconButton(
             tooltip: locale == AdminLocale.ar ? 'إضافة وصفة' : 'Create recipe',
             onPressed: () async {

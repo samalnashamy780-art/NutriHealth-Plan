@@ -11,6 +11,7 @@ import '../../features/admin/auth/data/auth_repository.dart';
 import '../../features/admin/dashboard/data/dashboard_repository.dart';
 import '../../features/admin/dashboard/presentation/dashboard_section.dart';
 import '../../shared/widgets/admin/design_system.dart';
+import '../../shared/widgets/admin/library_export_button.dart';
 
 class _NavItem {
   const _NavItem({
@@ -238,7 +239,9 @@ class _AdminNavigationShellState extends State<AdminNavigationShell> {
               )
             : widget.child;
 
-        return Scaffold(
+        return LibraryExportScope(
+          apiConsumer: widget.providers.apiConsumer,
+          child: Scaffold(
           appBar: AppBar(
             automaticallyImplyLeading: !isWide && !isLoginRoute,
             title: Text(AdminStrings.appTitle(locale)),
@@ -312,6 +315,7 @@ class _AdminNavigationShellState extends State<AdminNavigationShell> {
                   ],
                 )
               : content,
+        ),
         );
       },
     );
@@ -852,6 +856,8 @@ class _LibraryMapHome extends StatelessWidget {
                     color: colorScheme.onSurfaceVariant,
                   ),
                 ),
+                const SizedBox(height: AdminTokens.spacingMd),
+                const LibraryExportButton(asFilledButton: true),
               ],
             ),
           ),
